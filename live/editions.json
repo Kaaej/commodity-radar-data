@@ -1,5 +1,134 @@
 [
  {
+  "id": "2026-11-30",
+  "date": "2026-11-30",
+  "note": "Veille 2026-11-30, brief du matin",
+  "stories": [
+   {
+    "title": "Gulf attacks go on, but oil heads for its first monthly loss since June",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent (January) rose 0.80% to $96.20 and WTI 1.07% to $83.97 on Monday, after falling 1.17% and 0.72% on Friday; both are on track for a drop of about 20% in November.",
+    "body": "According to Reuters, Gulf producers kept exporting despite tanker attacks near Hormuz and strikes on Saudi facilities, while traders expect a global surplus. Over the weekend the Houthis claimed attacks on Riyadh airport, the 400,000 b/d Jazan refinery, the Hawiyah gas plant and, on Sunday, Jeddah port. On Thursday US aircraft disabled a ship leaving Bandar Abbas, and Tehran vowed to break the naval blockade. The January Brent contract expires today, with February at $91.71.",
+    "why": "Supply is being hit at the margin while flows hold up, so the risk premium keeps fading: the curve, not the headlines, is pricing the glut.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-heads-for-first-monthly-loss-in-five-on-middle-east-exports-5054808"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/saudi-arabia-intercepts-missiles-as-houthis-claim-attacks-on-riyadh-airport-energy-sites-5054416"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-disables-ship-trying-to-leave-iran-as-tehran-vows-to-confront-blockade-5053767"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Head-for-Monthly-Loss-Despite-Escalating-Middle-East-Tensions.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold and silver extend their rebound, but gold is set for a third monthly loss",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold closed Friday up 2.45% near $3,653 and silver up 5.32% at $43.62; on Monday gold was at $3,655.55 (+0.1%) and silver at $44.22 (+1.3%).",
+    "body": "Investing.com links the bounce to better risk appetite, which eased forced selling, while a firmer dollar (index at 104.19) and expected Fed hikes cap gains: markets price 25 bp on December 9 and up to three more moves after that. Gold is down about 15% since January as central banks tighten against fuel and food inflation.",
+    "why": "Gold falling during a war shows how much real rates dominate safe-haven demand this year.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-extends-recovery-as-investors-await-us-jobs-data-and-fed-rate-clues-5054852"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-11-27/gold-climbs-above-3650-silver-surges-wall-street-rebounds-sharply-kitco-pm"
+     }
+    ]
+   },
+   {
+    "title": "OPEC+ defers its 2027 quota and capacity decisions to mid-2027",
+    "markets": [
+     "energy"
+    ],
+    "lead": "At Sunday's online meeting, OPEC+ postponed decisions on future quotas and capacity: the first capacity review is due to finish in March, with a decision on production levels in June or earlier.",
+    "body": "Iraq and Kazakhstan say their assigned thresholds are too low, and Iraq held up the capacity assessment. The statement did not say whether current targets stay in place until June. Rystad Energy projects a global surplus of 5 million b/d in 2027, about 5% of demand.",
+    "why": "With the UAE gone and Iraq pushing for more, the group is buying time rather than managing the expected glut.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/opec-set-to-keep-q1-2027-oil-output-targets-unchanged--reuters-5054554"
+     }
+    ]
+   },
+   {
+    "title": "Wall Street posts its best week since April 2025 as Treasury yields climb",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "The S&P 500 rose 1.60% to 7,297.49 on Friday, up 5.6% on the week, while the 10-year Treasury yield rose toward 4.93% from 4.845% on Wednesday.",
+    "body": "Kitco attributes the move to renewed buying in AI-related stocks, which reduced demand for government bonds and lifted the dollar. According to Reuters, a 25 bp Fed hike on December 9 is almost fully priced, and Friday's payrolls are expected at +90,000 after +165,000 in October. The 10-year ends November near 4.94%, after a monthly high of 5.174%.",
+    "why": "This week's jobs data will set the pace of hikes beyond December and the shape of the curve.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-11-27/gold-climbs-above-3650-silver-surges-wall-street-rebounds-sharply-kitco-pm"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/asia-shares-extend-rally-nvidia-remains-a-risk-5054790"
+     }
+    ]
+   },
+   {
+    "title": "Robusta coffee jumps 5% in London, arabica up almost 2%",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "January robusta rose 5.08% to $2,938 a tonne on Friday, November 27, and March arabica 1.94% to 275.25 cents a pound.",
+    "body": "Robusta traded between $2,873 and $2,976 during the session and arabica between 274.15 and 281.45 cents, according to Investing.com price data.",
+    "why": "A 5% daily move is large for robusta and worth watching ahead of the December USDA report.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/commodities/softs"
+     }
+    ]
+   },
+   {
+    "title": "Asian stocks extend their rebound as the Bank of Japan signals a December hike",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "The Kospi rose 4.7%, the Nikkei 1.8% and MSCI Asia ex-Japan 2.9% on Monday; China's official manufacturing PMI edged up to 49.4 in November from 49.3.",
+    "body": "Reuters describes a catch-up after a rough month, tempered by questions around Nvidia ahead of US payrolls. Korea's markets were also helped by a 10.76 trillion won ($7.3 billion) stabilisation fund. BoJ Governor Kazuo Ueda said underlying inflation has roughly reached 2%, opening the door to a hike from 1.25% to 1.5% at the December 17-18 meeting; the yen traded at 159.50 per dollar.",
+    "why": "A Japanese hike while the Fed is also tightening puts yen carry trades and global long yields in play.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/asia-shares-extend-rally-nvidia-remains-a-risk-5054790"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/asian-stocks-extend-rebound-as-ai-recovery-korean-fund-plans-lift-sentiment-5054885"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/bojs-ueda-signals-possible-rate-hike-at-december-meeting-93CH-5054899"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-27",
   "date": "2026-11-27",
   "note": "Veille 2026-11-27, brief du matin",

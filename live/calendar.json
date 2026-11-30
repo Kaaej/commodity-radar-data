@@ -1,5 +1,41 @@
 [
  {
+  "id": "2027-01-14-us-ppi",
+  "date": "2027-01-14",
+  "time": "",
+  "region": "US",
+  "type": "data",
+  "event": "PPI (December)",
+  "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+ },
+ {
+  "id": "2027-01-13-us-cpi",
+  "date": "2027-01-13",
+  "time": "14:30",
+  "region": "US",
+  "type": "data",
+  "event": "US CPI (December)",
+  "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+ },
+ {
+  "id": "2027-01-13-eia-wpsr",
+  "date": "2027-01-13",
+  "time": "16:30",
+  "region": "US",
+  "type": "energy",
+  "event": "EIA weekly petroleum stocks",
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2027-01-08-us-nfp",
+  "date": "2027-01-08",
+  "time": "14:30",
+  "region": "US",
+  "type": "data",
+  "event": "Nonfarm payrolls, December",
+  "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+ },
+ {
   "id": "2027-01-07-us-trade",
   "date": "2027-01-07",
   "time": "14:30",
@@ -16,6 +52,15 @@
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
   "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2027-01-06-ea-hicp-flash",
+  "date": "2027-01-06",
+  "time": "",
+  "region": "EA",
+  "type": "data",
+  "event": "HICP inflation, December (flash)",
+  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html"
  },
  {
   "id": "2026-12-31-cn-pmi",
@@ -79,6 +124,15 @@
   "type": "cb",
   "event": "Bank of England MPC decision (December)",
   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+ },
+ {
+  "id": "2026-12-17-ea-hicp-final",
+  "date": "2026-12-17",
+  "time": "12:00",
+  "region": "EA",
+  "type": "data",
+  "event": "HICP inflation, November (final)",
+  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html"
  },
  {
   "id": "2026-12-16-eia-wpsr",

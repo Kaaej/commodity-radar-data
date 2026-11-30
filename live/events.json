@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-11-30-crude-monthly-loss-gulf-attacks",
+  "date": "2026-11-30",
+  "commodity": "crude",
+  "place": "682",
+  "title": "Oil heads for a 20% monthly loss despite new Houthi strikes on Saudi energy sites",
+  "move": "Brent $96.20 (+0.80%), WTI $83.97 (+1.07%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-heads-for-first-monthly-loss-in-five-on-middle-east-exports-5054808",
+  "note": "Veille 2026-11-30",
+  "edition": "2026-11-30",
+  "story": 0
+ },
+ {
+  "id": "2026-11-30-gold-third-monthly-loss",
+  "date": "2026-11-30",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold and silver extend their rebound, but gold is set for a third monthly loss",
+  "move": "Gold +2.45% Friday; $3,655.55 (+0.1%) Monday",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-extends-recovery-as-investors-await-us-jobs-data-and-fed-rate-clues-5054852",
+  "note": "Veille 2026-11-30",
+  "edition": "2026-11-30",
+  "story": 1
+ },
+ {
+  "id": "2026-11-29-crude-opec-defers-2027",
+  "date": "2026-11-29",
+  "commodity": "crude",
+  "place": "world",
+  "title": "OPEC+ defers its 2027 quota and capacity decisions to mid-2027",
+  "move": "Rystad sees a 5 mb/d surplus in 2027",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/opec-set-to-keep-q1-2027-oil-output-targets-unchanged--reuters-5054554",
+  "note": "Veille 2026-11-30",
+  "edition": "2026-11-30",
+  "story": 2
+ },
+ {
   "id": "2026-11-27-gold-rebound",
   "date": "2026-11-27",
   "commodity": "gold",
@@ -24,6 +63,19 @@
   "note": "Veille 2026-11-27",
   "edition": "2026-11-27",
   "story": 2
+ },
+ {
+  "id": "2026-11-27-coffee-robusta-jump",
+  "date": "2026-11-27",
+  "commodity": "coffee",
+  "place": "world",
+  "title": "Robusta coffee jumps 5% in London, arabica up almost 2%",
+  "move": "Robusta $2,938/t (+5.08%), arabica 275.25 c/lb (+1.94%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/commodities/softs",
+  "note": "Veille 2026-11-30",
+  "edition": "2026-11-30",
+  "story": 4
  },
  {
   "id": "2026-11-26-crude-hormuz-mines-ras-tanura",
