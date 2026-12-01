@@ -1,5 +1,18 @@
 [
  {
+  "id": "2026-12-01-crude-hormuz-mines",
+  "date": "2026-12-01",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Oil rebounds as two tankers hit mines in the Strait of Hormuz",
+  "move": "Brent $91.96 (+1.7%), WTI $83.80 (+1.7%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern-5057254",
+  "note": "Veille 2026-12-01",
+  "edition": "2026-12-01",
+  "story": 0
+ },
+ {
   "id": "2026-11-30-crude-monthly-loss-gulf-attacks",
   "date": "2026-11-30",
   "commodity": "crude",
@@ -24,6 +37,58 @@
   "note": "Veille 2026-11-30",
   "edition": "2026-11-30",
   "story": 1
+ },
+ {
+  "id": "2026-11-30-gold-worst-month-since-2016",
+  "date": "2026-11-30",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold and silver fall again as the dollar and US yields rise",
+  "move": "Gold ~$3,625.80 (-0.74%), silver $42.86 (-1.75%)",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-11-30/gold-silver-end-november-lower-despite-hormuz-tensions-technology-led-stock",
+  "note": "Veille 2026-12-01",
+  "edition": "2026-12-01",
+  "story": 1
+ },
+ {
+  "id": "2026-11-30-crude-iraq-opec-quota",
+  "date": "2026-11-30",
+  "commodity": "crude",
+  "place": "368",
+  "title": "Iraq weighs freezing its OPEC membership over its quota, then denies it",
+  "move": "Quota 4.431 Mb/d vs 5.9 Mb/d sought",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Weighs-Freezing-OPEC-Membership-After-Saudi-Snub.html",
+  "note": "Veille 2026-12-01",
+  "edition": "2026-12-01",
+  "story": 2
+ },
+ {
+  "id": "2026-11-30-crude-niger-cnpc",
+  "date": "2026-11-30",
+  "commodity": "crude",
+  "place": "562",
+  "title": "Niger strips CNPC of undeveloped Agadem fields",
+  "move": "Over $5bn of export revenue not repatriated, per Niamey",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Niger-Strips-Chinas-CNPC-of-Undeveloped-Oil-Fields.html",
+  "note": "Veille 2026-12-01",
+  "edition": "2026-12-01",
+  "story": 4
+ },
+ {
+  "id": "2026-11-30-corn-cbot-lower",
+  "date": "2026-11-30",
+  "commodity": "corn",
+  "place": "840",
+  "title": "Chicago grains end lower: corn, wheat and soybeans down",
+  "move": "Corn Dec $4.405/bu (-6.25c, about -1.4%)",
+  "source": "Brownfield",
+  "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-november-30-2026/",
+  "note": "Veille 2026-12-01",
+  "edition": "2026-12-01",
+  "story": 6
  },
  {
   "id": "2026-11-29-crude-opec-defers-2027",
