@@ -13,6 +13,58 @@
   "story": 0
  },
  {
+  "id": "2026-12-01-crude-settle-uae-exports",
+  "date": "2026-12-01",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Oil posts its biggest gain in two months after mines hit three tankers leaving Hormuz",
+  "move": "Brent (Feb) $94.70 (+4.7%), WTI (Jan) $86.35 (+4.8%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz-5060200",
+  "note": "Veille 2026-12-02",
+  "edition": "2026-12-02",
+  "story": 0
+ },
+ {
+  "id": "2026-12-01-semis-nvidia-huang-probe",
+  "date": "2026-12-01",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Nvidia rises as its CFO says growth plans are intact despite congressional questions to Jensen Huang",
+  "move": "Nvidia +2.7%",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/stock-market-news/nvidia-cfo-says-everything-is-intact-as-ceo-huang-denies-sharing-secrets-5059377",
+  "note": "Veille 2026-12-02",
+  "edition": "2026-12-02",
+  "story": 2
+ },
+ {
+  "id": "2026-12-01-gold-ubs-target-cut",
+  "date": "2026-12-01",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold slips toward $3,600 as UBS cuts its year-end target to $4,250",
+  "move": "Gold about $3,605 (-0.56%)",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-12-01/gold-retreats-toward-3600-yields-rise-silver-holds-gains-amid-wall-street",
+  "note": "Veille 2026-12-02",
+  "edition": "2026-12-02",
+  "story": 3
+ },
+ {
+  "id": "2026-12-01-coffee-arabica-robusta-fall",
+  "date": "2026-12-01",
+  "commodity": "coffee",
+  "place": "world",
+  "title": "Arabica and robusta coffee futures both fall",
+  "move": "Arabica (Mar) 263.80 c/lb (-1.64%), robusta (Jan) $2,919/t (-1.78%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/commodities/softs",
+  "note": "Veille 2026-12-02",
+  "edition": "2026-12-02",
+  "story": 5
+ },
+ {
   "id": "2026-11-30-crude-monthly-loss-gulf-attacks",
   "date": "2026-11-30",
   "commodity": "crude",

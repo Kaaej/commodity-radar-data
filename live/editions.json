@@ -1,5 +1,139 @@
 [
  {
+  "id": "2026-12-02",
+  "date": "2026-12-02",
+  "note": "Veille 2026-12-02, brief du matin",
+  "stories": [
+   {
+    "title": "Oil holds its biggest jump in two months as Iran threatens Gulf export terminals",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent (February) settled 4.7% higher at $94.70 on Tuesday and WTI (January) 4.8% higher at $86.35, the strongest daily gain in more than two months. Prices held near $95 and $86.7 early on Wednesday.",
+    "body": "The rally followed reports from Iran's Revolutionary Guards that three tankers struck mines while leaving the Strait of Hormuz. Iran's parliament speaker then threatened pipelines and export terminals across the Gulf in response to the US naval blockade. UAE crude and condensate exports fell to 3.15 million barrels a day in November from 3.86 million in October, and Kpler data put Middle East oil flows just above 9 million barrels a day last week, against 23.29 million in mid-October.",
+    "why": "The market is moving from pricing a 2027 surplus to pricing physical disruption at the main export route; the size of the drop in Gulf flows matters more than any single attack.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz-5060200"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-stabilizes-after-20-november-slide-as-supply-surplus-concerns-mount-5057131"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-steadies-after-5-rally-as-tanker-attacks-threaten-gulf-crude-exports-5060172"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Threatens-Oil-Pipelines-and-Export-Terminals-Across-the-Gulf.html"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Climb-as-Iran-Intensifies-Threats-to-Gulf-Oil-Exports.html"
+     }
+    ]
+   },
+   {
+    "title": "US 10-year yield back above 5% as the dollar hits a 21-month high",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The 10-year Treasury yield rose 13 basis points to 5.056% on Tuesday and the 2-year about 10 basis points to 4.843%. On Wednesday the dollar reached a 21-month high, the euro a 20-month low at $1.0851 and the yen weakened past 160.",
+    "body": "October job openings came in at 7.7 million against 7.4 million expected, and investors moved back into risk assets while rebuilding bets on several Fed hikes, with about 42 basis points of tightening priced by January according to ING. CME FedWatch shows roughly a 12% chance of a 50 basis point move on 9 December. Japan's finance minister said Tokyo is ready for decisive action on the currency.",
+    "why": "Higher real yields and a strong dollar are the main headwind for gold and dollar-priced commodities, and Friday's payrolls will test the hike pricing.",
+    "sources": [
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html"
+     },
+     {
+      "name": "Reuters via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-bounce-while-dollar-025506646.html"
+     }
+    ]
+   },
+   {
+    "title": "Nvidia gains despite congressional pressure on Jensen Huang",
+    "markets": [
+     "equities"
+    ],
+    "lead": "Nvidia shares ended nearly 3% higher on Tuesday after losing about a quarter of their value in November.",
+    "body": "The company's chief financial officer said growth plans remain intact despite new US export controls, as Jensen Huang faced questions from House committees and US authorities sent subpoenas over suspected export-control violations. Huang is due before the Senate Banking Committee on Thursday. In Asia on Wednesday, Nasdaq 100 futures slipped and Taiwan's index fell as scrutiny of Nvidia revived doubts about the AI trade.",
+    "why": "Nvidia is the bellwether for AI capex, which drives demand for chips, power and copper; regulatory risk around its China sales is now a market factor.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-cfo-says-everything-is-intact-as-ceo-huang-denies-sharing-secrets-5059377"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/asian-stocks-lose-momentum-as-nvidia-scrutiny-revives-ai-trade-jitters-5060310"
+     }
+    ]
+   },
+   {
+    "title": "Gold slips toward $3,600 and UBS cuts its year-end target to $4,250",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Spot gold fell 0.56% to about $3,605 an ounce late on Tuesday, briefly dropping below $3,600, while silver rose 0.43% to $43.04.",
+    "body": "The decline came with a stronger dollar and rising Treasury yields after US manufacturing and job openings data. UBS cut its end-2026 target from $4,500 to $4,250 and its 2027 average from $4,800 to $4,600, citing higher real rates, a more hawkish Fed and margin-call selling, while keeping $5,000 for end-2027. Gold is down about 17% this year.",
+    "why": "Gold is falling through a Gulf supply crisis because real rates dominate; a bank cutting near-term targets but keeping long-term ones signals a timing call, not a change of view.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-01/gold-retreats-toward-3600-yields-rise-silver-holds-gains-amid-wall-street"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz"
+     }
+    ]
+   },
+   {
+    "title": "Warren Buffett dies at 96",
+    "markets": [
+     "equities"
+    ],
+    "lead": "Berkshire Hathaway announced on Tuesday that Warren Buffett had died at 96. The group was worth about $1.2 trillion at Tuesday's close.",
+    "body": "Greg Abel has run Berkshire since Buffett stepped down as chief executive at the end of 2025, and Howard Buffett chairs the board. Markets showed little reaction. In Tokyo on Wednesday, four of the five trading houses in which Berkshire holds about 10% each closed lower.",
+    "why": "Berkshire's holdings span energy and Japan's commodity trading houses; investors will watch whether its long-term stakes stay untouched.",
+    "sources": [
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/01/stock-market-today-live-updates.html"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Legendary-Investor-Warren-Buffett-Dies-at-96.html"
+     }
+    ]
+   },
+   {
+    "title": "Coffee futures fall in New York and London",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Arabica (March) fell 1.64% to 263.80 cents a pound and robusta (January) 1.78% to $2,919 a tonne on 1 December.",
+    "body": "Both benchmark contracts moved lower in the same session, with robusta slightly weaker than arabica. London cocoa rose 0.84% the same day.",
+    "why": "Coffee remains one of the most volatile soft commodities, and the arabica-robusta spread is a key signal for roasters' blends.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/commodities/softs"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-01",
   "date": "2026-12-01",
   "note": "Veille 2026-12-01, brief du matin",
