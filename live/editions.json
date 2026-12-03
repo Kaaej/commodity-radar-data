@@ -1,5 +1,141 @@
 [
  {
+  "id": "2026-12-03",
+  "date": "2026-12-03",
+  "note": "Veille 2026-12-03, brief du matin",
+  "stories": [
+   {
+    "title": "Iran threatens Gulf energy infrastructure as Middle East oil exports fall",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Iran's armed forces chief said Tehran would strike energy infrastructure across the region, oil terminals included, if Iranian facilities are attacked. Brent slipped 0.4% to $94.97 on Thursday morning and WTI 0.1% to $86.90.",
+    "body": "Middle East crude exports averaged 15.94 mb/d in November against 19.05 mb/d in October, according to Kpler data, and at least 18 tankers were attacked around Hormuz during the month. Gulf producers are seeking more storage near their customers, and Saudi Arabia has secured an extra 16 million barrels of capacity in Japan. Thursday's dip came as analysts expect prices to drift lower while Gulf supply keeps flowing, according to AP.",
+    "why": "A threat aimed at export terminals rather than the strait itself widens the list of assets at risk, while a 3 mb/d monthly drop in exports shows how much supply the market has already absorbed.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked-5062333"
+     },
+     {
+      "name": "AP via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-nvidia-inquiry-052536701.html"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Lower-Despite-Mounting-Middle-East-Supply-Risks.html"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-War-Spurs-Gulf-Exporters-to-Expand-Overseas-Oil-Storage.html"
+     }
+    ]
+   },
+   {
+    "title": "Treasury yields hold near 5.07% as chip stocks lose $320 billion",
+    "markets": [
+     "macro",
+     "equities"
+    ],
+    "lead": "The 10-year Treasury yield stayed around 5.07% and the dollar index rose to 105.07, with a 25 bp Fed hike on 9 December priced at 90%. The Philadelphia semiconductor index fell more than 2% and Nvidia 2.3%.",
+    "body": "Yields climbed on Wednesday as traders bet on a Fed hike, and Nvidia fell after lawmakers questioned Jensen Huang's testimony on export controls, according to Yahoo Finance. The Nasdaq lost 0.4% while the Dow rose 0.6% for a seventh straight gain. The dollar reached 160.96 yen on Thursday and the euro slipped to $1.0825.",
+    "why": "With a hike almost fully priced, Friday's payrolls and the pace of tightening in 2027 now drive the dollar, which weighs on dollar-priced commodities.",
+    "sources": [
+     {
+      "name": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-rise-nasdaq-falls-as-nvidia-shares-sink-185835779.html"
+     },
+     {
+      "name": "AP via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-nvidia-inquiry-052536701.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold eases before US jobs data as silver and platinum firm",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Spot gold fell 0.3% to $3,648.92 on Thursday morning, while silver rose 1.7% to $45.30 and platinum 1.4% to $1,354.80.",
+    "body": "Gold had gained as much as 1.4% on Wednesday after softer ADP hiring data, then eased as the dollar index rose 0.2% ahead of Friday's payrolls. The one-month platinum lease rate in London is near 7%, against slightly above 2% at the start of November. Analysts cited by Kitco see $3,500 as the key support level.",
+    "why": "A 7% lease rate points to tight physical platinum in London, while gold keeps trading on real rates rather than geopolitics.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-holds-modest-gains-as-softer-us-jobs-data-temper-fed-tightening-concerns-5063087"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-02/gold-risks-falling-low-3000s-hawkish-fed-fuels-us-dollar-rally-analysts"
+     }
+    ]
+   },
+   {
+    "title": "EU proposes ending its 90% gas storage mandate after 2027",
+    "markets": [
+     "energy",
+     "lng"
+    ],
+    "lead": "The European Commission proposed letting mandatory gas storage targets expire at the end of 2027, with EU stocks at 65% against an 84% five-year average.",
+    "body": "Germany and the Netherlands argued the targets pushed up summer gas prices; the Dutch government spent almost EUR1 billion on refilling this year. A separate proposal would give diesel and jet fuel a larger role in national emergency stocks. Energy ministers discuss energy security on 10 December.",
+    "why": "Without a fixed fill target, the summer-winter spread on TTF would again set how much gas Europe stores.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/EU-Moves-to-Scrap-Its-90-Gas-Storage-Mandate.html"
+     }
+    ]
+   },
+   {
+    "title": "Japan switches to coal as Asian LNG prices triple",
+    "markets": [
+     "lng",
+     "energy"
+    ],
+    "lead": "Japanese gas-fired power output fell 14% from January to October to 207 TWh, while coal rose to 219 TWh, or 29.3% of generation.",
+    "body": "Spot LNG delivered to North Asia has tripled from last year to about $30 per MMBtu, pushing Asian importers toward coal where they can, according to Ember data cited by Oilprice. Japan is still set to overtake China as the largest LNG importer this year. The EU ban on Russian LNG takes effect on 1 January 2027.",
+    "why": "Fuel switching in Asia caps LNG demand at high prices and supports thermal coal.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Japan-Boosts-Coal-Power-Output-Due-to-High-LNG-Prices.html"
+     }
+    ]
+   },
+   {
+    "title": "Copper drops 14% in a month as it tracks the AI trade",
+    "markets": [
+     "metals"
+    ],
+    "lead": "US copper futures traded at $5.622 per pound (+0.63%) on Wednesday morning, down 14.39% over a month, and the copper-gold ratio fell to 1.536 from 1.668 in late October.",
+    "body": "Copper has moved in tandem with Nvidia, which lost 22.46% over the month, suggesting that weakness in the AI trade is weighing on growth expectations, according to Investing.com. Treasury yields have meanwhile stayed above 5%, so the usual link between the ratio and yields has broken.",
+    "why": "Copper is now priced partly as an AI infrastructure asset, so chip stocks can move it as much as Chinese demand.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/why-treasury-yields-and-the-coppergold-ratio-are-diverging-93CH-5061512"
+     }
+    ]
+   },
+   {
+    "title": "Euronext wheat touches a six-week high on fading ceasefire hopes",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "March Euronext wheat rose to EUR244.50 per tonne, its highest since 20 October, before ending 0.4% lower at EUR240.75 on Wednesday.",
+    "body": "Strong export demand and lower hopes of a ceasefire in Ukraine supported prices after Russia rejected a Ukrainian proposal for a Black Sea shipping truce, according to Investing.com. Chicago wheat rose more than 2% before trimming its gains.",
+    "why": "Black Sea risk is back in the wheat price just as exporters compete for winter demand.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/euronext-wheat-slips-after-hitting-sixweek-high-on-war-fears-93CH-5062117"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-02",
   "date": "2026-12-02",
   "note": "Veille 2026-12-02, brief du matin",
