@@ -252,7 +252,8 @@
   "region": "US",
   "time": "16:30",
   "type": "energy",
-  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+  "actual": "Crude +3.3M bbl"
  },
  {
   "id": "2026-12-01-ea-hicp-flash",

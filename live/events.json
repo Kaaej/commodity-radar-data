@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-12-04-crude-musandam-attacks",
+  "date": "2026-12-04",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Oil slips again as US supply offsets a surge in tanker attacks off Musandam",
+  "move": "Brent $92.10 (-0.90%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions-5065931",
+  "note": "Veille 2026-12-04",
+  "edition": "2026-12-04",
+  "story": 0
+ },
+ {
+  "id": "2026-12-04-gold-crypto-reversal",
+  "date": "2026-12-04",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold gives back part of its crypto-driven rally; central banks bought 40t in October",
+  "move": "Gold $3,666.20 (-1.80%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-holds-modest-gains-as-crypto-selloff-revives-safehaven-demand-5065990",
+  "note": "Veille 2026-12-04",
+  "edition": "2026-12-04",
+  "story": 1
+ },
+ {
+  "id": "2026-12-04-silver-reversal",
+  "date": "2026-12-04",
+  "commodity": "silver",
+  "place": "world",
+  "title": "Silver drops after Thursday's rally",
+  "move": "Silver $44.08 (-4.02%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-holds-modest-gains-as-crypto-selloff-revives-safehaven-demand-5065990",
+  "note": "Veille 2026-12-04",
+  "edition": "2026-12-04",
+  "story": 1
+ },
+ {
   "id": "2026-12-03-crude-iran-infrastructure-threat",
   "date": "2026-12-03",
   "commodity": "crude",
@@ -24,6 +63,32 @@
   "note": "Veille 2026-12-03",
   "edition": "2026-12-03",
   "story": 2
+ },
+ {
+  "id": "2026-12-03-gas-ttf-lng-flows",
+  "date": "2026-12-03",
+  "commodity": "gas",
+  "place": "528",
+  "title": "European gas falls as US LNG flows toward Europe",
+  "move": "TTF about EUR 83/MWh (-4.46%)",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Tumble-45-as-LNG-Flows-Rise.html",
+  "note": "Veille 2026-12-04",
+  "edition": "2026-12-04",
+  "story": 3
+ },
+ {
+  "id": "2026-12-03-diesel-dangote-egypt",
+  "date": "2026-12-03",
+  "commodity": "diesel",
+  "place": "818",
+  "title": "Dangote studies a 700,000 b/d refinery in Egypt",
+  "move": "IPO $2.05bn, +20% on day one",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Eyes-Third-Megarefinery-as-European-Refiners-Retreat.html",
+  "note": "Veille 2026-12-04",
+  "edition": "2026-12-04",
+  "story": 5
  },
  {
   "id": "2026-12-02-gas-eu-storage-mandate",
