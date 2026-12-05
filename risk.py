@@ -18,7 +18,8 @@ a file not built or not passing leaves its copy in live/ as it was, without bloc
 longer holds back risk.json, nor a UCDP or World Bank outage risk_daily.json). Downloads are cached in RISK_CACHE or
 ~/.cache/commodity-radar-risk.
 The last line printed starts with OK when both files passed, or FAILED (exit code 1) when one of them did not, even if
-the other was published; it says which files were published and why the others were not. Tests: tests/test_risk.py."""
+the other was published; it says which files were published and why the others were not. A risk.json held back by the
+cap of level changes starts the FAILED line with that cause and the option --accept-level-changes (3rd evaluation). Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
@@ -48,7 +49,7 @@ if push and not dry:
              "Run from a checkout of main, or without --push")
 
 import risk_scores, risk_trend  # noqa: E402
-from risk_check import check_risk, check_daily  # noqa: E402
+from risk_check import check_risk, check_daily, LEVEL_CAP  # noqa: E402
 
 today = datetime.date.today()
 CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels),
@@ -71,7 +72,9 @@ try:
             failed[n] = "checks not passed: " + "; ".join(problems[:8])
             continue
         ok[n] = (f"{len(new['c'])} countries, conflict data through {new['conflict_through']}, "
-                 f"{len(new.get('cp') or {})} straits with incidents") if n == "risk" else f"trend through {new['date']}"
+                 f"{len(new.get('cp') or {})} straits with incidents, {len(new.get('w') or [])} wars since {new.get('w_from')}"
+                 + "".join(f" ({x})" for x in getattr(risk_scores, "NOTES", []))) if n == "risk" \
+            else f"trend {new.get('from')} to {new['date']}"
         if not dry:
             shutil.copyfile(tmp / f"{n}.json", p)
 finally:
@@ -84,9 +87,12 @@ status = ((" | passed, not written (dry run): " if dry else " | published: ") + 
 
 
 def end():
-    """Last line: OK when both files passed, FAILED (code 1) when one did not, even if the other was published."""
+    """Last line: OK when both files passed, FAILED (code 1) when one did not, even if the other was published. A risk.json
+    held back by the cap of level changes says so first, with the option that lets it through (3rd evaluation of 5 Dec 2026)."""
     if failed:
-        fail(f"{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
+        cap = "risk.json blocked by the cap of level changes: look at the new levels, then rerun with --accept-level-changes. " \
+            if LEVEL_CAP in failed.get("risk", "") else ""
+        fail(f"{cap}{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
     print(f"OK ({where}): {msg}")
     sys.exit(0)
 

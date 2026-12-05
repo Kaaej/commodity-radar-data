@@ -23,11 +23,12 @@ def risk(n=160, through="2026-11-30"):
     c = {f"{i:03d}": {"s": i % 101, "l": lvl(i % 101), "h": i % 101, "hl": lvl(i % 101), "d": 0, "a": 0, "k": 0, "pv": 0.1} for i in range(n)}
     return {"updated": "2026-12-05", "conflict_through": through, "conflict_from": "2025-11", "stability_year": "2025", "c": c,
             "cp": {"hormuz": {"n": 1, "d": 1, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"]]}},
-            "w": [["643", "804", 84810, "s"], ["376", "422", 5533, "g"]]}
+            "w": [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]], "w_from": "2025-11"}
 
 
 def daily(n=50, date="2026-12-04"):
-    return {"date": date, "c": {f"{i:03d}": {"t": "up"} for i in range(n)}}
+    start = (datetime.date.fromisoformat(date) - datetime.timedelta(days=6)).isoformat()
+    return {"date": date, "from": start, "c": {f"{i:03d}": {"t": "up"} for i in range(n)}}
 
 
 class Check(unittest.TestCase):
@@ -112,7 +113,9 @@ class Check(unittest.TestCase):
             self.assertTrue(any("hormuz" in p for p in check(r, daily(), None, None, TODAY)), bad)
 
     def test_malformed_wars_refused(self):
-        for bad in (["643", "804", 84810], ["643", "804", "84810", "s"], ["643", 804, 10, "s"], ["643", "804", -1, "s"], ["643", "804", 10, "x"]):
+        for bad in (["643", "804", 84810, "s"], ["643", ["804"], 84810, "s"], ["643", ["804"], "84810", "s", 1],
+                    ["643", [804], 10, "s", 1], ["643", [], 10, "s", 1], ["643", ["804"], -1, "s", 1], ["643", ["804"], 10, "x", 1],
+                    ["643", ["804"], 10, "s", -1], ["643", ["804"], 10, "s", 1, "x"], ["643", ["804"], 10, "s", 11]):
             r = risk(); r["w"] = [bad]
             self.assertTrue(any("war" in p for p in check(r, daily(), None, None, TODAY)), bad)
 
@@ -127,10 +130,51 @@ class Check(unittest.TestCase):
         old["w"] = old["w"][:4]
         self.assertEqual(check(risk(), daily(), old, None, TODAY), [])
 
+    def test_coalition_and_allies_accepted(self):
+        r = risk(); r["w"] = [["364", ["376", "840"], 3862, "s", 26], ["364", ["376"], 30, "s", 0, ["368"]]]
+        self.assertEqual(check(r, daily(), None, None, TODAY), [])
+
+    def test_malformed_w_from_refused(self):
+        for bad in ("2025-13", None, "2025-11-01"):
+            r = risk(); r["w_from"] = bad
+            self.assertTrue(any("w_from" in p for p in check(r, daily(), None, None, TODAY)), bad)
+
     def test_malformed_conflict_from_refused(self):
         for bad in ("2025-1", "2025-13", "2025-11-01", None):
             r = risk(); r["conflict_from"] = bad
             self.assertTrue(any("conflict_from" in p for p in check(r, daily(), None, None, TODAY)), bad)
+
+
+class WarGrouping(unittest.TestCase):
+    """A1 (3rd evaluation of 5 Dec 2026): a coalition keeps one entry with its whole toll, distinct campaigns stay apart,
+    and each entry carries the deaths of the last 3 months. Events: (kind, links, deaths, month); links are
+    (side A, side B) for "s" and (soil, government) for "g"."""
+    LAST3 = {"2026-08", "2026-09", "2026-10"}
+
+    def test_coalition_is_one_entry_with_its_whole_toll(self):
+        ev = [("s", [("364", "376"), ("364", "840")], 100, "2026-03"), ("s", [("364", "376")], 3, "2026-09"),
+              ("s", [("840", "364"), ("376", "364")], 10, "2026-10")]
+        self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["364", ["376", "840"], 113, "s", 13]])
+
+    def test_distinct_campaigns_stay_apart(self):
+        ev = [("s", [("364", "376"), ("364", "840")], 100, "2026-03"), ("s", [("368", "376"), ("368", "840")], 40, "2026-03"),
+              ("s", [("364", "368")], 30, "2026-02")]
+        self.assertEqual(risk_scores.group_wars(ev, self.LAST3),
+                         [["364", ["376", "840"], 100, "s", 0], ["368", ["376", "840"], 40, "s", 0], ["364", ["368"], 30, "s", 0]])
+
+    def test_two_single_states_in_code_order(self):
+        self.assertEqual(risk_scores.group_wars([("s", [("804", "643")], 50, "2026-10")], self.LAST3), [["643", ["804"], 50, "s", 50]])
+
+    def test_foreign_coalition_on_a_soil(self):
+        ev = [("g", [("887", "840"), ("887", "826")], 30, "2026-01"), ("g", [("422", "376")], 60, "2026-09")]
+        self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["422", ["376"], 60, "g", 60], ["887", ["826", "840"], 30, "g", 0]])
+
+    def test_under_25_deaths_left_out(self):
+        self.assertEqual(risk_scores.group_wars([("s", [("643", "804")], 24, "2026-10")], self.LAST3), [])
+
+    def test_several_governments_on_both_sides(self):
+        ev = [("s", [("100", "300"), ("100", "400"), ("200", "300"), ("200", "400"), ("200", "500")], 30, "2026-10")]
+        self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["100", ["300", "400", "500"], 30, "s", 30, ["200"]]])
 
 
 class CheckPerFile(unittest.TestCase):
@@ -153,7 +197,8 @@ def main():
     t = datetime.date.today()
     c = {"%03d" % i: {"s": 10, "l": "low", "h": 10, "hl": "low", "d": 0, "a": 0, "k": 0, "pv": 0.1} for i in range(160)}
     json.dump({"updated": t.isoformat(), "conflict_through": (t - datetime.timedelta(days=30)).isoformat(),
-               "conflict_from": "2025-11", "stability_year": "2025", "c": c, "cp": {}, "w": [["643", "804", 100, "s"]]},
+               "conflict_from": "2025-11", "stability_year": "2025", "c": c, "cp": {}, "w": [["643", ["804"], 100, "s", 30]],
+               "w_from": "2025-11"},
               open(OUT, "w"))
 """
 FAKE_TREND = """import datetime, json, os
@@ -162,7 +207,8 @@ OUT = None
 def main():
     age = 6 if os.environ.get("FAKE_TREND") == "stale" else 1  # a GDELT outage of 5 days leaves a 6-day-old trend
     d = datetime.date.today() - datetime.timedelta(days=age)
-    json.dump({"date": d.isoformat(), "c": {"%03d" % i: {"t": "up"} for i in range(50)}}, open(OUT, "w"))
+    json.dump({"date": d.isoformat(), "from": (d - datetime.timedelta(days=6)).isoformat(),
+               "c": {"%03d" % i: {"t": "up"} for i in range(50)}}, open(OUT, "w"))
 """
 
 
@@ -217,6 +263,9 @@ class PerFilePublication(unittest.TestCase):
     def test_accept_level_changes_option(self):
         r, changed = self.run_risk(old_levels="severe")
         self.assertEqual((changed, r.returncode), ({"risk_daily"}, 1))
+        last = r.stdout.splitlines()[-1]
+        self.assertTrue(last.startswith("FAILED: risk.json blocked by the cap of level changes"), last)
+        self.assertIn("rerun with --accept-level-changes", last)
         r, changed = self.run_risk("--accept-level-changes", old_levels="severe")
         self.assertEqual((changed, r.returncode), ({"risk", "risk_daily"}, 0), r.stdout + r.stderr)
 
@@ -375,6 +424,97 @@ class NewUcdpVersion(unittest.TestCase):
             self.build([1])
 
 
+def war_csv(events):
+    """events: [(id, date YYYY-MM-DD, deaths, country of the event, side_a, side_b)], state-based violence; with
+    "Civilians" as side_b, one-sided violence (fills the months, as real files have events every month)."""
+    rows = [",".join(EVENT_COLUMNS)] + [f'{i},{c},{d},,,,{3 if b == "Civilians" else 1},"{a}","{b}",{day},,,x' for i, day, d, c, a, b in events]
+    return ("\n".join(rows) + "\n").encode()
+
+
+def zipped(name, data):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr(name, data)
+    return buf.getvalue()
+
+
+IR, IL_US = "Government of Iran", "Government of Israel, Government of United States of America"
+OV = "https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip"
+GED = "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+
+
+class WarWindow(unittest.TestCase):
+    """A1 (3rd evaluation of 5 Dec 2026): wars are counted over the same 12 months as d (conflict_from to
+    conflict_through), the missing months of last year taken event by event from the yearly GED file, never x12/n."""
+    THIS_YEAR = ([(1, "2026-02-10", 200, "Iran", IR, IL_US), (2, "2026-09-03", 20, "Iran", IR, IL_US)]
+                 + [(50 + m, f"2026-{m:02d}-05", 0, "Lebanon", "Government of Lebanon", "Civilians") for m in range(1, 11)]
+                 + [(3, "2026-10-01", 5, "Lebanon", IR, "Government of Israel")])
+    LAST_YEAR = [(9, "2025-06-15", 900, "Iran", IR, IL_US), (10, "2025-12-02", 30, "Iran", IR, IL_US)]
+
+    def build(self, ged=True, page_down=False, work=None):
+        work = work or tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, work, True)
+        page = f'<a href="{UCDP}GEDEvent_v26_01_26_09.csv"> <a href="{UCDP}GEDEvent_v26_0_10.csv"> <a href="{OV}">'
+        net = {
+            risk_scores.UCDP_PAGE: (page + (f' <a href="{GED}">' if ged else "")).encode(),
+            UCDP + "GEDEvent_v26_01_26_09.csv": war_csv(self.THIS_YEAR[:-2]),
+            UCDP + "GEDEvent_v26_0_10.csv": war_csv(self.THIS_YEAR[-2:]),
+            OV: zipped("ov.csv", "country,year,sb_total_deaths_best,os_total_deaths_best,ns_total_deaths_best\nIran,2025,1200,0,0\n"),
+            GED: zipped("GEDEvent_v26_1.csv", war_csv(self.LAST_YEAR).decode()),
+            risk_scores.ISO_URL: (b"name,alpha-3,country-code\nIran,IRN,364\nIsrael,ISR,376\nLebanon,LBN,422\n"
+                                  b"United States,USA,840\nPalestine,PSE,275\n"),
+            risk_scores.WB_URL: b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5}]]',
+        }
+        out = io.StringIO()
+
+        def urlopen(req, timeout=None):
+            if page_down and req.full_url == risk_scores.UCDP_PAGE:
+                raise risk_scores.urllib.error.URLError("timed out")
+            return FakeResponse(net[req.full_url])
+        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen)
+        try:
+            risk_scores.WORK, risk_scores.OUT = work, os.path.join(work, "risk.json")
+            risk_scores.urllib.request.urlopen = urlopen
+            with contextlib.redirect_stdout(out):
+                risk_scores.main()
+            return json.load(open(risk_scores.OUT, encoding="utf-8")), out.getvalue()
+        finally:
+            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen = saved
+
+    def test_same_twelve_months_as_d_without_annualising(self):
+        r, _ = self.build()
+        self.assertEqual((r["conflict_from"], r["w_from"], r["conflict_through"]), ("2025-11", "2025-11", "2026-10-31"))
+        # 200 + 20 + 5 this year, 30 in December 2025; June 2025 is outside the 12 months; no x12/10
+        self.assertEqual(r["w"], [["364", ["376", "840"], 255, "s", 25]])
+
+    def test_without_a_source_for_last_year_counts_from_january(self):
+        r, out = self.build(ged=False)
+        self.assertEqual((r["w_from"], r["w"]), ("2026-01", [["364", ["376", "840"], 225, "s", 25]]))
+        self.assertIn("w_from", out)
+
+
+class UcdpPageDown(unittest.TestCase):
+    """A2 (3rd evaluation of 5 Dec 2026): when the UCDP downloads page does not answer, the build uses the files
+    already in the cache and says so, instead of failing."""
+    def test_cached_files_used_and_said(self):
+        t = WarWindow(); t._cleanups = []
+        work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, work, True)
+        first, _ = t.build(work=work)
+        again, out = t.build(page_down=True, work=work)
+        self.assertEqual(again["w"], first["w"])
+        self.assertEqual(again["c"], first["c"])
+        self.assertIn("UCDP downloads page unreachable", out)
+        self.assertIn("UCDP downloads page unreachable", " ".join(risk_scores.NOTES))
+
+    def test_fails_when_nothing_is_cached(self):
+        t = WarWindow(); t._cleanups = []
+        work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, work, True)
+        with self.assertRaises(SystemExit):
+            t.build(page_down=True, work=work)
+
+
 class StraitEvents(unittest.TestCase):
     """A6 (2nd evaluation of 5 Dec 2026): up to 10 events per strait, so the sheet can list as many incidents as its count."""
     def row(self, i):
@@ -435,6 +575,43 @@ class GdeltDay(unittest.TestCase):
         finally:
             risk_trend.WORK, risk_trend.HIST, risk_trend.OUT, risk_trend.get, risk_trend.fips_to_numeric = saved
             shutil.rmtree(work, ignore_errors=True)
+
+
+class TrendWindow(unittest.TestCase):
+    """A3 (3rd evaluation of 5 Dec 2026): with GDELT days missing, the "last 7 days" could cover 10 calendar days or
+    more and still be compared with a week. The build refuses a window over 8 calendar days and writes its first day."""
+    def run_trend(self, missing):
+        work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, work, True)
+        today = datetime.date.today()
+        hist = {(today - datetime.timedelta(days=i)).strftime("%Y%m%d"): {"368": 10} for i in range(1, 65) if i not in missing}
+        json.dump(hist, open(os.path.join(work, "h.json"), "w"))
+        saved = (risk_trend.WORK, risk_trend.HIST, risk_trend.OUT, risk_trend.get, risk_trend.fips_to_numeric)
+        self.addCleanup(lambda: [setattr(risk_trend, k, v) for k, v in zip(("WORK", "HIST", "OUT", "get", "fips_to_numeric"), saved)])
+        risk_trend.WORK, risk_trend.HIST, risk_trend.OUT = work, os.path.join(work, "h.json"), os.path.join(work, "out.json")
+        risk_trend.get = lambda url: (_ for _ in ()).throw(OSError("offline"))
+        risk_trend.fips_to_numeric = lambda: {"IZ": "368"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            risk_trend.main()
+        return json.load(open(risk_trend.OUT, encoding="utf-8")), today
+
+    def test_window_dates_written(self):
+        out, today = self.run_trend(missing=set())
+        self.assertEqual((out["from"], out["date"]), ((today - datetime.timedelta(days=7)).isoformat(), (today - datetime.timedelta(days=1)).isoformat()))
+
+    def test_eight_calendar_days_accepted(self):
+        out, today = self.run_trend(missing={3})
+        self.assertEqual(out["from"], (today - datetime.timedelta(days=8)).isoformat())
+
+    def test_window_over_eight_calendar_days_refused(self):
+        with self.assertRaises(SystemExit) as e:
+            self.run_trend(missing={2, 3, 4})
+        self.assertIn("calendar days", str(e.exception))
+
+    def test_check_daily_refuses_a_long_or_undated_window(self):
+        self.assertEqual(check_daily(dict(daily(), **{"from": "2026-11-28"}), None, TODAY), [])
+        self.assertTrue(any("8 calendar days" in p for p in check_daily(dict(daily(), **{"from": "2026-11-26"}), None, TODAY)))
+        self.assertTrue(any("from" in p for p in check_daily({k: v for k, v in daily().items() if k != "from"}, None, TODAY)))
 
 
 class Branch(unittest.TestCase):

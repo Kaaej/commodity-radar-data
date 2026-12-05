@@ -12,7 +12,9 @@ STRAITS = set(json.loads((Path(__file__).parent / "straits.json").read_text(enco
 MIN_COUNTRIES = 150
 MAX_CONFLICT_AGE = 75   # days: UCDP candidate events come out monthly, about a month late
 MAX_TREND_AGE = 3       # days: GDELT publishes every day
+MAX_TREND_WINDOW = 8   # calendar days covered by the "last 7 days" of the trend (3rd evaluation of 5 Dec 2026)
 MAX_LEVEL_CHANGES = 15  # countries changing level against the published file, same World Bank year (evaluation of 5 Dec 2026)
+LEVEL_CAP = "risk: level-change cap"  # risk.py looks for it to name --accept-level-changes in its FAILED line
 DAY = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-\d{2}$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
@@ -27,10 +29,16 @@ def _event_ok(e):
             and isinstance(e[1], str) and _count(e[2]) and isinstance(e[3], str))
 
 
+def _codes(x):
+    return isinstance(x, list) and len(x) > 0 and all(isinstance(c, str) for c in x)
+
+
 def _war_ok(w):
-    # [country, country, deaths a year, "s" between states or "g" a government on a foreign soil]
-    return (isinstance(w, list) and len(w) == 4 and isinstance(w[0], str) and isinstance(w[1], str)
-            and _count(w[2]) and w[3] in ("s", "g"))
+    # [country, [adversaries], deaths over the 12 months, "s" between states or "g" on a foreign soil, deaths of the
+    # last 3 months], plus [allies] when both sides have several governments (3rd evaluation of 5 Dec 2026)
+    return (isinstance(w, list) and len(w) in (5, 6) and isinstance(w[0], str) and _codes(w[1])
+            and _count(w[2]) and w[3] in ("s", "g") and _count(w[4]) and w[4] <= w[2]
+            and (len(w) == 5 or _codes(w[5])))
 
 
 def _level(s):
@@ -74,7 +82,7 @@ def check_risk(risk, old_risk, today, accept_level_changes=False):
         oc = old_risk.get("c") or {}
         moved = [k for k, v in c.items() if k in oc and v.get("l") != oc[k].get("l")]
         if len(moved) > MAX_LEVEL_CHANGES:
-            p.append(f"risk: {len(moved)} countries change level against the published file (at most {MAX_LEVEL_CHANGES})")
+            p.append(f"{LEVEL_CAP}: {len(moved)} countries change level against the published file (at most {MAX_LEVEL_CHANGES})")
     for cp, v in (risk.get("cp") or {}).items():
         if cp not in STRAITS:
             p.append(f"risk: unknown strait {cp!r}")
@@ -83,14 +91,15 @@ def check_risk(risk, old_risk, today, accept_level_changes=False):
             p.append(f"risk: strait {cp} has events not shaped [date, place, deaths, headline]")
     w = risk.get("w")
     if not isinstance(w, list) or not all(_war_ok(x) for x in w):
-        p.append("risk: wars (w) not shaped [country, country, deaths a year, s or g]")
+        p.append("risk: wars (w) not shaped [country, [adversaries], deaths over 12 months, s or g, deaths of the last 3 months]")
     elif not w:
         p.append("risk: no war listed (w is empty)")
     elif old_risk and isinstance(old_risk.get("w"), list) and len(w) < 0.5 * len(old_risk["w"]):
         p.append(f"risk: {len(w)} wars, fewer than half of the {len(old_risk['w'])} already published")
-    cf = risk.get("conflict_from")
-    if not isinstance(cf, str) or not MONTH.match(cf):
-        p.append(f"risk: conflict_from {cf!r} is not YYYY-MM")
+    for k in ("conflict_from", "w_from"):
+        v = risk.get(k)
+        if not isinstance(v, str) or not MONTH.match(v):
+            p.append(f"risk: {k} {v!r} is not YYYY-MM")
     return p
 
 
@@ -102,6 +111,12 @@ def check_daily(daily, old_daily, today):
             p.append(f"trend: GDELT data stops on {daily.get('date')}, more than {MAX_TREND_AGE} days ago")
     except (TypeError, ValueError):
         p.append(f"trend: unreadable date {daily.get('date')!r}")
+    try:
+        span = (datetime.date.fromisoformat(daily["date"][:10]) - datetime.date.fromisoformat(daily["from"])).days + 1
+        if span > MAX_TREND_WINDOW:
+            p.append(f"trend: the last 7 days run from {daily['from']} to {daily['date']}, more than {MAX_TREND_WINDOW} calendar days")
+    except (KeyError, TypeError, ValueError):
+        p.append(f"trend: unreadable window from {daily.get('from')!r} to {daily.get('date')!r}")
     if not isinstance(daily.get("c"), dict):
         p.append("trend: no country table")
     else:

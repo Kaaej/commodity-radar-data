@@ -5,7 +5,8 @@ Source: GDELT 1.0 daily event files (free, open), https://data.gdeltproject.org/
 For each day, counts the events of violence reported by the world's media (CAMEO root codes 18 assault,
 19 fight, 20 mass violence) by the country where they happen (ActionGeo_CountryCode, FIPS 10-4).
 
-Trend per country: events over the last 7 days against the weekly average of the 8 weeks before.
+Trend per country: events over the last 7 days on file ("from" to "date", refused when GDELT days are missing and
+they cover more than 8 calendar days, 3rd evaluation of 5 Dec 2026) against the weekly average of the 8 weeks before.
 - "up" when the last 7 days reach 1.5 times the usual level, with at least 40 events;
 - "down" when they fall to 0.6 times or less, from a usual level of at least 40 events a week.
 GDELT counts news coverage, not facts on the ground: it only flags a change of attention, never a score.
@@ -22,6 +23,7 @@ OUT = os.path.join(HERE, "live", "risk_daily.json")  # risk.py points it to a te
 FIPS_URL = "https://raw.githubusercontent.com/mysociety/gaze/master/data/fips-10-4-to-iso-country-codes.csv"
 ISO_URL = "https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.csv"
 DAYS = 64
+MAX_WINDOW_DAYS = 8  # the "last 7 days" may skip one missing GDELT day, not more (3rd evaluation of 5 Dec 2026)
 UA = {"User-Agent": "commodity-radar-risk/1.0"}
 
 
@@ -111,6 +113,12 @@ def main():
     if len(days) < 21:
         sys.exit("Not enough GDELT days to compute a trend")
     last7, before = days[:7], days[7:63]
+    iso = lambda d: d[:4] + "-" + d[4:6] + "-" + d[6:]
+    span = (datetime.date.fromisoformat(iso(last7[0])) - datetime.date.fromisoformat(iso(last7[-1]))).days + 1
+    if span > MAX_WINDOW_DAYS:
+        # GDELT days missing: these 7 days would cover a longer stretch and still be compared with a week
+        sys.exit(f"GDELT days missing: the last 7 days on file cover {span} calendar days ({iso(last7[-1])} to "
+                 f"{iso(last7[0])}), more than {MAX_WINDOW_DAYS}; trend not built")
     weeks = len(before) / 7
     codes = {k for d in days for k in hist[d]}
     out = {}
@@ -125,7 +133,8 @@ def main():
         if t or w >= 40:
             out[code] = {"w": w, "b": round(base), "t": t}
     res = {
-        "date": days[0][:4] + "-" + days[0][4:6] + "-" + days[0][6:],
+        "date": iso(days[0]),
+        "from": iso(last7[-1]),  # first day of the "last 7 days" (at most MAX_WINDOW_DAYS calendar days before date)
         "method": "Violent events reported by the media (GDELT, CAMEO codes 18 to 20) over the last 7 days, against the weekly average of the 8 weeks before. Up: 1.5 times or more (40 events minimum). Down: 0.6 times or less. A change of news attention, not a measure of the fighting.",
         "source": {"name": "GDELT Project, daily events", "url": "https://www.gdeltproject.org/"},
         "c": out,
