@@ -48,19 +48,43 @@ def fips_to_numeric():
     return out
 
 
-def day_counts(day, fips):
+# GDELT 1.0 event files: 58 tab-separated columns (57 in older files, without SOURCEURL); EventRootCode is column 28,
+# ActionGeo_CountryCode column 51 (ActionGeo_Type 49, ActionGeo_FullName 50)
+COLUMNS = (57, 58)
+EVENT_ROOT, ACTION_GEO_COUNTRY = 28, 51
+MIN_SHARE = 0.3  # a day below 30% of the usual daily total is a broken file, not a quiet day (lowest seen: 65%)
+
+
+def count_events(lines, fips, usual_total=None):
+    """Violent events (CAMEO roots 18 to 20) by country. Raises ValueError, so the day is skipped and never cached
+    (evaluation of 5 Dec 2026: a cached empty day stayed 64 days), when no line has the GDELT 1.0 width, when nothing
+    is counted, or when the total falls under MIN_SHARE of usual_total."""
+    counts, rows = {}, 0
+    for line in lines:
+        c = line.rstrip("\r\n").split("\t")
+        if len(c) not in COLUMNS:
+            continue
+        rows += 1
+        if c[EVENT_ROOT] not in ("18", "19", "20"):
+            continue
+        code = fips.get(c[ACTION_GEO_COUNTRY])
+        if code:
+            counts[code] = counts.get(code, 0) + 1
+    total = sum(counts.values())
+    if not rows:
+        raise ValueError(f"no line with {' or '.join(map(str, COLUMNS))} columns: GDELT format changed?")
+    if not total:
+        raise ValueError("no violent event counted")
+    if usual_total and total < MIN_SHARE * usual_total:
+        raise ValueError(f"{total} events, under {MIN_SHARE:.0%} of the usual {round(usual_total)}")
+    return counts
+
+
+def day_counts(day, fips, usual_total=None):
     raw = get(f"https://data.gdeltproject.org/events/{day}.export.CSV.zip")
-    counts = {}
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         with z.open(z.namelist()[0]) as f:
-            for line in io.TextIOWrapper(f, encoding="utf-8", errors="replace"):
-                c = line.split("\t")
-                if len(c) < 52 or c[28] not in ("18", "19", "20"):
-                    continue
-                code = fips.get(c[51])
-                if code:
-                    counts[code] = counts.get(code, 0) + 1
-    return counts
+            return count_events(io.TextIOWrapper(f, encoding="utf-8", errors="replace"), fips, usual_total)
 
 
 def main():
@@ -69,11 +93,13 @@ def main():
     hist = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {}
     today = datetime.date.today()
     wanted = [(today - datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(1, DAYS + 1)]
+    totals = sorted(sum(v.values()) for v in hist.values() if v)
+    usual = totals[len(totals) // 2] if len(totals) >= 7 else None  # median daily total of the cached days
     for day in wanted:
         if day in hist:
             continue
         try:
-            hist[day] = day_counts(day, fips)
+            hist[day] = day_counts(day, fips, usual)
             print("GDELT", day, sum(hist[day].values()), "events")
         except Exception as e:  # a missing day is skipped, never fatal
             print("GDELT", day, "skipped:", e)

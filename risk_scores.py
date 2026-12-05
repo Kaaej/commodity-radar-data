@@ -40,6 +40,33 @@ ALIAS = {
     "Macedonia, FYR": "MKD", "North Macedonia": "MKD", "Yemen": "YEM", "Cambodia": "KHM", "Zimbabwe": "ZWE",
 }
 LEVELS = [(80, "severe"), (60, "high"), (40, "elevated"), (20, "guarded"), (0, "low")]
+MAX_UNKNOWN_DEATHS = 25  # an unmatched UCDP country name with this many deaths stops the build (evaluation of 5 Dec 2026)
+MIN_MONTHS_WITHOUT_PREV = 6  # fewer months of this year and no previous-year file: one month would be multiplied by 12
+
+# 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
+# (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count
+SEA = re.compile(r"\b(ships?|vessels?|tankers?|boats?|fishermen|fishing|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
+
+
+def is_sea_incident(headline, place):
+    """A strait incident must say so in its headline. The UCDP place is not read (evaluation of 5 Dec 2026): it says
+    "near the port of Mocha" for air strikes on land."""
+    return bool(SEA.search(headline or ""))
+
+
+def check_unknown(unknown):
+    """unknown: {UCDP country name: deaths}. A name the ISO list does not know is dropped from the scores; from 25 deaths
+    (UCDP's threshold for an armed conflict) that would hide a war, so the build stops until ALIAS is completed."""
+    big = {k: v for k, v in unknown.items() if v >= MAX_UNKNOWN_DEATHS}
+    if big:
+        raise ValueError("UCDP country names not matched, add them to ALIAS: " + ", ".join(f"{k} ({v} deaths)" for k, v in sorted(big.items())))
+
+
+def check_previous_year(prev, n_months, prev_year):
+    """Without last year's country-year file, the 12 months are this year's months annualised: acceptable from 6 months,
+    not before (one month would be multiplied by 12 without warning)."""
+    if not prev and n_months < MIN_MONTHS_WITHOUT_PREV:
+        raise ValueError(f"no {prev_year} UCDP country-year data and only {n_months} month(s) this year: 12 months cannot be estimated")
 
 
 def fetch(url, path, max_days=None):
@@ -70,7 +97,7 @@ def main():
     by_a3 = {r["alpha-3"]: r["country-code"] for r in iso_rows}
 
     deaths, abroad, struck, wars, months, last_date, seen, geo = {}, {}, {}, {}, set(), "", set(), []
-    unknown = set()
+    unknown = {}
     for url in files:
         path = fetch(url, os.path.join(WORK, url.rsplit("/", 1)[1]))
         for r in csv.DictReader(open(path, encoding="utf-8")):
@@ -82,7 +109,7 @@ def main():
             name = re.sub(r"\s*\(.*\)", "", r["country"]).strip()
             code = by_a3.get(ALIAS[name]) if name in ALIAS else by_name.get(name)
             if not code:
-                unknown.add(r["country"]); continue
+                unknown[r["country"]] = unknown.get(r["country"], 0) + int(r["best"] or 0); continue
             # Gaza and the West Bank are coded under Israel by UCDP; the map has a Palestine shape (275)
             if code == by_a3["ISR"] and re.search(r"Gaza|West Bank", r["adm_1"] + " " + r["where_description"]):
                 code = by_a3["PSE"]
@@ -146,11 +173,14 @@ def main():
                 if code:
                     v = lambda k: float(r.get(k) or 0)
                     prev[code] = v("sb_total_deaths_best") + v("os_total_deaths_best") + 0.5 * v("ns_total_deaths_best")
+    check_previous_year(prev, n_months, prev_year)
     fill = (12 - n_months) / 12 if prev else 0
     if n_months < 12 and not prev:
         print(f"Warning: no {prev_year} country-year file yet; the 12 months are projected from {n_months} month(s) of {last_date[:4]}")
     # Israel and Palestine: the country-year file puts Gaza under Israel, so both are projected from this year's months only
     no_fill = {by_a3["ISR"], by_a3["PSE"]}
+
+    check_unknown(unknown)
 
     wb = json.load(open(fetch(WB_URL, os.path.join(WORK, "wgi_pv.json"), max_days=30), encoding="utf-8"))[1]
     stab, stab_year = {}, ""
@@ -165,9 +195,6 @@ def main():
     # straits: incidents at sea or on the strait's coast and islands within 150 km over the last 90 days (UCDP), the facts that
     # light a strait on the map (Arthur, 1 Dec 2026: a strait lit by its neighbour's risk was only a guess)
     cps = {k: tuple(v) for k, v in json.load(open(os.path.join(HERE, "straits.json"), encoding="utf-8")).items()}  # [lon, lat], copied from the site's CHOKE list
-    # 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
-    # (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count
-    sea = re.compile(r"\b(ships?|vessels?|tankers?|boats?|fishermen|fishing|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
     since = (datetime.date.fromisoformat(last_date) - datetime.timedelta(days=90)).isoformat()
     def km(a, b):
         la1, lo1, la2, lo2 = map(math.radians, (a[1], a[0], b[1], b[0]))
@@ -179,7 +206,7 @@ def main():
     straits = {}
     for cp, at in cps.items():
         hits = [r for r in geo if r["date_start"][:10] >= since and km(at, (float(r["longitude"]), float(r["latitude"]))) <= 150
-                and sea.search(r["source_headline"] + " " + r["where_description"])]
+                and is_sea_incident(r["source_headline"], r["where_description"])]
         if hits:
             hits.sort(key=lambda r: r["date_start"], reverse=True)
             straits[cp] = {"n": len(hits), "d": sum(int(r["best"] or 0) for r in hits),
