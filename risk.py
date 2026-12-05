@@ -14,6 +14,11 @@ Usage:
                              while it still had deaths over its last 3 months (a heavy month leaving the window can do
                              that; a cut UCDP file too, so look first). Manual only. Never offered, and never enough,
                              with a problem of the months or a war silenced (7th evaluation of 5 Dec 2026).
+  --accept-strait-drop       same, for a strait that loses every incident while its latest one in the published file is
+                             within the 90-day window (a UCDP revision that recodes the incidents did that for two months,
+                             hormuz_recoded; a cut file too, so look first). Manual only, never with a problem of the months
+                             (8th evaluation of 5 Dec 2026).
+  The options can be given together: when every problem of risk.json has its option, the FAILED line names all of them.
 
 Steps: risk_scores.py (UCDP + World Bank, live/risk.json) and risk_trend.py (GDELT, live/risk_daily.json) write to a
 temporary folder. Each file is then handled on its own (2nd evaluation of 5 Dec 2026): risk_check.check_risk() and
@@ -34,6 +39,9 @@ risk_check.py), and the FAILED line names --accept-level-changes only when the c
 Since the 7th evaluation of 5 Dec 2026, the option is chosen by risk_check.option_for(): none when a problem of the
 months (inside the 12 months or against the reference file) or a war silenced is present, so a cut or altered UCDP
 file is never offered --accept-war-drops nor --accept-level-changes.
+Since the 8th evaluation of 5 Dec 2026, a strait gone has its option (--accept-strait-drop), option_for() names every
+option needed together (a level cap and a war drop at once), and the FAILED line names the countries ("war Russia (643)
+against Ukraine (804)", from the ISO list in the cache).
 Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
@@ -44,6 +52,7 @@ args = sys.argv[1:]
 push, dry = "--push" in args, "--dry-run" in args
 accept_levels = "--accept-level-changes" in args  # manual unblocking of a wave of level changes (see the docstring)
 accept_wars = "--accept-war-drops" in args  # manual unblocking of a war that lost more than half its toll (see the docstring)
+accept_straits = "--accept-strait-drop" in args  # manual unblocking of a strait gone (see the docstring, 8th evaluation)
 
 
 def fail(msg):
@@ -65,15 +74,17 @@ if push and not dry:
              "Run from a checkout of main, or without --push")
 
 import risk_scores, risk_trend  # noqa: E402
-from risk_check import check_risk, check_daily, option_for  # noqa: E402
+from risk_check import check_risk, check_daily, option_for, country_names  # noqa: E402
 
 today = datetime.date.today()
-CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels, accept_wars),
+# country names for the FAILED line (8th evaluation of 5 Dec 2026), read after the build has cached the ISO list
+names = lambda: country_names(os.path.join(risk_scores.WORK, "iso.csv"), getattr(risk_scores, "ALIAS", {}))
+CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels, accept_wars, accept_straits, names()),
           "risk_daily": lambda new, old: check_daily(new, old, today)}
 tmp = Path(tempfile.mkdtemp(prefix="risk-"))
 last_dir = Path(risk_scores.WORK) / "last"  # last output that passed its checks, the reference when live/ has no copy
 ok, failed = {}, {}  # file name: summary of the new file / reason it is not published
-capped = {}  # file name: True when the cap of level changes is its one problem (6th evaluation of 5 Dec 2026)
+capped = {}  # file name: the option(s) that would let it through, from option_for() (8th evaluation of 5 Dec 2026)
 try:
     os.makedirs(risk_scores.WORK, exist_ok=True)
     risk_scores.OUT, risk_trend.OUT = str(tmp / "risk.json"), str(tmp / "risk_daily.json")
@@ -116,11 +127,15 @@ status = ((" | passed, not written (dry run): " if dry else " | published: ") + 
 def end():
     """Last line: OK when both files passed, FAILED (code 1) when one did not, even if the other was published. A risk.json
     held back by the cap of level changes says so first, with the option that lets it through (3rd evaluation of 5 Dec 2026),
-    only when the cap is its one problem (6th evaluation: a cut UCDP file also moves levels)."""
+    only when the cap is its one problem (6th evaluation: a cut UCDP file also moves levels); since the 8th evaluation,
+    with every option needed when each problem has one (cap, war drop, strait gone), never with a problem of the months."""
     if failed:
-        why = {"--accept-level-changes": "the cap of level changes: look at the new levels",
-               "--accept-war-drops": "a war losing more than half its toll: look at the new wars"}
-        cap = f"risk.json blocked by {why[capped['risk']]}, then rerun with {capped['risk']}. " if capped.get("risk") else ""
+        why = {"--accept-level-changes": ("the cap of level changes", "the new levels"),
+               "--accept-war-drops": ("a war losing more than half its toll", "the new wars"),
+               "--accept-strait-drop": ("a strait gone", "the strait's incidents")}
+        opts = (capped.get("risk") or "").split()
+        cap = (f"risk.json blocked by {' and '.join(why[o][0] for o in opts)}: look at {' and '.join(why[o][1] for o in opts)}, "
+               f"then rerun with {' '.join(opts)}. ") if opts else ""
         fail(f"{cap}{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
     print(f"OK ({where}): {msg}")
     sys.exit(0)

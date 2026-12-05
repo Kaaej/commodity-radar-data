@@ -277,6 +277,7 @@ class CheckPerFile(unittest.TestCase):
 FAKE_SCORES = """import datetime, json, os, sys
 WORK = os.environ["RISK_CACHE"]
 OUT = None
+ALIAS = {"Russia": "RUS"}  # short names of the real risk_scores.ALIAS, read by risk.py for the FAILED line
 def main():
     if os.environ.get("FAKE_SCORES") == "fail":
         sys.exit("simulated UCDP outage")
@@ -291,6 +292,8 @@ def main():
         w[0] = ["643", ["804"], 20000, "s", 5000]
     if os.environ.get("FAKE_SCORES") == "cum_half":  # every month cut alike: nothing to see inside the 12 months
         m = {m: 3250 for m in months}
+    if os.environ.get("FAKE_SCORES") == "strait_gone":  # a UCDP revision recodes the Hormuz incidents (hormuz_recoded)
+        cp = {}
     json.dump({"updated": t.isoformat(), "conflict_through": through.isoformat(),
                "conflict_from": months[-1], "stability_year": "2025", "c": c, "cp": cp, "w": w,
                "w_from": months[-1], "m": m, "me": {m: 2000 for m in months}},
@@ -322,11 +325,15 @@ class PerFilePublication(unittest.TestCase):
         live = Path(d, "live"); live.mkdir()
         old = {"risk": risk(), "risk_daily": daily(n=60, date="2026-12-01")}  # differs from what the fakes write
         old["risk"]["stability_year"] = "2025"
+        # the reference's Hormuz incident falls inside the fakes' 90-day window whatever the day the tests run
+        old["risk"]["cp"]["hormuz"]["ev"][0][0] = (datetime.date.today() - datetime.timedelta(days=40)).isoformat()
         for v in old["risk"]["c"].values():
             v["l"] = old_levels
         for n, v in old.items():
             if in_live:
                 (live / f"{n}.json").write_text(json.dumps(v), encoding="utf-8")
+        Path(d, "cache").mkdir()
+        Path(d, "cache", "iso.csv").write_text("name,alpha-3,country-code\nRussian Federation,RUS,643\nUkraine,UKR,804\n", encoding="utf-8")
         self.last = Path(d, "cache", "last")
         for n, v in (last or {}).items():
             self.last.mkdir(parents=True, exist_ok=True)
@@ -371,14 +378,41 @@ class PerFilePublication(unittest.TestCase):
         r, changed = self.run_risk("--accept-level-changes", old_levels="severe")
         self.assertEqual((changed, r.returncode), ({"risk", "risk_daily"}, 0), r.stdout + r.stderr)
 
-    # 6th evaluation of 5 Dec 2026: the option is named only when the cap is the one problem (a cut file also moves
-    # levels; letting it through by hand would publish the cut file)
+    # 6th evaluation of 5 Dec 2026: a cut file also moves levels; letting it through by hand would publish it. Since the
+    # 7th evaluation a cut file trips the months (cum_half), which withholds every option
     def test_accept_level_changes_not_offered_for_a_cut_file(self):
-        r, changed = self.run_risk("--dry-run", scores="cut", old_levels="severe")
+        r, changed = self.run_risk("--dry-run", scores="cum_half", old_levels="severe")
         last = r.stdout.splitlines()[-1]
         self.assertEqual(r.returncode, 1, last)
-        self.assertNotIn("rerun with --accept-level-changes", last)
+        self.assertNotIn("rerun with", last)
         self.assertIn("643", last)
+
+    # 8th evaluation of 5 Dec 2026: cap and war drop together, without a month problem, name both options; the FAILED
+    # line names the countries
+    def test_cap_and_war_drop_name_both_options(self):
+        r, _ = self.run_risk("--dry-run", scores="cut", old_levels="severe")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertIn("rerun with --accept-level-changes --accept-war-drops", last)
+        self.assertIn("the cap of level changes and a war losing more than half its toll", last)
+        self.assertIn("war Russia (643) against Ukraine (804)", last)
+        r, _ = self.run_risk("--dry-run", "--accept-level-changes", "--accept-war-drops", scores="cut", old_levels="severe")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_strait_gone_offers_its_option(self):
+        r, _ = self.run_risk("--dry-run", scores="strait_gone")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertIn("rerun with --accept-strait-drop", last)
+        self.assertIn("hormuz", last)
+        r, _ = self.run_risk("--dry-run", "--accept-strait-drop", scores="strait_gone")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(r.stdout.splitlines()[-1].startswith("OK"))
+
+    def test_options_documented_in_the_header(self):
+        doc = (ROOT / "risk.py").read_text(encoding="utf-8").split('"""')[1]
+        for opt in ("--dry-run", "--push", "--accept-level-changes", "--accept-war-drops", "--accept-strait-drop"):
+            self.assertIn(opt, doc)
 
     # 7th evaluation of 5 Dec 2026: cum_half was refused, but the FAILED line offered --accept-war-drops; a month problem
     # (against the reference or inside the 12 months) withholds every option
@@ -443,6 +477,27 @@ class SeaFilter(unittest.TestCase):
         self.assertFalse(risk_scores.is_sea_incident("Houthi attack on the port city of Al Mukha kills four", ""))
         self.assertFalse(risk_scores.is_sea_incident("Shelling of the port town of Mocha", ""))
         self.assertFalse(risk_scores.is_sea_incident("US, Israeli strikes hit Iran port city near Hormuz strait", ""))
+
+    # A2 (8th evaluation of 5 Dec 2026): "8 fishermen killed as 93 Saudi air, missile strikes hit Yemen" was counted as an
+    # incident at sea; "fishermen" alone needs a word of the sea or of a boat, a ship or a port suffices on its own
+    def test_fishermen_alone_refused(self):
+        self.assertFalse(risk_scores.is_sea_incident("8 fishermen killed as 93 Saudi air, missile strikes hit Yemen", ""))
+        self.assertFalse(risk_scores.is_sea_incident("Fishing village shelled in Hodeidah", ""))
+
+    def test_each_headline_judged_on_its_own(self):
+        # the real event 647471: UCDP joins the headlines of its sources with ";", and "Sea" came from another one
+        h = ("Houthis say 8 fishermen killed as 93 Saudi air, missile strikes hit Yemen;CIMP DAILY ALERT 21 OCT 2026;"
+             "From Sa'ada, Taiz to depths of Sea: Saudi Enemy's massacres are expanding, exposing international complicity")
+        self.assertFalse(risk_scores.is_sea_incident(h, "off the coast of Al Kadahah in Dhubab."))
+        self.assertTrue(risk_scores.is_sea_incident("Clashes in Taiz; Fishing boat hit off Mocha", ""))
+
+    def test_fishermen_with_a_sea_or_boat_word_kept(self):
+        self.assertTrue(risk_scores.is_sea_incident("Fishermen killed at sea off Hodeidah", ""))
+        self.assertTrue(risk_scores.is_sea_incident("Fishing boat hit by missile", ""))
+        self.assertTrue(risk_scores.is_sea_incident("Eritrean navy fires on Yemeni fishermen", ""))
+
+    def test_headline_shown_follows_the_same_rule(self):
+        self.assertEqual(risk_scores.headline("8 fishermen killed as Saudi strikes hit Yemen; Tanker hit off Mocha"), "Tanker hit off Mocha")
 
     def test_port_itself_still_kept(self):
         self.assertTrue(risk_scores.is_sea_incident("Drone strike on Hodeidah port", ""))
@@ -624,9 +679,11 @@ class WarWindow(unittest.TestCase):
 
     WB = b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5}]]'
 
-    def build(self, ged=True, page_down=False, work=None, wb=None, wb_down=False, last_file=None, cum_file=None, min_events=1):
+    def build(self, ged=True, page_down=False, work=None, wb=None, wb_down=False, last_file=None, cum_file=None, min_events=1,
+              last_year=None):
         """wb: World Bank answer; wb_down: the World Bank API raises; last_file: bytes of the latest candidate file;
-        cum_file: bytes of the cumulated candidate file; min_events: MIN_MONTH_EVENTS (one event a month in the fixtures)."""
+        cum_file: bytes of the cumulated candidate file; min_events: MIN_MONTH_EVENTS (one event a month in the fixtures);
+        last_year: events of the yearly GED file (LAST_YEAR by default)."""
         work = work or tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, work, True)
         page = f'<a href="{UCDP}GEDEvent_v26_01_26_09.csv"> <a href="{UCDP}GEDEvent_v26_0_10.csv"> <a href="{OV}">'
@@ -635,9 +692,10 @@ class WarWindow(unittest.TestCase):
             UCDP + "GEDEvent_v26_01_26_09.csv": cum_file or war_csv(self.THIS_YEAR[:-2]),
             UCDP + "GEDEvent_v26_0_10.csv": last_file or war_csv(self.THIS_YEAR[-2:]),
             OV: zipped("ov.csv", "country,year,sb_total_deaths_best,os_total_deaths_best,ns_total_deaths_best\nIran,2025,1200,0,0\n"),
-            GED: zipped("GEDEvent_v26_1.csv", war_csv(self.LAST_YEAR).decode()),
+            GED: zipped("GEDEvent_v26_1.csv", war_csv(self.LAST_YEAR if last_year is None else last_year).decode()),
             risk_scores.ISO_URL: (b"name,alpha-3,country-code\nIran,IRN,364\nIsrael,ISR,376\nLebanon,LBN,422\n"
-                                  b"United States,USA,840\nPalestine,PSE,275\n\"Taiwan, Province of China\",TWN,158\n"),
+                                  b"United States,USA,840\nPalestine,PSE,275\n\"Taiwan, Province of China\",TWN,158\n"
+                                  b"Cambodia,KHM,116\nThailand,THA,764\n"),
             risk_scores.WB_URL: wb or self.WB,
         }
         out = io.StringIO()
@@ -676,6 +734,34 @@ class WarWindow(unittest.TestCase):
         r, out = self.build(ged=False)
         self.assertEqual((r["w_from"], r["w"]), ("2026-01", [["364", ["376", "840"], 225, "s", 25]]))
         self.assertIn("w_from", out)
+
+
+class LastYearInFull(unittest.TestCase):
+    """A1 (8th evaluation of 5 Dec 2026): Cambodia was "Low risk 5" with about 29 deaths on its soil while its war with
+    Thailand counted about 162 deaths: last year's missing months were estimated pro rata for the score but counted event
+    by event for the wars. When the yearly GED file covers them, they now count in d, k and the straits too."""
+    CAMBODIA = [(200 + i, f"2025-12-{i + 8:02d}", 16, "Cambodia", "Government of Cambodia (Kampuchea)", "Government of Thailand")
+                for i in range(8)]  # 128 deaths in December 2025, as in the GED file 26.1
+
+    def setUp(self):
+        self.t = WarWindow(); self.t._cleanups = []
+        self.addCleanup(self.t.doCleanups)
+
+    def test_december_war_counts_in_d_and_k(self):
+        r, _ = self.t.build(last_year=WarWindow.LAST_YEAR + self.CAMBODIA)
+        self.assertGreaterEqual(r["c"]["116"]["d"], 128, r["c"].get("116"))
+        self.assertGreaterEqual(r["c"]["116"]["k"], 1, r["c"].get("116"))
+        self.assertIn(["116", ["764"], 128, "s", 0], r["w"])
+
+    def test_events_replace_the_pro_rata(self):
+        # Iran: 220 deaths this year and 30 in December 2025 (the country-year file says 1,200 for 2025, which pro rata
+        # would add 200); d and w now tell the same story
+        r, _ = self.t.build()
+        self.assertEqual(r["c"]["364"]["d"], 250)
+
+    def test_pro_rata_kept_without_the_yearly_file(self):
+        r, _ = self.t.build(ged=False)
+        self.assertEqual(r["c"]["364"]["d"], 220 + 200)
 
 
 class UcdpPageDown(unittest.TestCase):
@@ -1199,8 +1285,55 @@ class OptionOffered(unittest.TestCase):
         self.assertEqual(option_for([f"{LEVEL_CAP}: x"]), "--accept-level-changes")
         self.assertIsNone(option_for([f"{WAR_DROP}: x", f"{MONTHS}: 2026-05"]))
         self.assertIsNone(option_for([f"{WAR_SILENCED}: x"]))
-        self.assertIsNone(option_for([f"{LEVEL_CAP}: x", f"{WAR_DROP}: y"]))
         self.assertIsNone(option_for([]))
+
+    # 8th evaluation of 5 Dec 2026 (GED passage of June: 5 to 7 months change source, cap and war drop together): every
+    # option needed is named together when all the problems are of kinds that have one, never with a month problem
+    def test_several_kinds_name_every_option(self):
+        from risk_check import option_for, LEVEL_CAP, WAR_DROP, STRAIT_GONE, MONTHS
+        self.assertEqual(option_for([f"{LEVEL_CAP}: x", f"{WAR_DROP}: y"]), "--accept-level-changes --accept-war-drops")
+        self.assertEqual(option_for([f"{STRAIT_GONE}: x"]), "--accept-strait-drop")
+        self.assertEqual(option_for([f"{WAR_DROP}: y", f"{STRAIT_GONE}: x", f"{LEVEL_CAP}: z"]),
+                         "--accept-level-changes --accept-war-drops --accept-strait-drop")
+        self.assertIsNone(option_for([f"{LEVEL_CAP}: x", f"{STRAIT_GONE}: y", f"{MONTHS}: 2026-05"]))
+        self.assertIsNone(option_for([f"{LEVEL_CAP}: x", "risk: only 100 countries scored"]))
+
+
+class StraitGone(unittest.TestCase):
+    """A3 (8th evaluation of 5 Dec 2026, case hormuz_recoded): a UCDP revision that recodes a strait's incidents blocked
+    risk.json for two months with no way through. The problem is tagged STRAIT_GONE and --accept-strait-drop lets it
+    through by hand."""
+    def test_tagged_and_accepted_by_hand(self):
+        from risk_check import STRAIT_GONE
+        r = real(cp={"bab": BASE_CP["bab"]})
+        p = check_risk(r, real(), TODAY)
+        self.assertTrue(p and all(x.startswith(STRAIT_GONE) and "hormuz" in x for x in p), p)
+        self.assertEqual(check_risk(r, real(), TODAY, accept_strait_drops=True), [])
+
+    def test_override_does_not_hide_a_month_problem(self):
+        r = real(cp={"bab": BASE_CP["bab"]}, m={k: 2 * v for k, v in BASE_M.items()})
+        self.assertTrue(check_risk(r, real(), TODAY, accept_strait_drops=True))
+
+
+class CountryNames(unittest.TestCase):
+    """A3 (8th evaluation of 5 Dec 2026): the FAILED line names the countries, "war Russia (643) against Ukraine (804)"."""
+    def test_war_problem_names_the_countries(self):
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        p = check_risk(real(w=w), real(), TODAY, names={"643": "Russia", "804": "Ukraine"})
+        self.assertTrue(any("war Russia (643) against Ukraine (804)" in x for x in p), p)
+
+    def test_codes_alone_without_names(self):
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        self.assertTrue(any("war 643 against 804" in x for x in check_risk(real(w=w), real(), TODAY)))
+
+    def test_short_names_from_the_iso_list(self):
+        from risk_check import country_names
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
+        p = os.path.join(d, "iso.csv")
+        Path(p).write_text('name,alpha-3,country-code\nRussian Federation,RUS,643\nUkraine,UKR,804\n'
+                           '"Iran (Islamic Republic of)",IRN,364\n"Palestine, State of",PSE,275\n', encoding="utf-8")
+        self.assertEqual(country_names(p, {"Russia": "RUS"}), {"643": "Russia", "804": "Ukraine", "364": "Iran", "275": "Palestine"})
+        self.assertEqual(country_names(os.path.join(d, "none.csv")), {})
 
 
 class TrendUpCap(unittest.TestCase):

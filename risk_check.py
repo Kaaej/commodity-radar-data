@@ -18,8 +18,12 @@ more than 30% or a rise of more than 50% is refused, thresholds set on the real 
 deaths not compared for a month that moved from the candidate files to the yearly GED file, msrc); a war whose last
 3 months fall from 1,000 deaths or more to 0 with the same conflict_through is refused (WAR_SILENCED); option_for()
 tells risk.py which option it may name, never with a problem of the months or a war silenced; check_daily refuses
-more than a third of the countries "up"."""
-import datetime, json, re
+more than a third of the countries "up".
+8th evaluation of 5 Dec 2026: a strait gone is tagged STRAIT_GONE (risk.py --accept-strait-drop, hormuz_recoded);
+option_for() names every option needed together when all the problems have one (a cap and a war drop at once, as at
+the GED passage of June), still never with a problem of the months; the messages name the countries ("war Russia (643)
+against Ukraine (804)", names read from the cached ISO list by country_names())."""
+import csv, datetime, json, re
 from pathlib import Path
 
 LEVELS = [(80, "severe"), (60, "high"), (40, "elevated"), (20, "guarded"), (0, "low")]
@@ -43,6 +47,10 @@ WAR_DROP = "risk: war drop"  # risk.py looks for it to name --accept-war-drops (
 # silenced carry their own tags; with either of them, risk.py offers no option (option_for)
 MONTHS = "risk: months"
 WAR_SILENCED = "risk: war silenced"
+# 8th evaluation of 5 Dec 2026 (hormuz_recoded): a strait gone has its tag, so risk.py can name --accept-strait-drop
+STRAIT_GONE = "risk: strait gone"
+# the problems that a manual option lets through, in the order risk.py names them (8th evaluation of 5 Dec 2026)
+OPTIONS = ((LEVEL_CAP, "--accept-level-changes"), (WAR_DROP, "--accept-war-drops"), (STRAIT_GONE, "--accept-strait-drop"))
 # each month of m / me against the same month of the reference file (7th evaluation of 5 Dec 2026). Set on the real
 # UCDP files: from the first release of each month of 2026 (monthly candidate files v26_0_1 to v26_0_10) to the
 # cumulated files v26_01_26_03, 06 and 09, deaths moved by -6% to +22% and events by -6% to +17%; from the 2025
@@ -146,15 +154,36 @@ def _months_against(risk, old):
 
 
 def option_for(problems):
-    """The option risk.py may name in its FAILED line for these problems of risk.json, or None: only when every
-    problem is of its one kind (7th round of 5 Dec 2026), and never with a problem of the months or a war silenced
-    (7th evaluation of 5 Dec 2026: cum_half was offered --accept-war-drops)."""
+    """The option(s) risk.py may name in its FAILED line for these problems of risk.json, or None. Never with a problem
+    of the months or a war silenced (7th evaluation of 5 Dec 2026: cum_half was offered --accept-war-drops), nor with a
+    problem that no option lets through; otherwise every option needed, together, in the order of OPTIONS (8th
+    evaluation of 5 Dec 2026: the GED passage of June moves levels and lowers a war at once)."""
     if not problems or any(x.startswith((MONTHS, WAR_SILENCED)) for x in problems):
         return None
-    for tag, opt in ((LEVEL_CAP, "--accept-level-changes"), (WAR_DROP, "--accept-war-drops")):
-        if all(x.startswith(tag) for x in problems):
-            return opt
-    return None
+    if not all(x.startswith(tuple(t for t, _ in OPTIONS)) for x in problems):
+        return None
+    return " ".join(opt for tag, opt in OPTIONS if any(x.startswith(tag) for x in problems))
+
+
+def country_names(path, alias=None):
+    """{numeric code: short name} from the ISO list cached by risk_scores.py (iso.csv), for the messages (8th
+    evaluation of 5 Dec 2026: "war Russia (643) against Ukraine (804)"). alias: risk_scores.ALIAS {UCDP name: alpha-3},
+    whose short names ("Russia", "Iran") replace the ISO ones ("Russian Federation"). {} when the file cannot be read."""
+    try:
+        rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    except OSError:
+        return {}
+    short = {a3: n for n, a3 in (alias or {}).items()}
+    out = {}
+    for r in rows:
+        name = short.get(r.get("alpha-3")) or re.sub(r"\s*\(.*\)|,\s*State of$", "", r.get("name") or "").strip()
+        if r.get("country-code") and name:
+            out[r["country-code"]] = name
+    return out
+
+
+def _named(code, names):
+    return f"{names[code]} ({code})" if names and code in names else str(code)
 
 
 def _last_months(ym, n):
@@ -167,12 +196,13 @@ def _parties(w):
     return {w[0], *w[1], *(w[5] if len(w) > 5 else [])}
 
 
-def _wars_against(w, old_w, same_through=False):
+def _wars_against(w, old_w, same_through=False, names=None):
     """Each war of the reference with deaths over its last 3 months, against the same pair and kind in w (6th
     evaluation of 5 Dec 2026: a cut UCDP file took Russia-Ukraine from 91,582 to 27,144 deaths). A war regrouped into a
     larger coalition is found among the wars of the same kind that hold all its governments.
     same_through (conflict_through unchanged): a war whose last 3 months fall from MIN_SILENCED deaths or more to 0 is
-    refused under WAR_SILENCED, which no option lets through (7th evaluation of 5 Dec 2026, ru_gone_3m)."""
+    refused under WAR_SILENCED, which no option lets through (7th evaluation of 5 Dec 2026, ru_gone_3m).
+    names: {code: name} for the messages (8th evaluation of 5 Dec 2026)."""
     p = []
     for o in old_w:
         if not (isinstance(o, list) and _war_ok(o)) or not o[4]:
@@ -180,18 +210,20 @@ def _wars_against(w, old_w, same_through=False):
         same = [x for x in w if x[0] == o[0] and x[1] == o[1] and x[3] == o[3]]
         same = same or [x for x in w if x[3] == o[3] and _parties(o) <= _parties(x)]
         now = max((x[2] for x in same), default=0)
+        war = f"war {_named(o[0], names)} against {', '.join(_named(x, names) for x in o[1])} ({o[3]})"
         if same_through and o[4] >= MIN_SILENCED and max((x[4] for x in same), default=0) == 0:
-            p.append(f"{WAR_SILENCED}: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[4]} deaths over its "
+            p.append(f"{WAR_SILENCED}: {war} falls from {o[4]} deaths over its "
                      f"last 3 months to 0, with the same conflict_through: UCDP file cut short?")
         if now < (1 - MAX_WAR_DROP) * o[2]:
-            p.append(f"{WAR_DROP}: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[2]} to {now} deaths, more than "
+            p.append(f"{WAR_DROP}: {war} falls from {o[2]} to {now} deaths, more than "
                      f"{MAX_WAR_DROP:.0%} lost while it had {o[4]} deaths over its last 3 months (UCDP file cut short?)")
     return p
 
 
 def _straits_against(risk, old_cp):
     """A strait of the reference whose latest incident falls inside the new 90-day window may not vanish (6th evaluation
-    of 5 Dec 2026: Hormuz went dark with a cumulated file cut after March)."""
+    of 5 Dec 2026: Hormuz went dark with a cumulated file cut after March). Tagged STRAIT_GONE since the 8th evaluation
+    (a UCDP revision that recodes the incidents is a true reason, let through by hand with --accept-strait-drop)."""
     p = []
     try:
         since = (datetime.date.fromisoformat(str(risk.get("conflict_through"))[:10])
@@ -203,7 +235,7 @@ def _straits_against(risk, old_cp):
         ev = v.get("ev") if isinstance(v, dict) else None
         latest = max((e[0] for e in ev if _event_ok(e)), default="") if isinstance(ev, list) else ""
         if k not in cp and latest >= since:
-            p.append(f"risk: strait {k} gone, while its latest incident ({latest}) is within the {STRAIT_WINDOW} days "
+            p.append(f"{STRAIT_GONE}: strait {k} gone, while its latest incident ({latest}) is within the {STRAIT_WINDOW} days "
                      f"before {str(risk.get('conflict_through'))[:10]} (UCDP file cut short?)")
     return p
 
@@ -213,9 +245,11 @@ def check(risk, daily, old_risk, old_daily, today, accept_level_changes=False):
     return check_risk(risk, old_risk, today, accept_level_changes) + check_daily(daily, old_daily, today)
 
 
-def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_drops=False):
+def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_drops=False, accept_strait_drops=False,
+               names=None):
     """Problems of risk.json alone (UCDP and World Bank), against the published old_risk (None when absent). The
-    problems of the months come first: they name the cause (a cut UCDP file) of most of the others (6th evaluation)."""
+    problems of the months come first: they name the cause (a cut UCDP file) of most of the others (6th evaluation).
+    accept_*: the manual options of risk.py; names: {code: country name} for the messages (8th evaluation)."""
     p = _months(risk)
     if old_risk:
         p += _months_against(risk, old_risk)
@@ -226,9 +260,9 @@ def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_dro
         for score, level in (("s", "l"), ("h", "hl")):
             s = v.get(score)
             if not isinstance(s, (int, float)) or not 0 <= s <= 100:
-                p.append(f"risk: country {code} has score {score}={s!r} outside 0-100")
+                p.append(f"risk: country {_named(code, names)} has score {score}={s!r} outside 0-100")
             elif v.get(level) != _level(s):
-                p.append(f"risk: country {code} level {level}={v.get(level)!r} does not match score {s}")
+                p.append(f"risk: country {_named(code, names)} level {level}={v.get(level)!r} does not match score {s}")
     if risk.get("updated") != today.isoformat():
         p.append(f"risk: built on {risk.get('updated')!r}, not today")
     try:
@@ -272,8 +306,8 @@ def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_dro
     # lets a war silenced through (7th evaluation of 5 Dec 2026)
     if isinstance(w, list) and all(_war_ok(x) for x in w) and old_risk and isinstance(old_risk.get("w"), list):
         same = risk.get("conflict_through") == old_risk.get("conflict_through")
-        p += [x for x in _wars_against(w, old_risk["w"], same) if not (accept_war_drops and x.startswith(WAR_DROP))]
-    if old_risk and isinstance(old_risk.get("cp"), dict):
+        p += [x for x in _wars_against(w, old_risk["w"], same, names) if not (accept_war_drops and x.startswith(WAR_DROP))]
+    if old_risk and isinstance(old_risk.get("cp"), dict) and not accept_strait_drops:
         p += _straits_against(risk, old_risk["cp"])
     for k in ("conflict_from", "w_from"):
         v = risk.get(k)

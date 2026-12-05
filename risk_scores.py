@@ -13,12 +13,18 @@ instability alone stops at 60:
   (nothing below 25 deaths a year, UCDP's threshold for an armed conflict; a government at war abroad is credited
   half of the deaths of that war; Gaza and the West Bank count for Palestine; a country struck on its soil by a foreign
   state 3 times or more gets a conflict part of at least 0.45)
-  (deaths over 12 months = deaths since January + last year's deaths for the missing months, pro rata, from the
-  country-year file; before that file is out, as after a new UCDP version in February, the events of the missing months
-  from the previous version's candidate files; deaths from non-state violence, such as cartels,
+  (deaths over 12 months = deaths since January + last year's missing months event by event from the yearly GED file,
+  which count in d, k (strikes) and the straits as in w since the 8th evaluation of 5 Dec 2026 (Cambodia was "low 5"
+  with 29 deaths while its war with Thailand counted 162); pro rata from the country-year file only when no yearly GED
+  file covers that year (Israel and Palestine then projected from this year's months); before the country-year file is
+  out, as after a new UCDP version in February, the events of the missing months from the previous version's candidate
+  files; deaths from non-state violence, such as cartels,
   gangs and communal clashes, count at half since Arthur's choice of 1 Dec 2026: the score is about geopolitics and flows);
 - instability = (0.5 - stability) / 3, capped between 0 and 1 (a stability of -2.5 gives 1, 0.5 or more gives 0).
 Levels: 0-19 low, 20-39 guarded, 40-59 elevated, 60-79 high, 80+ severe.
+
+Straits, risk.json "cp": an incident needs a ship, a port or a crew in one of its headlines; "fishermen" only with a word
+of the sea or of a boat in the same headline (8th evaluation of 5 Dec 2026, is_sea_incident).
 
 Wars, risk.json "w" (format of the 3rd evaluation of 5 Dec 2026), 25 deaths or more, largest first:
   [country, [adversaries], deaths over the 12 months, kind, deaths of the last 3 months]
@@ -82,13 +88,19 @@ MIN_MONTH_EVENTS = 100  # a month covered by the candidate files has this many e
 # 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
 # (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count;
 # "port city" and "port town" name a town on land, not a harbour (4th evaluation of 5 Dec 2026: an attack on Al Mukha)
-SEA = re.compile(r"\b(ships?|vessels?|tankers?|boats?|fishermen|fishing|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port(?!\s+(?:city|town))|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
+SEA = re.compile(r"\b(ships?|vessels?|tankers?|boats?|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port(?!\s+(?:city|town))|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
+# "fishermen" or "fishing" alone is not enough (8th evaluation of 5 Dec 2026: "8 fishermen killed as 93 Saudi air, missile
+# strikes hit Yemen" was a land strike): they count with a word of the sea or of a boat
+FISH = re.compile(r"\b(fishermen|fisherman|fishing)\b", re.I)
+AT_SEA = re.compile(r"\b(seas?|boats?|dhows?|skiffs?|waters|offshore|coast\s*guard)\b", re.I)
 
 
 def is_sea_incident(headline, place):
     """A strait incident must say so in its headline. The UCDP place is not read (evaluation of 5 Dec 2026): it says
-    "near the port of Mocha" for air strikes on land."""
-    return bool(SEA.search(headline or ""))
+    "near the port of Mocha" for air strikes on land. A ship, a port or a crew is enough; fishermen need a word of the
+    sea or of a boat, in the same headline (8th evaluation of 5 Dec 2026: UCDP joins its sources' headlines with ";", and
+    the "Sea" of another source let "8 fishermen killed as 93 Saudi air, missile strikes hit Yemen" through)."""
+    return any(SEA.search(h) or (FISH.search(h) and AT_SEA.search(h)) for h in re.split(r"\s*;\s*", headline or ""))
 
 
 def check_unknown(unknown):
@@ -132,7 +144,7 @@ def headline(h):
     # UCDP lists several press headlines per event, separated by ";". Shown: the first one that passed the sea filter
     # (3rd round of 5 Dec 2026: the sheet showed a land attack headline for an event kept for another one), else the first.
     parts = [x.strip().strip('"') for x in re.split(r"\s*;\s*", (h or "").strip())]
-    h = next((x for x in parts if SEA.search(x)), parts[0])
+    h = next((x for x in parts if is_sea_incident(x, "")), parts[0])
     return h if len(h) <= 90 else h[:87].rsplit(" ", 1)[0] + "..."
 
 
@@ -498,13 +510,17 @@ def main():
     # year with the country-year file, w takes the events of the missing months from the yearly GED file, else from the
     # previous version's candidate files; without either, w counts from January only (w_from says so)
     w_from = min(months)
+    in_full = False  # last year's missing months read event by event for d, k and the straits too (8th evaluation)
     if prev and len(months) < 12:
         missing = set(months_to_complete(months))
         rows = ged_rows(page, prev_year)
         if rows is not None:
             check_columns(list(rows[0].keys()) if rows else UCDP_READ, f"ged{prev_year}")
-            read_rows(rows, keep=missing, wars_only=True, yearly=True)
+            # 8th evaluation of 5 Dec 2026: Cambodia was "low 5" (29 deaths) while its war with Thailand counted 162,
+            # December 2025 (128 deaths) being pro rata for d but event by event for w; the yearly file now counts in full
+            read_rows(rows, keep=missing, yearly=True)
             w_from = min(missing)
+            in_full = True
         elif prev_files:
             read(prev_files, keep=missing, wars_only=True)
             w_from = min(missing)
@@ -513,11 +529,13 @@ def main():
     m12 = sorted(set(last_months(ym, 12)) & set(world_d))  # the months of m and me (5th evaluation of 5 Dec 2026)
     n_months = max(1, len(months))
     check_previous_year(prev, n_months, prev_year)
-    fill = (12 - n_months) / 12 if prev else 0
+    fill = (12 - n_months) / 12 if prev and not in_full else 0
+    per_year = 12 / n_months if not in_full else 1  # d and a: 12 months of events, or the months read annualised
     if n_months < 12 and not prev:
         print(f"Warning: no {prev_year} country-year file yet; the 12 months are projected from {n_months} month(s) of UCDP candidate events")
-    # Israel and Palestine: the country-year file puts Gaza under Israel, so both are projected from this year's months only
-    no_fill = {by_a3["ISR"], by_a3["PSE"]}
+    # Israel and Palestine: the country-year file puts Gaza under Israel, so with the pro rata both are projected from this
+    # year's months only; with last year's events in full (in_full), Gaza is read as Palestine event by event
+    no_fill = {by_a3["ISR"], by_a3["PSE"]} if not in_full else set()
 
     check_unknown(unknown)
     check_state_sides(nameless)
@@ -550,9 +568,13 @@ def main():
 
     out = {}
     for code in sorted(set(stab) | set(deaths) | set(abroad) | set(prev)):
-        d12 = round(deaths.get(code, 0) + prev.get(code, 0) * fill) if prev and code not in no_fill else round(deaths.get(code, 0) * 12 / n_months)
-
-        a12 = round(abroad.get(code, 0) * 12 / n_months)
+        if in_full:
+            d12 = round(deaths.get(code, 0))
+        elif prev and code not in no_fill:
+            d12 = round(deaths.get(code, 0) + prev.get(code, 0) * fill)
+        else:
+            d12 = round(deaths.get(code, 0) * 12 / n_months)
+        a12 = round(abroad.get(code, 0) * per_year)
         # below 25 deaths a year (UCDP's own threshold for an armed conflict) the conflict part stays at 0: a handful of
         # deaths used to add 15 to 25 points to quiet countries
         part = lambda d: min(1.0, max(0.0, math.log10(1 + d) - math.log10(26)) / (math.log10(50001) - math.log10(26)))
