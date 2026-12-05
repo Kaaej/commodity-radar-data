@@ -74,8 +74,10 @@ def check_previous_year(prev, n_months, prev_year):
 
 
 def headline(h):
-    # UCDP lists several press headlines per event, separated by ";": the first, shortened, says what happened
-    h = re.split(r"\s*;\s*", (h or "").strip())[0].strip().strip('"')
+    # UCDP lists several press headlines per event, separated by ";". Shown: the first one that passed the sea filter
+    # (3rd round of 5 Dec 2026: the sheet showed a land attack headline for an event kept for another one), else the first.
+    parts = [x.strip().strip('"') for x in re.split(r"\s*;\s*", (h or "").strip())]
+    h = next((x for x in parts if SEA.search(x)), parts[0])
     return h if len(h) <= 90 else h[:87].rsplit(" ", 1)[0] + "..."
 
 

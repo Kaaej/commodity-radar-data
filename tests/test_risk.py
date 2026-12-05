@@ -462,5 +462,17 @@ class Branch(unittest.TestCase):
         self.assertTrue(r.stdout.splitlines()[-1].startswith("FAILED"))
 
 
+class StraitHeadline(unittest.TestCase):
+    """The sheet shows the headline that passed the sea filter, not the event's first headline (3rd round, 5 Dec 2026:
+    "Houthi attack on al-Makha kills at least four" was shown for an event kept for another headline)."""
+    def test_sea_headline_preferred(self):
+        import risk_scores
+        self.assertEqual(risk_scores.headline("Houthi attack on al-Makha kills four; Tanker hit off Mocha"), "Tanker hit off Mocha")
+
+    def test_first_headline_when_none_is_maritime(self):
+        import risk_scores
+        self.assertEqual(risk_scores.headline("Clashes in Taiz; Strikes on Hodeidah"), "Clashes in Taiz")
+
+
 if __name__ == "__main__":
     unittest.main()
