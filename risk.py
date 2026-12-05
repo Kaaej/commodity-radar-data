@@ -2,14 +2,23 @@
 d'abord": the layer must update itself before it goes online). No AI, no tokens.
 
 Usage:
-  python3 risk.py            build both files, check them, copy them into live/ when they pass (no git)
-  python3 risk.py --push     same, then commit and push to GitHub (main only) and check the pushed commit online
-  python3 risk.py --dry-run  build and check only, live/ untouched
+  python3 risk.py            build both files, check them, copy into live/ each one that passes (no git)
+  python3 risk.py --push     same, then commit and push the files that passed to GitHub (main only) and check the
+                             pushed commit online
+  python3 risk.py --dry-run  build and check only, live/ untouched (run every morning by a LaunchAgent)
+  --accept-level-changes     with any of the above: lets risk.json through when more than MAX_LEVEL_CHANGES countries
+                             change level against the published file in the same World Bank year (a new stability_year
+                             passes on its own). Manual unblocking only, after a look at the new levels; never in a
+                             scheduled run.
 
 Steps: risk_scores.py (UCDP + World Bank, live/risk.json) and risk_trend.py (GDELT, live/risk_daily.json) write to a
-temporary folder; risk_check.check() compares them with the files already in live/; if anything is wrong, live/ is
-left as it was. Downloads are cached in RISK_CACHE or ~/.cache/commodity-radar-risk.
-The last line printed starts with OK or FAILED. Tests: tests/test_risk.py."""
+temporary folder. Each file is then handled on its own (2nd evaluation of 5 Dec 2026): risk_check.check_risk() and
+check_daily() compare it with the copy already in live/, and it replaces that copy as soon as it passes its own checks;
+a file not built or not passing leaves its copy in live/ as it was, without blocking the other one (a GDELT outage no
+longer holds back risk.json, nor a UCDP or World Bank outage risk_daily.json). Downloads are cached in RISK_CACHE or
+~/.cache/commodity-radar-risk.
+The last line printed starts with OK when both files passed, or FAILED (exit code 1) when one of them did not, even if
+the other was published; it says which files were published and why the others were not. Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
@@ -17,7 +26,7 @@ root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root))
 args = sys.argv[1:]
 push, dry = "--push" in args, "--dry-run" in args
-FILES = ("risk", "risk_daily")
+accept_levels = "--accept-level-changes" in args  # manual unblocking of a wave of level changes (see the docstring)
 
 
 def fail(msg):
@@ -39,65 +48,80 @@ if push and not dry:
              "Run from a checkout of main, or without --push")
 
 import risk_scores, risk_trend  # noqa: E402
-from risk_check import check  # noqa: E402
+from risk_check import check_risk, check_daily  # noqa: E402
 
+today = datetime.date.today()
+CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels),
+          "risk_daily": lambda new, old: check_daily(new, old, today)}
 tmp = Path(tempfile.mkdtemp(prefix="risk-"))
+ok, failed = {}, {}  # file name: summary of the new file / reason it is not published
 try:
     os.makedirs(risk_scores.WORK, exist_ok=True)
     risk_scores.OUT, risk_trend.OUT = str(tmp / "risk.json"), str(tmp / "risk_daily.json")
-    for name, mod in (("UCDP and World Bank scores", risk_scores), ("GDELT trend", risk_trend)):
+    for n, label, mod in (("risk", "UCDP and World Bank scores", risk_scores), ("risk_daily", "GDELT trend", risk_trend)):
         try:
             mod.main()
+            new = json.loads((tmp / f"{n}.json").read_text(encoding="utf-8"))
         except BaseException as e:  # SystemExit from the scripts included
-            fail(f"{name} not built ({type(e).__name__}: {e}); live/ untouched")
-    new = {n: json.loads((tmp / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
-    old = {}
-    for n in FILES:
+            failed[n] = f"{label} not built ({type(e).__name__}: {e})"
+            continue
         p = root / "live" / f"{n}.json"
-        old[n] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-    problems = check(new["risk"], new["risk_daily"], old["risk"], old["risk_daily"], datetime.date.today())
-    if problems:
-        fail("checks not passed, live/ untouched: " + "; ".join(problems[:8]))
-    r, d = new["risk"], new["risk_daily"]
-    msg = (f"Risk layer {r['updated']}: {len(r['c'])} countries, conflict data through {r['conflict_through']}, "
-           f"{len(r.get('cp') or {})} straits with incidents, trend through {d['date']}")
-    if dry:
-        print("OK (dry run, live/ untouched): " + msg)
-        sys.exit(0)
-    for n in FILES:
-        shutil.copyfile(tmp / f"{n}.json", root / "live" / f"{n}.json")
+        problems = CHECKS[n](new, json.loads(p.read_text(encoding="utf-8")) if p.exists() else None)
+        if problems:
+            failed[n] = "checks not passed: " + "; ".join(problems[:8])
+            continue
+        ok[n] = (f"{len(new['c'])} countries, conflict data through {new['conflict_through']}, "
+                 f"{len(new.get('cp') or {})} straits with incidents") if n == "risk" else f"trend through {new['date']}"
+        if not dry:
+            shutil.copyfile(tmp / f"{n}.json", p)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-if not push:
-    print("OK (written to live/, not pushed): " + msg)
+where = "dry run, live/ untouched" if dry else ("written to live/, not pushed" if not push else "written to live/")
+msg = f"Risk layer {today.isoformat()}: " + "; ".join(f"{n}.json {v}" for n, v in ok.items())
+status = ((" | passed, not written (dry run): " if dry else " | published: ") + ", ".join(f"{n}.json" for n in ok) if ok else "") + \
+    "".join(f" | {n}.json NOT published, live/{n}.json left as it was: {why}" for n, why in failed.items())
+
+
+def end():
+    """Last line: OK when both files passed, FAILED (code 1) when one did not, even if the other was published."""
+    if failed:
+        fail(f"{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
+    print(f"OK ({where}): {msg}")
     sys.exit(0)
 
-git("add", *[f"live/{n}.json" for n in FILES], check=True)
+
+if dry or not push or not ok:
+    end()
+
+git("add", *[f"live/{n}.json" for n in ok], check=True)
 if git("diff", "--cached", "--quiet").returncode == 0:
-    print("OK (nothing changed): " + msg)
-    sys.exit(0)
+    where = "nothing changed"
+    end()
 try:
     git("commit", "-q", "-m", msg, check=True)
     git("pull", "-q", "--rebase", "origin", "main", check=True)  # a GitHub Action also commits live/market.json
     git("push", "-q", "origin", "HEAD:main", check=True)
 except subprocess.CalledProcessError as e:
-    fail(f"commit or push failed ({(e.stderr or '').strip()[:300]})")
+    fail(f"commit or push failed ({(e.stderr or '').strip()[:300]})" + status)
 sha = git("rev-parse", "HEAD").stdout.strip()
 from online import raw_base  # noqa: E402
 try:
     base = raw_base(sha)
 except ValueError as e:
-    fail(f"pushed, but the commit hash cannot be read ({e})")
+    fail(f"pushed, but the commit hash cannot be read ({e})" + status)
 deadline = time.time() + 180
+first = next(iter(ok))  # the pushed commit must serve a file published by this run
+want = json.loads((root / "live" / f"{first}.json").read_text(encoding="utf-8"))
 while True:
     try:
-        got = json.load(urllib.request.urlopen(urllib.request.Request(base + "risk.json", headers={"User-Agent": "commodity-radar-data-check/1.0"}), timeout=20))
-        if got.get("updated") == r["updated"] and len(got.get("c") or {}) == len(r["c"]):
+        got = json.load(urllib.request.urlopen(urllib.request.Request(base + f"{first}.json", headers={"User-Agent": "commodity-radar-data-check/1.0"}), timeout=20))
+        if got == want:
             break
     except Exception:
         pass
     if time.time() > deadline:
-        fail(f"pushed to GitHub but commit {sha[:7]} does not serve live/risk.json after 3 minutes")
+        fail(f"pushed to GitHub but commit {sha[:7]} does not serve live/{first}.json after 3 minutes" + status)
     time.sleep(15)
-print("OK: published and checked online: " + msg)
+where = "published and checked online"
+end()

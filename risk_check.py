@@ -1,7 +1,9 @@
 """Checks the geopolitical risk files before they are published (5 Dec 2026). Pure function, no network, no writing.
 
-check(new_risk, new_daily, old_risk, old_daily, today) returns the list of problems; an empty list means publishable.
-old_* are the files already in live/ (None when absent): a run never replaces them with a much poorer file."""
+check_risk(new_risk, old_risk, today, accept_level_changes=False) and check_daily(new_daily, old_daily, today) return
+the problems of each file (2nd evaluation of 5 Dec 2026: risk.py publishes each file on its own); an empty list means
+publishable. check() returns both lists, for compatibility. old_* are the files already in live/ (None when absent):
+a run never replaces them with a much poorer file."""
 import datetime, json, re
 from pathlib import Path
 
@@ -10,7 +12,7 @@ STRAITS = set(json.loads((Path(__file__).parent / "straits.json").read_text(enco
 MIN_COUNTRIES = 150
 MAX_CONFLICT_AGE = 75   # days: UCDP candidate events come out monthly, about a month late
 MAX_TREND_AGE = 3       # days: GDELT publishes every day
-MAX_LEVEL_CHANGES = 15  # countries changing level against the published file (evaluation of 5 Dec 2026)
+MAX_LEVEL_CHANGES = 15  # countries changing level against the published file, same World Bank year (evaluation of 5 Dec 2026)
 DAY = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-\d{2}$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
@@ -39,7 +41,13 @@ def _age(day, today):
     return (today - datetime.date.fromisoformat(str(day)[:10])).days
 
 
-def check(risk, daily, old_risk, old_daily, today):
+def check(risk, daily, old_risk, old_daily, today, accept_level_changes=False):
+    """Both files at once (kept for compatibility): the problems of check_risk then those of check_daily."""
+    return check_risk(risk, old_risk, today, accept_level_changes) + check_daily(daily, old_daily, today)
+
+
+def check_risk(risk, old_risk, today, accept_level_changes=False):
+    """Problems of risk.json alone (UCDP and World Bank), against the published old_risk (None when absent)."""
     p = []
     c = risk.get("c") or {}
     if len(c) < MIN_COUNTRIES:
@@ -60,7 +68,9 @@ def check(risk, daily, old_risk, old_daily, today):
         p.append(f"risk: unreadable conflict_through {risk.get('conflict_through')!r}")
     if old_risk and len(c) < 0.9 * len(old_risk.get("c") or {}):
         p.append(f"risk: {len(c)} countries, fewer than 90% of the {len(old_risk['c'])} already published")
-    if old_risk:
+    # a new World Bank year moves many levels at once (yearly update): not a broken build (2nd evaluation of 5 Dec 2026);
+    # risk.py --accept-level-changes lets a wave through by hand after a look at the new file
+    if old_risk and not accept_level_changes and risk.get("stability_year") == old_risk.get("stability_year"):
         oc = old_risk.get("c") or {}
         moved = [k for k, v in c.items() if k in oc and v.get("l") != oc[k].get("l")]
         if len(moved) > MAX_LEVEL_CHANGES:
@@ -74,9 +84,19 @@ def check(risk, daily, old_risk, old_daily, today):
     w = risk.get("w")
     if not isinstance(w, list) or not all(_war_ok(x) for x in w):
         p.append("risk: wars (w) not shaped [country, country, deaths a year, s or g]")
+    elif not w:
+        p.append("risk: no war listed (w is empty)")
+    elif old_risk and isinstance(old_risk.get("w"), list) and len(w) < 0.5 * len(old_risk["w"]):
+        p.append(f"risk: {len(w)} wars, fewer than half of the {len(old_risk['w'])} already published")
     cf = risk.get("conflict_from")
     if not isinstance(cf, str) or not MONTH.match(cf):
         p.append(f"risk: conflict_from {cf!r} is not YYYY-MM")
+    return p
+
+
+def check_daily(daily, old_daily, today):
+    """Problems of risk_daily.json alone (GDELT trend), against the published old_daily (None when absent)."""
+    p = []
     try:
         if _age(daily.get("date"), today) > MAX_TREND_AGE:
             p.append(f"trend: GDELT data stops on {daily.get('date')}, more than {MAX_TREND_AGE} days ago")
