@@ -19,11 +19,17 @@ def lvl(s):
     return next(n for f, n in LEVELS if s >= f)
 
 
+def months12(through):
+    import risk_scores
+    return sorted(risk_scores.last_months(through[:7], 12))
+
+
 def risk(n=160, through="2026-11-30"):
     c = {f"{i:03d}": {"s": i % 101, "l": lvl(i % 101), "h": i % 101, "hl": lvl(i % 101), "d": 0, "a": 0, "k": 0, "pv": 0.1} for i in range(n)}
     return {"updated": "2026-12-05", "conflict_through": through, "conflict_from": "2025-11", "stability_year": "2025", "c": c,
             "cp": {"hormuz": {"n": 1, "d": 1, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"]]}},
-            "w": [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]], "w_from": "2025-11"}
+            "w": [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]], "w_from": "2025-11",
+            "m": {m: 13000 for m in months12(through)}, "me": {m: 2000 for m in months12(through)}}
 
 
 def daily(n=50, date="2026-12-04"):
@@ -145,6 +151,38 @@ class Check(unittest.TestCase):
             self.assertTrue(any("conflict_from" in p for p in check(r, daily(), None, None, TODAY)), bad)
 
 
+class MonthlyTotals(unittest.TestCase):
+    """A1 (5th evaluation of 5 Dec 2026): a new UCDP monthly file cut to 15 lines, or with every death at 0, passed as
+    OK (Russia-Ukraine over 3 months fell from 18,704 to 12,468). risk.json carries the world's deaths (m) and events (me)
+    by month; the latest month may not fall under 30% of the median of the 11 months before."""
+    def last(self, deaths, events):
+        r = risk(); r["m"]["2026-11"], r["me"]["2026-11"] = deaths, events
+        return check_risk(r, None, TODAY)
+
+    def test_normal_month_passes(self):
+        self.assertEqual(self.last(9000, 1500), [])
+
+    def test_truncated_file_refused(self):
+        p = self.last(210, 14)
+        self.assertTrue(any("2026-11" in x and "deaths" in x for x in p), p)
+        self.assertTrue(any("2026-11" in x and "events" in x for x in p), p)
+
+    def test_deaths_at_zero_refused(self):
+        p = self.last(0, 2000)
+        self.assertTrue(any("2026-11" in x and "deaths" in x for x in p), p)
+        self.assertFalse(any("events" in x for x in p), p)
+
+    def test_threshold_is_30_percent_of_the_median(self):
+        self.assertEqual(self.last(3900, 600), [])
+        self.assertTrue(self.last(3899, 600))
+        self.assertTrue(self.last(3900, 599))
+
+    def test_missing_or_malformed_totals_refused(self):
+        for k, bad in (("m", None), ("me", None), ("m", {"2026-11": "x"}), ("m", {})):
+            r = risk(); r[k] = bad
+            self.assertTrue(any(k in x for x in check_risk(r, None, TODAY)), (k, bad))
+
+
 class WarGrouping(unittest.TestCase):
     """A1 (3rd evaluation of 5 Dec 2026): a coalition keeps one entry with its whole toll, distinct campaigns stay apart,
     and each entry carries the deaths of the last 3 months. Events: (kind, links, deaths, month); links are
@@ -152,29 +190,50 @@ class WarGrouping(unittest.TestCase):
     LAST3 = {"2026-08", "2026-09", "2026-10"}
 
     def test_coalition_is_one_entry_with_its_whole_toll(self):
-        ev = [("s", [("364", "376"), ("364", "840")], 100, "2026-03"), ("s", [("364", "376")], 3, "2026-09"),
-              ("s", [("840", "364"), ("376", "364")], 10, "2026-10")]
+        ev = [("s", [("364", "376"), ("364", "840")], 100, "2026-03-01"), ("s", [("364", "376")], 3, "2026-09-01"),
+              ("s", [("840", "364"), ("376", "364")], 10, "2026-10-01")]
         self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["364", ["376", "840"], 113, "s", 13]])
 
     def test_distinct_campaigns_stay_apart(self):
-        ev = [("s", [("364", "376"), ("364", "840")], 100, "2026-03"), ("s", [("368", "376"), ("368", "840")], 40, "2026-03"),
-              ("s", [("364", "368")], 30, "2026-02")]
+        ev = [("s", [("364", "376"), ("364", "840")], 100, "2026-03-01"), ("s", [("368", "376"), ("368", "840")], 40, "2026-03-01"),
+              ("s", [("364", "368")], 30, "2026-02-01")]
         self.assertEqual(risk_scores.group_wars(ev, self.LAST3),
                          [["364", ["376", "840"], 100, "s", 0], ["368", ["376", "840"], 40, "s", 0], ["364", ["368"], 30, "s", 0]])
 
     def test_two_single_states_in_code_order(self):
-        self.assertEqual(risk_scores.group_wars([("s", [("804", "643")], 50, "2026-10")], self.LAST3), [["643", ["804"], 50, "s", 50]])
+        self.assertEqual(risk_scores.group_wars([("s", [("804", "643")], 50, "2026-10-01")], self.LAST3), [["643", ["804"], 50, "s", 50]])
 
     def test_foreign_coalition_on_a_soil(self):
-        ev = [("g", [("887", "840"), ("887", "826")], 30, "2026-01"), ("g", [("422", "376")], 60, "2026-09")]
+        ev = [("g", [("887", "840"), ("887", "826")], 20, "2026-01-02"), ("g", [("887", "840"), ("887", "826")], 10, "2026-01-03"),
+              ("g", [("422", "376")], 30, "2026-09-01"), ("g", [("422", "376")], 30, "2026-09-02")]
         self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["422", ["376"], 60, "g", 60], ["887", ["826", "840"], 30, "g", 0]])
 
     def test_under_25_deaths_left_out(self):
-        self.assertEqual(risk_scores.group_wars([("s", [("643", "804")], 24, "2026-10")], self.LAST3), [])
+        self.assertEqual(risk_scores.group_wars([("s", [("643", "804")], 24, "2026-10-01")], self.LAST3), [])
 
     def test_several_governments_on_both_sides(self):
-        ev = [("s", [("100", "300"), ("100", "400"), ("200", "300"), ("200", "400"), ("200", "500")], 30, "2026-10")]
+        ev = [("s", [("100", "300"), ("100", "400"), ("200", "300"), ("200", "400"), ("200", "500")], 30, "2026-10-01")]
         self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["100", ["300", "400", "500"], 30, "s", 30, ["200"]]])
+
+    # A2 (5th evaluation of 5 Dec 2026): "Houthi forces fight in Iraq, about 27 deaths" was 3 events of one day (29 July
+    # 2026, Mosul and Diyala), a UCDP coding error; a war on a foreign soil needs events on 2 distinct days at least
+    HOUTHIS_IN_IRAQ = [("g", [("368", "887")], 9, "2026-07-29"), ("g", [("368", "887")], 9, "2026-07-29"),
+                       ("g", [("368", "887")], 9, "2026-07-29")]
+
+    def test_foreign_soil_war_of_a_single_day_set_aside_and_listed(self):
+        dropped = []
+        self.assertEqual(risk_scores.group_wars(self.HOUTHIS_IN_IRAQ, self.LAST3, dropped=dropped), [])
+        self.assertEqual(dropped, [["368", ["887"], 27, "g", 0]])
+
+    def test_foreign_soil_war_on_two_days_kept(self):
+        ev = self.HOUTHIS_IN_IRAQ[:2] + [("g", [("368", "887")], 9, "2026-07-30")]
+        dropped = []
+        self.assertEqual(risk_scores.group_wars(ev, self.LAST3, dropped=dropped), [["368", ["887"], 27, "g", 0]])
+        self.assertEqual(dropped, [])
+
+    def test_war_between_states_of_a_single_day_kept(self):
+        ev = [("s", [("116", "764")], 30, "2026-07-24")]
+        self.assertEqual(risk_scores.group_wars(ev, self.LAST3), [["116", ["764"], 30, "s", 0]])
 
 
 class CheckPerFile(unittest.TestCase):
@@ -196,9 +255,11 @@ def main():
         sys.exit("simulated UCDP outage")
     t = datetime.date.today()
     c = {"%03d" % i: {"s": 10, "l": "low", "h": 10, "hl": "low", "d": 0, "a": 0, "k": 0, "pv": 0.1} for i in range(160)}
-    json.dump({"updated": t.isoformat(), "conflict_through": (t - datetime.timedelta(days=30)).isoformat(),
+    through = t - datetime.timedelta(days=30)
+    months = ["%d-%02d" % (through.year - (through.month <= k), (through.month - 1 - k) % 12 + 1) for k in range(12)]
+    json.dump({"updated": t.isoformat(), "conflict_through": through.isoformat(),
                "conflict_from": "2025-11", "stability_year": "2025", "c": c, "cp": {}, "w": [["643", ["804"], 100, "s", 30]],
-               "w_from": "2025-11"},
+               "w_from": "2025-11", "m": {m: 13000 for m in months}, "me": {m: 2000 for m in months}},
               open(OUT, "w"))
 """
 FAKE_TREND = """import datetime, json, os
@@ -542,6 +603,13 @@ class WarWindow(unittest.TestCase):
         # 200 + 20 + 5 this year, 30 in December 2025; June 2025 is outside the 12 months; no x12/10
         self.assertEqual(r["w"], [["364", ["376", "840"], 255, "s", 25]])
 
+    def test_world_totals_by_month_written(self):
+        r, _ = self.build()
+        self.assertEqual((r["m"]["2025-12"], r["m"]["2026-01"], r["m"]["2026-02"], r["m"]["2026-10"]), (30, 0, 200, 5))
+        self.assertEqual((r["me"]["2025-12"], r["me"]["2026-02"], r["me"]["2026-10"]), (1, 2, 2))
+        self.assertNotIn("2025-06", r["m"])  # outside the 12 months
+        self.assertEqual(sorted(r["m"]), sorted(r["me"]))
+
     def test_without_a_source_for_last_year_counts_from_january(self):
         r, out = self.build(ged=False)
         self.assertEqual((r["w_from"], r["w"]), ("2026-01", [["364", ["376", "840"], 225, "s", 25]]))
@@ -633,6 +701,14 @@ class UcdpSides(unittest.TestCase):
     def test_unclear_actors_placeholder_tolerated(self):
         # UCDP candidate files code state-based events of unclear actors "XXX<country number>" on both sides
         self.t.build(last_file=war_csv([(7, "2026-10-02", 400, "Iran", "XXX630", "XXX630")]))
+
+    # A2 (5th evaluation of 5 Dec 2026): a war on a foreign soil of a single day is left out of w and named in NOTES
+    def test_single_day_foreign_soil_war_listed_in_notes(self):
+        one_day = war_csv([(7, "2026-10-02", 20, "Lebanon", "Government of Israel", "Hezbollah"),
+                           (8, "2026-10-02", 20, "Lebanon", "Government of Israel", "Hezbollah")])
+        r, _ = self.t.build(last_file=one_day)
+        self.assertFalse(any(w[0] == "422" for w in r["w"]), r["w"])
+        self.assertTrue(any("set aside" in n and "422" in n and "376" in n for n in risk_scores.NOTES), risk_scores.NOTES)
 
     def test_renamed_column_named_in_the_error(self):
         data = war_csv(WarWindow.THIS_YEAR[-2:]).replace(b"side_a,", b"side_a_name,", 1)

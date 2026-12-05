@@ -22,7 +22,9 @@ the other was published; it says which files were published and why the others w
 cap of level changes starts the FAILED line with that cause and the option --accept-level-changes (3rd evaluation).
 Each file that passes its checks, dry run included, is also kept in the cache folder last/ (4th evaluation of 5 Dec 2026);
 when live/ has no copy of a file, the checks compare the new file with that last output, so the level and war
-comparisons run every day; the FAILED line then names last/. Tests: tests/test_risk.py."""
+comparisons run every day; the FAILED line then names last/. Since the 5th evaluation of 5 Dec 2026 the OK line also
+names the wars set aside from w (a war on a foreign soil with all its events on one day), and a latest UCDP month far
+below the others (file cut short or emptied) is refused by check_risk. Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 

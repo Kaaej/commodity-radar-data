@@ -3,7 +3,9 @@
 check_risk(new_risk, old_risk, today, accept_level_changes=False) and check_daily(new_daily, old_daily, today) return
 the problems of each file (2nd evaluation of 5 Dec 2026: risk.py publishes each file on its own); an empty list means
 publishable. check() returns both lists, for compatibility. old_* are the files already in live/ (None when absent):
-a run never replaces them with a much poorer file."""
+a run never replaces them with a much poorer file. check_risk also reads the world totals by month of the new file
+(m deaths, me events): the month of conflict_through under 30% of the median of the 11 months before is refused
+(5th evaluation of 5 Dec 2026: a UCDP file cut to 15 lines, or with every death at 0, passed)."""
 import datetime, json, re
 from pathlib import Path
 
@@ -14,6 +16,8 @@ MAX_CONFLICT_AGE = 75   # days: UCDP candidate events come out monthly, about a 
 MAX_TREND_AGE = 3       # days: GDELT publishes every day
 MAX_TREND_WINDOW = 8   # calendar days covered by the "last 7 days" of the trend (3rd evaluation of 5 Dec 2026)
 MAX_LEVEL_CHANGES = 15  # countries changing level against the published file, same World Bank year (evaluation of 5 Dec 2026)
+MIN_MONTH_SHARE = 0.3  # latest month of m / me against the median of the months before (5th evaluation of 5 Dec 2026)
+MIN_MONTHS_COMPARED = 3  # fewer earlier months: nothing to compare with
 LEVEL_CAP = "risk: level-change cap"  # risk.py looks for it to name --accept-level-changes in its FAILED line
 DAY = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-\d{2}$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -47,6 +51,31 @@ def _level(s):
 
 def _age(day, today):
     return (today - datetime.date.fromisoformat(str(day)[:10])).days
+
+
+def _months(risk):
+    """Problems of the world totals by month (m: deaths, me: events): a new UCDP file cut short or with every death at 0
+    passed as OK (5th evaluation of 5 Dec 2026). The latest month (that of conflict_through) may not fall under
+    MIN_MONTH_SHARE of the median of the 11 months before, in deaths or in events."""
+    p = []
+    for k, what in (("m", "deaths"), ("me", "events")):
+        v = risk.get(k)
+        if not isinstance(v, dict) or not v or not all(isinstance(m, str) and MONTH.match(m) and _count(n) for m, n in v.items()):
+            p.append(f"risk: world {what} by month ({k}) missing or not shaped {{YYYY-MM: count}}")
+            continue
+        last = str(risk.get("conflict_through"))[:7]
+        if last not in v:
+            p.append(f"risk: world {what} by month ({k}) lack {last}, the month of conflict_through")
+            continue
+        before = sorted([v[m] for m in sorted(v) if m < last][-11:])
+        if len(before) < MIN_MONTHS_COMPARED:
+            continue
+        mid = len(before) // 2
+        median = before[mid] if len(before) % 2 else (before[mid - 1] + before[mid]) / 2
+        if v[last] < MIN_MONTH_SHARE * median:
+            p.append(f"risk: {last} has {v[last]} world {what}, under {MIN_MONTH_SHARE:.0%} of the median {round(median)} "
+                     f"of the months before (UCDP file cut short or empty?)")
+    return p
 
 
 def check(risk, daily, old_risk, old_daily, today, accept_level_changes=False):
@@ -96,6 +125,7 @@ def check_risk(risk, old_risk, today, accept_level_changes=False):
         p.append("risk: no war listed (w is empty)")
     elif old_risk and isinstance(old_risk.get("w"), list) and len(w) < 0.5 * len(old_risk["w"]):
         p.append(f"risk: {len(w)} wars, fewer than half of the {len(old_risk['w'])} already published")
+    p += _months(risk)
     for k in ("conflict_from", "w_from"):
         v = risk.get(k)
         if not isinstance(v, str) or not MONTH.match(v):

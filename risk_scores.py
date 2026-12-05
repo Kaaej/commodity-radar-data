@@ -31,7 +31,11 @@ Wars, risk.json "w" (format of the 3rd evaluation of 5 Dec 2026), 25 deaths or m
     last year's missing months event by event (yearly GED file, else the previous version's candidate files), never
     annualised; "w_from" later than conflict_from means no source covered last year's months;
   - deaths of the last 3 months: the month of conflict_through and the two before (0: no deadly fighting lately);
-  - a 6th item [allies] only when both sides have several governments (country = first of the smaller side).
+  - a 6th item [allies] only when both sides have several governments (country = first of the smaller side);
+  - a "g" war whose events all fall on one day is set aside and named in NOTES (5th evaluation of 5 Dec 2026: "Houthi
+    forces fight in Iraq", 27 deaths in 3 events of 29 July 2026, was a UCDP coding error).
+World totals, risk.json "m" and "me" (5th evaluation of 5 Dec 2026): deaths (UCDP best, every kind in full) and events
+of the whole world by month over the 12 months, so risk_check can refuse a new monthly file cut short or emptied.
 If the UCDP downloads page does not answer, the build uses the UCDP files already in the cache and says so (NOTES);
 likewise for the World Bank API, with a valid cached file of any age (the indicator is annual; 4th evaluation of 5 Dec 2026).
 World Bank rows without an ISO code ("Taiwan, China", Jersey, Reunion...) are matched by name (WB_ALIAS).
@@ -116,16 +120,19 @@ def strait_summary(hits):
 
 
 MIN_WAR_DEATHS = 25  # a war is listed in w from 25 deaths over the 12 months (UCDP's threshold for an armed conflict)
+MIN_SOIL_WAR_DAYS = 2  # a war on a foreign soil ("g") needs events on 2 distinct days (5th evaluation of 5 Dec 2026)
 
 
-def group_wars(events, last3, min_deaths=MIN_WAR_DEATHS):
-    """Wars of risk.json "w" (3rd evaluation of 5 Dec 2026). events: [(kind, links, deaths, "YYYY-MM")], one per UCDP
+def group_wars(events, last3, min_deaths=MIN_WAR_DEATHS, dropped=None):
+    """Wars of risk.json "w" (3rd evaluation of 5 Dec 2026). events: [(kind, links, deaths, "YYYY-MM-DD")], one per UCDP
     event; links: (side A government, side B government) for "s", (soil, foreign government) for "g". The links of one
     event belong to the same war, so a coalition (Iran against Israel and the United States) makes one entry with its
     whole toll; two campaigns that never share an event stay apart (Iraq against the same coalition).
     Returns [country, [adversaries], deaths, kind, deaths in the months of last3] (+ [allies] when both sides have
     several governments), 25 deaths or more, largest first. For "s" the country is the side with fewer governments
-    (codes in order between two single states); for "g" it is the soil and the adversaries are the foreign governments."""
+    (codes in order between two single states); for "g" it is the soil and the adversaries are the foreign governments.
+    A "g" war whose events all fall on one day is set aside (5th evaluation of 5 Dec 2026: "Houthi forces fight in Iraq",
+    3 events of 29 July 2026 in Mosul and Diyala, was a UCDP coding error); its row goes into dropped (a list) when given."""
     parent = {}
 
     def find(x):
@@ -137,13 +144,14 @@ def group_wars(events, last3, min_deaths=MIN_WAR_DEATHS):
         for l in links:
             parent[find(node(kind, l))] = find(node(kind, links[0]))
     wars = {}
-    for kind, links, d, ym in events:
+    for kind, links, d, day in events:
         if not links:
             continue
-        w = wars.setdefault(find(node(kind, links[0])), {"kind": kind, "links": set(), "d": 0, "d3": 0})
+        w = wars.setdefault(find(node(kind, links[0])), {"kind": kind, "links": set(), "d": 0, "d3": 0, "days": set()})
         w["links"] |= set(links)
         w["d"] += d
-        w["d3"] += d if ym in last3 else 0
+        w["d3"] += d if day[:7] in last3 else 0
+        w["days"].add(day[:10])
     out = []
     for w in wars.values():
         if round(w["d"]) < min_deaths:
@@ -166,6 +174,10 @@ def group_wars(events, last3, min_deaths=MIN_WAR_DEATHS):
         row += [round(w["d"]), w["kind"], round(w["d3"])]
         if sides and len(sides[0]) > 1:
             row.append(sides[0][1:])
+        if w["kind"] == "g" and len(w["days"]) < MIN_SOIL_WAR_DAYS:
+            if dropped is not None:
+                dropped.append(row)
+            continue
         out.append(row)
     return sorted(out, key=lambda r: (-r[2], r[0], r[1]))
 
@@ -345,6 +357,7 @@ def main():
 
     deaths, abroad, struck, war_events, months, last_date, seen, geo = {}, {}, {}, [], set(), "", set(), []
     unknown, nameless = {}, {}
+    world_d, world_n = {}, {}  # deaths and events of the whole world by month, every row read (risk.json m and me)
     def read(urls, keep=None, wars_only=False):
         """Adds the events of these candidate files; keep: the only months taken (previous version, A1)."""
         for url in urls:
@@ -361,6 +374,9 @@ def main():
                 if r["id"] in seen:  # the monthly files and a cumulated file could list the same event
                     continue
                 seen.add(r["id"])
+                wm = r["date_start"][:7]
+                world_d[wm] = world_d.get(wm, 0) + int(r["best"] or 0)
+                world_n[wm] = world_n.get(wm, 0) + 1
                 if r["latitude"] and r["longitude"] and not wars_only:
                     geo.append(r)
                 name = re.sub(r"\s*\(.*\)", "", r["country"]).strip()
@@ -415,7 +431,7 @@ def main():
                         links = sorted({(code, g) for gs in sides for g in gs if g != code and (host not in gs or code == by_a3["PSE"])})
                         kind = "g"
                     if links:
-                        war_events.append((kind, links, n, r["date_start"][:7]))
+                        war_events.append((kind, links, n, r["date_start"][:10]))
                 if not wars_only:
                     months.add(r["date_start"][:7])
     read(files)
@@ -461,6 +477,7 @@ def main():
             w_from = min(missing)
         else:
             note(f"Warning: no UCDP event file for {prev_year} listed: wars (w) counted from w_from {w_from} only")
+    m12 = sorted(set(last_months(ym, 12)) & set(world_d))  # the months of m and me (5th evaluation of 5 Dec 2026)
     n_months = max(1, len(months))
     check_previous_year(prev, n_months, prev_year)
     fill = (12 - n_months) / 12 if prev else 0
@@ -527,6 +544,10 @@ def main():
             continue
         out[code] = {"s": score, "l": level, "h": soil, "hl": soil_level, "d": d12, "a": a12, "k": struck.get(code, 0), "pv": round(pv, 2) if pv is not None else None}
 
+    dropped = []
+    wars = group_wars(war_events, set(last_months(ym, 3)), dropped=dropped)
+    for x in dropped:  # a war on a foreign soil whose events all fall on one day: a coding error, not a war (5th evaluation)
+        note(f"set aside from w, all its events on one day: {x[0]} against {', '.join(x[1])}, {x[2]} deaths")
     risk = {
         "updated": datetime.date.today().isoformat(),
         "conflict_through": last_date,
@@ -544,8 +565,11 @@ def main():
         # wars between states or on a foreign state's soil, 25 deaths or more over the 12 months (3rd evaluation of 5 Dec 2026):
         # [country, [adversaries], deaths from w_from to conflict_through, "s" or "g", deaths of the last 3 months of data]
         # (+ [allies] when both sides have several governments); a coalition is one entry with its whole toll (group_wars)
-        "w": group_wars(war_events, set(last_months(ym, 3))),
+        "w": wars,
         "w_from": w_from,
+        # deaths (UCDP best estimate, every kind of violence in full) and events of the whole world by month, over the
+        # 12 months: risk_check refuses a latest month far below the others (a cut or empty UCDP file, 5th evaluation)
+        "m": {k: world_d[k] for k in m12}, "me": {k: world_n[k] for k in m12},
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(risk, f, ensure_ascii=False, separators=(",", ":"))
