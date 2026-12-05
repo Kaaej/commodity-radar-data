@@ -11,7 +11,14 @@ checked against the median of the 11 others, and m must hold exactly the 12 cons
 conflict_through (conflict_from no earlier than w_from); each war of w is compared with the same pair and kind in the
 reference file (more than half of its deaths lost while it had deaths over the last 3 months: refused); a strait of the
 reference whose latest incident falls inside the new 90-day window may not vanish from cp; a new stability_year raises
-the cap of level changes (MAX_LEVEL_CHANGES_NEW_YEAR) instead of lifting it, and only for countries whose pv moved."""
+the cap of level changes (MAX_LEVEL_CHANGES_NEW_YEAR) instead of lifting it, and only for countries whose pv moved.
+7th evaluation of 5 Dec 2026 (a cumulated file cut at half, every death doubled and Russia-Ukraine silenced passed or
+were offered a way through): each month of m and me is compared with the same month of the reference file (a fall of
+more than 30% or a rise of more than 50% is refused, thresholds set on the real UCDP revisions, see MAX_MONTH_FALL;
+deaths not compared for a month that moved from the candidate files to the yearly GED file, msrc); a war whose last
+3 months fall from 1,000 deaths or more to 0 with the same conflict_through is refused (WAR_SILENCED); option_for()
+tells risk.py which option it may name, never with a problem of the months or a war silenced; check_daily refuses
+more than a third of the countries "up"."""
 import datetime, json, re
 from pathlib import Path
 
@@ -20,6 +27,7 @@ STRAITS = set(json.loads((Path(__file__).parent / "straits.json").read_text(enco
 MIN_COUNTRIES = 150
 MAX_CONFLICT_AGE = 75   # days: UCDP candidate events come out monthly, about a month late
 MAX_TREND_AGE = 3       # days: GDELT publishes every day
+MAX_UP_SHARE = 1 / 3   # countries "up" in the trend (7th evaluation of 5 Dec 2026), as more than half "down" is refused
 MAX_TREND_WINDOW = 8   # calendar days covered by the "last 7 days" of the trend (3rd evaluation of 5 Dec 2026)
 MAX_LEVEL_CHANGES = 15  # countries changing level against the published file, same World Bank year (evaluation of 5 Dec 2026)
 # new World Bank year (6th evaluation of 5 Dec 2026): the cap is raised, not lifted; replayed on the cache of 5 Dec 2026,
@@ -31,6 +39,18 @@ MAX_WAR_DROP = 0.5  # a war with deaths over the last 3 months may not lose more
 STRAIT_WINDOW = 90  # days of cp (risk_scores.py): a strait lit inside the new window may not vanish (6th evaluation)
 LEVEL_CAP = "risk: level-change cap"  # risk.py looks for it to name --accept-level-changes in its FAILED line
 WAR_DROP = "risk: war drop"  # risk.py looks for it to name --accept-war-drops (7th round of 5 Dec 2026)
+# 7th evaluation of 5 Dec 2026: the problems of the months (inside the 12 months or against the reference) and of a war
+# silenced carry their own tags; with either of them, risk.py offers no option (option_for)
+MONTHS = "risk: months"
+WAR_SILENCED = "risk: war silenced"
+# each month of m / me against the same month of the reference file (7th evaluation of 5 Dec 2026). Set on the real
+# UCDP files: from the first release of each month of 2026 (monthly candidate files v26_0_1 to v26_0_10) to the
+# cumulated files v26_01_26_03, 06 and 09, deaths moved by -6% to +22% and events by -6% to +17%; from the 2025
+# candidate files to the yearly GED file 26.1, events moved by -13% to +0% but deaths by -48% to +268% (2025-10), so a
+# month that moves from the candidate files ("c") to the yearly file ("g") has its events compared, not its deaths
+MAX_MONTH_FALL = 0.30
+MAX_MONTH_RISE = 0.50
+MIN_SILENCED = 1000  # deaths of the last 3 months of a war that may not fall to 0 with the same conflict_through
 DAY = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-\d{2}$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
@@ -76,14 +96,14 @@ def _months(risk):
     for k, what in (("m", "deaths"), ("me", "events")):
         v = risk.get(k)
         if not isinstance(v, dict) or not v or not all(isinstance(m, str) and MONTH.match(m) and _count(n) for m, n in v.items()):
-            p.append(f"risk: world {what} by month ({k}) missing or not shaped {{YYYY-MM: count}}")
+            p.append(f"{MONTHS}: world {what} by month ({k}) missing or not shaped {{YYYY-MM: count}}")
             continue
         if last not in v:
-            p.append(f"risk: world {what} by month ({k}) lack {last}, the month of conflict_through")
+            p.append(f"{MONTHS}: world {what} by month ({k}) lack {last}, the month of conflict_through")
             continue
         if want and (sorted(v) != want or risk.get("w_from") != want[0]):
             gaps = [m for m in want if m not in v]
-            p.append(f"risk: world {what} by month ({k}) do not hold the 12 consecutive months from w_from "
+            p.append(f"{MONTHS}: world {what} by month ({k}) do not hold the 12 consecutive months from w_from "
                      f"{risk.get('w_from')} to {last} (expected {want[0]} to {last}"
                      + (f", missing {', '.join(gaps)}" if gaps else "") + "): UCDP file cut short?")
         for m in sorted(v):
@@ -93,9 +113,48 @@ def _months(risk):
             mid = len(others) // 2
             median = others[mid] if len(others) % 2 else (others[mid - 1] + others[mid]) / 2
             if v[m] < MIN_MONTH_SHARE * median:
-                p.append(f"risk: {m} has {v[m]} world {what}, under {MIN_MONTH_SHARE:.0%} of the median {round(median)} "
+                p.append(f"{MONTHS}: {m} has {v[m]} world {what}, under {MIN_MONTH_SHARE:.0%} of the median {round(median)} "
                          f"of the other months (UCDP file cut short or empty?)")
     return p
+
+
+def _months_against(risk, old):
+    """Each month of m and me present in both files, against the reference (7th evaluation of 5 Dec 2026: a cumulated
+    file cut at half, every month alike, and every death doubled passed the checks inside the 12 months). Deaths of a
+    month that moved from the candidate files to the yearly GED file (msrc "c" then "g") are not compared."""
+    p = []
+    src, old_src = risk.get("msrc"), old.get("msrc")
+    src = src if isinstance(src, dict) else {}
+    old_src = old_src if isinstance(old_src, dict) else {}
+    for k, what in (("m", "deaths"), ("me", "events")):
+        v, o = risk.get(k), old.get(k)
+        if not (isinstance(v, dict) and isinstance(o, dict)):
+            continue
+        bad = []
+        for m in sorted(set(v) & set(o)):
+            if not (_count(v[m]) and _count(o[m])) or not o[m]:
+                continue
+            if k == "m" and old_src.get(m) == "c" and src.get(m) == "g":
+                continue
+            # rounded: 7,000 against 10,000 is a fall of exactly 30%, accepted
+            if v[m] < round(o[m] * (1 - MAX_MONTH_FALL), 6) or v[m] > round(o[m] * (1 + MAX_MONTH_RISE), 6):
+                bad.append(f"{m} {v[m]} against {o[m]} ({v[m] / o[m] - 1:+.0%})")
+        if bad:  # one problem per kind, so the FAILED line still shows the problems after it
+            p.append(f"{MONTHS}: world {what} by month moved beyond -{MAX_MONTH_FALL:.0%} / +{MAX_MONTH_RISE:.0%} against "
+                     f"the reference file (UCDP revises a past month less): {', '.join(bad)}: UCDP file cut short or altered?")
+    return p
+
+
+def option_for(problems):
+    """The option risk.py may name in its FAILED line for these problems of risk.json, or None: only when every
+    problem is of its one kind (7th round of 5 Dec 2026), and never with a problem of the months or a war silenced
+    (7th evaluation of 5 Dec 2026: cum_half was offered --accept-war-drops)."""
+    if not problems or any(x.startswith((MONTHS, WAR_SILENCED)) for x in problems):
+        return None
+    for tag, opt in ((LEVEL_CAP, "--accept-level-changes"), (WAR_DROP, "--accept-war-drops")):
+        if all(x.startswith(tag) for x in problems):
+            return opt
+    return None
 
 
 def _last_months(ym, n):
@@ -108,10 +167,12 @@ def _parties(w):
     return {w[0], *w[1], *(w[5] if len(w) > 5 else [])}
 
 
-def _wars_against(w, old_w):
+def _wars_against(w, old_w, same_through=False):
     """Each war of the reference with deaths over its last 3 months, against the same pair and kind in w (6th
     evaluation of 5 Dec 2026: a cut UCDP file took Russia-Ukraine from 91,582 to 27,144 deaths). A war regrouped into a
-    larger coalition is found among the wars of the same kind that hold all its governments."""
+    larger coalition is found among the wars of the same kind that hold all its governments.
+    same_through (conflict_through unchanged): a war whose last 3 months fall from MIN_SILENCED deaths or more to 0 is
+    refused under WAR_SILENCED, which no option lets through (7th evaluation of 5 Dec 2026, ru_gone_3m)."""
     p = []
     for o in old_w:
         if not (isinstance(o, list) and _war_ok(o)) or not o[4]:
@@ -119,6 +180,9 @@ def _wars_against(w, old_w):
         same = [x for x in w if x[0] == o[0] and x[1] == o[1] and x[3] == o[3]]
         same = same or [x for x in w if x[3] == o[3] and _parties(o) <= _parties(x)]
         now = max((x[2] for x in same), default=0)
+        if same_through and o[4] >= MIN_SILENCED and max((x[4] for x in same), default=0) == 0:
+            p.append(f"{WAR_SILENCED}: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[4]} deaths over its "
+                     f"last 3 months to 0, with the same conflict_through: UCDP file cut short?")
         if now < (1 - MAX_WAR_DROP) * o[2]:
             p.append(f"{WAR_DROP}: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[2]} to {now} deaths, more than "
                      f"{MAX_WAR_DROP:.0%} lost while it had {o[4]} deaths over its last 3 months (UCDP file cut short?)")
@@ -153,6 +217,8 @@ def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_dro
     """Problems of risk.json alone (UCDP and World Bank), against the published old_risk (None when absent). The
     problems of the months come first: they name the cause (a cut UCDP file) of most of the others (6th evaluation)."""
     p = _months(risk)
+    if old_risk:
+        p += _months_against(risk, old_risk)
     c = risk.get("c") or {}
     if len(c) < MIN_COUNTRIES:
         p.append(f"risk: only {len(c)} countries scored (at least {MIN_COUNTRIES} expected)")
@@ -202,9 +268,11 @@ def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_dro
         p.append("risk: no war listed (w is empty)")
     elif old_risk and isinstance(old_risk.get("w"), list) and len(w) < 0.5 * len(old_risk["w"]):
         p.append(f"risk: {len(w)} wars, fewer than half of the {len(old_risk['w'])} already published")
-    # accept_war_drops: risk.py --accept-war-drops, by hand only, when a heavy month left the 12-month window
-    if not accept_war_drops and isinstance(w, list) and all(_war_ok(x) for x in w) and old_risk and isinstance(old_risk.get("w"), list):
-        p += _wars_against(w, old_risk["w"])
+    # accept_war_drops: risk.py --accept-war-drops, by hand only, when a heavy month left the 12-month window; it never
+    # lets a war silenced through (7th evaluation of 5 Dec 2026)
+    if isinstance(w, list) and all(_war_ok(x) for x in w) and old_risk and isinstance(old_risk.get("w"), list):
+        same = risk.get("conflict_through") == old_risk.get("conflict_through")
+        p += [x for x in _wars_against(w, old_risk["w"], same) if not (accept_war_drops and x.startswith(WAR_DROP))]
     if old_risk and isinstance(old_risk.get("cp"), dict):
         p += _straits_against(risk, old_risk["cp"])
     for k in ("conflict_from", "w_from"):
@@ -241,4 +309,9 @@ def check_daily(daily, old_daily, today):
         down = sum(1 for v in daily["c"].values() if isinstance(v, dict) and v.get("t") == "down")
         if down > len(daily["c"]) / 2:
             p.append(f"trend: {down} of {len(daily['c'])} countries down, more than half (missing GDELT days?)")
+        # 7th evaluation of 5 Dec 2026: a cap on "up" too (highest real share, every other day of November 2026: 21%)
+        up = sum(1 for v in daily["c"].values() if isinstance(v, dict) and v.get("t") == "up")
+        if up > len(daily["c"]) * MAX_UP_SHARE:
+            p.append(f"trend: {up} of {len(daily['c'])} countries up, more than a third (GDELT days missing from the "
+                     "8 weeks before, or a burst of duplicates?)")
     return p

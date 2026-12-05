@@ -35,7 +35,8 @@ def risk(n=160, through="2026-11-30"):
 
 def daily(n=50, date="2026-12-04"):
     start = (datetime.date.fromisoformat(date) - datetime.timedelta(days=6)).isoformat()
-    return {"date": date, "from": start, "c": {f"{i:03d}": {"t": "up"} for i in range(n)}}
+    # no trend for most countries, as in the real files (7th evaluation of 5 Dec 2026: more than a third "up" is refused)
+    return {"date": date, "from": start, "c": {f"{i:03d}": {"t": None} for i in range(n)}}
 
 
 class Check(unittest.TestCase):
@@ -285,11 +286,14 @@ def main():
     months = ["%d-%02d" % (through.year - (through.month <= k), (through.month - 1 - k) % 12 + 1) for k in range(12)]
     cp = {"hormuz": {"n": 1, "d": 1, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"]]}}
     w = [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]]
-    if os.environ.get("FAKE_SCORES") == "cut":  # a cut UCDP file: Russia-Ukraine loses most of its deaths
+    m = {m: 13000 for m in months}
+    if os.environ.get("FAKE_SCORES") in ("cut", "cum_half"):  # a cut UCDP file: Russia-Ukraine loses most of its deaths
         w[0] = ["643", ["804"], 20000, "s", 5000]
+    if os.environ.get("FAKE_SCORES") == "cum_half":  # every month cut alike: nothing to see inside the 12 months
+        m = {m: 3250 for m in months}
     json.dump({"updated": t.isoformat(), "conflict_through": through.isoformat(),
                "conflict_from": months[-1], "stability_year": "2025", "c": c, "cp": cp, "w": w,
-               "w_from": months[-1], "m": {m: 13000 for m in months}, "me": {m: 2000 for m in months}},
+               "w_from": months[-1], "m": m, "me": {m: 2000 for m in months}},
               open(OUT, "w"))
 """
 FAKE_TREND = """import datetime, json, os
@@ -299,7 +303,7 @@ def main():
     age = 6 if os.environ.get("FAKE_TREND") == "stale" else 1  # a GDELT outage of 5 days leaves a 6-day-old trend
     d = datetime.date.today() - datetime.timedelta(days=age)
     json.dump({"date": d.isoformat(), "from": (d - datetime.timedelta(days=6)).isoformat(),
-               "c": {"%03d" % i: {"t": "up"} for i in range(50)}}, open(OUT, "w"))
+               "c": {"%03d" % i: {"t": "up" if i < 8 else None} for i in range(50)}}, open(OUT, "w"))
 """
 
 
@@ -375,6 +379,22 @@ class PerFilePublication(unittest.TestCase):
         self.assertEqual(r.returncode, 1, last)
         self.assertNotIn("rerun with --accept-level-changes", last)
         self.assertIn("643", last)
+
+    # 7th evaluation of 5 Dec 2026: cum_half was refused, but the FAILED line offered --accept-war-drops; a month problem
+    # (against the reference or inside the 12 months) withholds every option
+    def test_cum_half_offered_no_option(self):
+        r, changed = self.run_risk("--dry-run", scores="cum_half")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual((changed, r.returncode), (set(), 1), last)
+        self.assertIn("643", last)
+        self.assertIn("months", last)
+        self.assertNotIn("rerun with", last)
+
+    def test_war_drop_alone_offers_its_option(self):
+        r, _ = self.run_risk("--dry-run", scores="cut")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertIn("rerun with --accept-war-drops", last)
 
     # A4 (4th evaluation of 5 Dec 2026): with live/ empty, the comparison checks ran against nothing; the last output
     # that passed is kept in the cache (last/) and used as the reference when live/ has no copy
@@ -1069,6 +1089,135 @@ class CoveredMonths(unittest.TestCase):
                                                       (92, "2026-10-03", 1, "Lebanon", "Government of Lebanon", "Civilians")]),
                     min_events=2)
         self.assertIn("2026-04", str(e.exception))
+
+# 7th evaluation of 5 Dec 2026, built from the evaluator's harness (eval9/sim/h.py) on the cache of 5 Dec 2026:
+#   cum_half: the cumulated file cut at half its lines (each month alike, so nothing showed inside the 12 months);
+#   double_best: every death doubled (Russia-Ukraine at 162,257);
+#   ru_gone_3m: the Russian events of August to October removed (Russia-Ukraine published "no longer active").
+CUM_HALF_M = {"2025-11": 15202, "2025-12": 14207, "2026-01": 22290, "2026-02": 4570, "2026-03": 6532, "2026-04": 3041,
+              "2026-05": 2675, "2026-06": 2225, "2026-07": 2063, "2026-08": 1704, "2026-09": 2221, "2026-10": 13156}
+CUM_HALF_ME = {"2025-11": 1679, "2025-12": 1768, "2026-01": 929, "2026-02": 802, "2026-03": 1170, "2026-04": 901,
+               "2026-05": 861, "2026-06": 947, "2026-07": 944, "2026-08": 819, "2026-09": 959, "2026-10": 2389}
+RU_GONE_M = dict(BASE_M, **{"2026-08": 5632, "2026-09": 7236, "2026-10": 6817})
+RU_GONE_ME = dict(BASE_ME, **{"2026-08": 1540, "2026-09": 1729, "2026-10": 2118})
+# first release of each month (monthly candidate files v26_0_1 to v26_0_3), revised in the cumulated file v26_01_26_09
+# (BASE_M): the largest revisions of 2026, +21.8% deaths (February) and +16.9% events (March)
+FIRST_RELEASE_M = dict(BASE_M, **{"2026-01": 33856, "2026-02": 12359, "2026-03": 14413})
+FIRST_RELEASE_ME = dict(BASE_ME, **{"2026-01": 1724, "2026-02": 1281, "2026-03": 1758})
+
+
+class MonthsAgainstReference(unittest.TestCase):
+    """A1 (7th evaluation of 5 Dec 2026): each month of m and me is compared with the same month of the reference file;
+    a fall of more than 30% or a rise of more than 50% is refused (UCDP revises a past month little)."""
+    def test_normal_ucdp_revisions_pass(self):
+        old = real(m=FIRST_RELEASE_M, me=FIRST_RELEASE_ME)
+        self.assertEqual(check_risk(real(), old, TODAY), [])
+        self.assertEqual(check_risk(old, real(), TODAY), [])  # the other way round: falls of 15% to 18%
+
+    def test_cum_half_refused(self):
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        p = check_risk(real(m=CUM_HALF_M, me=CUM_HALF_ME, w=w), real(), TODAY)
+        self.assertTrue(any("2026-05" in x and "deaths" in x and "12262" in x and "2675" in x for x in p), p)
+        self.assertTrue(any("2026-05" in x and "events" in x for x in p), p)
+
+    def test_double_best_refused(self):
+        p = check_risk(real(m={k: 2 * v for k, v in BASE_M.items()}), real(), TODAY)
+        self.assertTrue(any("2026-10" in x and "deaths" in x and "26130" in x for x in p), p)
+
+    def test_ru_gone_3m_months_refused(self):
+        p = check_risk(real(m=RU_GONE_M, me=RU_GONE_ME), real(), TODAY)
+        self.assertTrue(any("2026-08" in x and "deaths" in x for x in p), p)
+
+    def test_thresholds_fall_30_rise_50_percent(self):
+        for v, ok in ((7000, True), (6999, False), (15000, True), (15001, False)):
+            p = check_risk(real(m=dict(BASE_M, **{"2026-06": v})), real(m=dict(BASE_M, **{"2026-06": 10000})), TODAY)
+            self.assertEqual(p == [], ok, (v, p))
+
+    def test_month_problems_are_tagged(self):
+        from risk_check import MONTHS
+        p = check_risk(real(m={k: 2 * v for k, v in BASE_M.items()}), real(), TODAY)
+        self.assertTrue(p and all(x.startswith(MONTHS) for x in p), p)
+        p = check_risk(real(m=dict(BASE_M, **{"2026-05": 1000})), None, TODAY)
+        self.assertTrue(p and all(x.startswith(MONTHS) for x in p), p)
+
+    def test_months_of_one_file_only_ignored(self):
+        old = real(m=dict(BASE_M, **{"2025-10": 1}), me=dict(BASE_ME, **{"2025-10": 1}))
+        del old["m"]["2026-10"], old["me"]["2026-10"]
+        self.assertEqual(check_risk(real(), old, TODAY), [])
+
+    # a past year's months move from the candidate files ("c") to the yearly GED file ("g") once a year, with large
+    # revisions of deaths (2025-10: 19,931 to 71,978; 2025-09: 15,986 to 8,252), while events moved by 13% at most
+    def test_switch_to_the_yearly_file_compares_events_only(self):
+        src = {k: "c" for k in BASE_M}
+        old = real(m=dict(BASE_M, **{"2025-11": 3000}), msrc=src)
+        new = real(msrc=dict(src, **{"2025-11": "g"}))
+        self.assertEqual(check_risk(new, old, TODAY), [])
+        new["me"]["2025-11"] = 900
+        self.assertTrue(any("2025-11" in x and "events" in x for x in check_risk(new, old, TODAY)))
+        self.assertTrue(any("2025-11" in x and "deaths" in x for x in check_risk(real(msrc=src), old, TODAY)))
+
+    def test_source_of_each_month_written(self):
+        t = WarWindow(); t._cleanups = []
+        self.addCleanup(t.doCleanups)
+        r, _ = t.build()
+        self.assertEqual(r["msrc"]["2025-12"], "g")
+        self.assertEqual(r["msrc"]["2026-02"], "c")
+        self.assertEqual(sorted(r["msrc"]), sorted(r["m"]))
+
+
+class WarSilenced(unittest.TestCase):
+    """A2 (7th evaluation of 5 Dec 2026): a war whose last 3 months fall from 1,000 deaths or more to 0 while
+    conflict_through did not change is refused, with no option (ru_gone_3m: Russia-Ukraine "no longer active")."""
+    def ru_gone(self, d3_before=18173):
+        old = real(); old["w"][0][4] = d3_before
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 73409, 0
+        return real(w=w), old
+
+    def test_ru_gone_3m_refused_even_with_accept_war_drops(self):
+        from risk_check import WAR_SILENCED
+        new, old = self.ru_gone()
+        for accept in (False, True):
+            p = check_risk(new, old, TODAY, accept_war_drops=accept)
+            self.assertTrue(any(x.startswith(WAR_SILENCED) and "643" in x and "18173" in x for x in p), p)
+
+    def test_under_1000_deaths_accepted(self):
+        new, old = self.ru_gone(d3_before=999)
+        self.assertEqual(check_risk(new, old, TODAY), [])
+
+    def test_new_month_of_data_not_concerned(self):
+        new, old = self.ru_gone()
+        old["conflict_through"] = "2026-09-30"
+        self.assertFalse(any("silenced" in x for x in check_risk(new, old, TODAY)))
+
+
+class OptionOffered(unittest.TestCase):
+    """A3 (7th evaluation of 5 Dec 2026): risk.py names --accept-war-drops or --accept-level-changes only when every
+    problem is of that kind, and never with a month problem."""
+    def test_options(self):
+        from risk_check import option_for, LEVEL_CAP, WAR_DROP, WAR_SILENCED, MONTHS
+        self.assertEqual(option_for([f"{WAR_DROP}: x", f"{WAR_DROP}: y"]), "--accept-war-drops")
+        self.assertEqual(option_for([f"{LEVEL_CAP}: x"]), "--accept-level-changes")
+        self.assertIsNone(option_for([f"{WAR_DROP}: x", f"{MONTHS}: 2026-05"]))
+        self.assertIsNone(option_for([f"{WAR_SILENCED}: x"]))
+        self.assertIsNone(option_for([f"{LEVEL_CAP}: x", f"{WAR_DROP}: y"]))
+        self.assertIsNone(option_for([]))
+
+
+class TrendUpCap(unittest.TestCase):
+    """A4 (7th evaluation of 5 Dec 2026): more than a third of the countries "up" is refused, as more than half "down"
+    (highest real share on the cache of 5 Dec 2026, every other day of November: 21%)."""
+    def with_up(self, n_up, n=30):
+        d = daily(n=n)
+        for i in range(n_up):
+            d["c"][f"{i:03d}"]["t"] = "up"
+        return check_daily(d, None, TODAY)
+
+    def test_a_third_accepted(self):
+        self.assertEqual(self.with_up(10), [])
+
+    def test_more_than_a_third_refused(self):
+        self.assertTrue(any("up" in p and "11 of 30" in p for p in self.with_up(11)))
+
 
 if __name__ == "__main__":
     unittest.main()

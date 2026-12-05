@@ -12,7 +12,8 @@ Usage:
                              scheduled run.
   --accept-war-drops         same, for a war that loses more than half its 12-month toll against the published file
                              while it still had deaths over its last 3 months (a heavy month leaving the window can do
-                             that; a cut UCDP file too, so look first). Manual only.
+                             that; a cut UCDP file too, so look first). Manual only. Never offered, and never enough,
+                             with a problem of the months or a war silenced (7th evaluation of 5 Dec 2026).
 
 Steps: risk_scores.py (UCDP + World Bank, live/risk.json) and risk_trend.py (GDELT, live/risk_daily.json) write to a
 temporary folder. Each file is then handled on its own (2nd evaluation of 5 Dec 2026): risk_check.check_risk() and
@@ -30,6 +31,9 @@ names the wars set aside from w (a war on a foreign soil with all its events on 
 below the others (file cut short or emptied) is refused by check_risk. Since the 6th evaluation of 5 Dec 2026, a cut
 cumulated UCDP file is refused too (every month of m checked, wars and straits compared with the reference file, see
 risk_check.py), and the FAILED line names --accept-level-changes only when the cap is the one problem of risk.json.
+Since the 7th evaluation of 5 Dec 2026, the option is chosen by risk_check.option_for(): none when a problem of the
+months (inside the 12 months or against the reference file) or a war silenced is present, so a cut or altered UCDP
+file is never offered --accept-war-drops nor --accept-level-changes.
 Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
@@ -61,7 +65,7 @@ if push and not dry:
              "Run from a checkout of main, or without --push")
 
 import risk_scores, risk_trend  # noqa: E402
-from risk_check import check_risk, check_daily, LEVEL_CAP, WAR_DROP  # noqa: E402
+from risk_check import check_risk, check_daily, option_for  # noqa: E402
 
 today = datetime.date.today()
 CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels, accept_wars),
@@ -86,11 +90,10 @@ try:
         if problems:
             against = f" (compared with the last output kept in {ref})" if ref.exists() and ref != p else ""
             failed[n] = "checks not passed: " + "; ".join(problems[:8]) + against
-            # an option is named only when every problem is of its one kind: a cut UCDP file trips both checks at once,
-            # and must never be offered a way through (7th round of 5 Dec 2026)
-            for tag, opt in ((LEVEL_CAP, "--accept-level-changes"), (WAR_DROP, "--accept-war-drops")):
-                if all(x.startswith(tag) for x in problems):
-                    capped[n] = opt
+            # an option is named only when every problem is of its one kind (7th round of 5 Dec 2026), and never with a
+            # problem of the months or a war silenced: a cut UCDP file must never be offered a way through (7th evaluation)
+            if n == "risk" and option_for(problems):
+                capped[n] = option_for(problems)
             continue
         last_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(tmp / f"{n}.json", last_dir / f"{n}.json.part")

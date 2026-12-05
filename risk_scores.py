@@ -37,7 +37,9 @@ Wars, risk.json "w" (format of the 3rd evaluation of 5 Dec 2026), 25 deaths or m
 Covered months (6th evaluation of 5 Dec 2026): a month counts only with 100 events or more (MIN_MONTH_EVENTS), and
 from the first one every month read must be covered: a candidate file cut short stops the build (ValueError).
 World totals, risk.json "m" and "me" (5th evaluation of 5 Dec 2026): deaths (UCDP best, every kind in full) and events
-of the whole world by month over the 12 months, so risk_check can refuse a new monthly file cut short or emptied.
+of the whole world by month over the 12 months, so risk_check can refuse a new monthly file cut short or emptied;
+"msrc" (7th evaluation of 5 Dec 2026) gives the source of each month, "g" the yearly GED file or "c" the candidate files,
+so that risk_check compares a month's deaths with the reference file only while its source stays the same.
 If the UCDP downloads page does not answer, the build uses the UCDP files already in the cache and says so (NOTES);
 likewise for the World Bank API, with a valid cached file of any age (the indicator is annual; 4th evaluation of 5 Dec 2026).
 World Bank rows without an ISO code ("Taiwan, China", Jersey, Reunion...) are matched by name (WB_ALIAS).
@@ -382,6 +384,7 @@ def main():
     deaths, abroad, struck, war_events, month_n, last_date, seen, geo = {}, {}, {}, [], {}, "", set(), []
     unknown, nameless = {}, {}
     world_d, world_n = {}, {}  # deaths and events of the whole world by month, every row read (risk.json m and me)
+    world_g = {}  # events by month read from the yearly GED file (msrc "g", 7th evaluation of 5 Dec 2026)
     def read(urls, keep=None, wars_only=False):
         """Adds the events of these candidate files; keep: the only months taken (previous version, A1)."""
         for url in urls:
@@ -390,8 +393,9 @@ def main():
             check_columns(rows.fieldnames, url.rsplit("/", 1)[1])
             read_rows(rows, keep, wars_only)
 
-    def read_rows(rows, keep=None, wars_only=False):
-        """wars_only: only the wars of w take these events (last year's missing months, when d uses the country-year file)."""
+    def read_rows(rows, keep=None, wars_only=False, yearly=False):
+        """wars_only: only the wars of w take these events (last year's missing months, when d uses the country-year file);
+        yearly: the rows come from the yearly GED file (counted in world_g for msrc)."""
         for r in rows:
                 if keep is not None and r["date_start"][:7] not in keep:
                     continue
@@ -401,6 +405,8 @@ def main():
                 wm = r["date_start"][:7]
                 world_d[wm] = world_d.get(wm, 0) + int(r["best"] or 0)
                 world_n[wm] = world_n.get(wm, 0) + 1
+                if yearly:
+                    world_g[wm] = world_g.get(wm, 0) + 1
                 if r["latitude"] and r["longitude"] and not wars_only:
                     geo.append(r)
                 name = re.sub(r"\s*\(.*\)", "", r["country"]).strip()
@@ -497,7 +503,7 @@ def main():
         rows = ged_rows(page, prev_year)
         if rows is not None:
             check_columns(list(rows[0].keys()) if rows else UCDP_READ, f"ged{prev_year}")
-            read_rows(rows, keep=missing, wars_only=True)
+            read_rows(rows, keep=missing, wars_only=True, yearly=True)
             w_from = min(missing)
         elif prev_files:
             read(prev_files, keep=missing, wars_only=True)
@@ -597,6 +603,9 @@ def main():
         # deaths (UCDP best estimate, every kind of violence in full) and events of the whole world by month, over the
         # 12 months: risk_check refuses a latest month far below the others (a cut or empty UCDP file, 5th evaluation)
         "m": {k: world_d[k] for k in m12}, "me": {k: world_n[k] for k in m12},
+        # source of each month of m: "g" yearly GED file (most of its events), "c" candidate files; risk_check compares
+        # the deaths of a month with the reference file only while its source stays the same (7th evaluation of 5 Dec 2026)
+        "msrc": {k: "g" if 2 * world_g.get(k, 0) > world_n[k] else "c" for k in m12},
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(risk, f, ensure_ascii=False, separators=(",", ":"))
