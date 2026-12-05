@@ -1,0 +1,243 @@
+"""Builds live/risk.json, the country risk scores of the geopolitical layer (written 1 Dec 2026 on the site's branch
+"civilization" as update_risk.py; moved to commodity-radar-data on 5 Dec 2026 so that it updates itself: run by risk.py).
+
+Sources (both free, reuse allowed with attribution):
+- UCDP Candidate Events Dataset (Uppsala Conflict Data Program), monthly: deaths from organised violence
+  (state-based, non-state and one-sided) in the current year, https://ucdp.uu.se/downloads/
+- World Bank, Worldwide Governance Indicators, "Political Stability and Absence of Violence/Terrorism"
+  (GOV_WGI_PV.EST, annual, -2.5 to 2.5), https://www.worldbank.org/en/publication/worldwide-governance-indicators
+
+Score (0 to 100) = 100 x (1 - (1 - conflict) x (1 - 0.6 x instability)): a war alone reaches the top of the scale,
+instability alone stops at 60:
+- conflict = (log10(1 + deaths over 12 months) - log10(26)) / (log10(50001) - log10(26)), between 0 and 1
+  (nothing below 25 deaths a year, UCDP's threshold for an armed conflict; a government at war abroad is credited
+  half of the deaths of that war; Gaza and the West Bank count for Palestine; a country struck on its soil by a foreign
+  state 3 times or more gets a conflict part of at least 0.45)
+  (deaths over 12 months = deaths since January + last year's deaths for the missing months, pro rata; deaths from non-state violence, such as cartels,
+  gangs and communal clashes, count at half since Arthur's choice of 1 Dec 2026: the score is about geopolitics and flows);
+- instability = (0.5 - stability) / 3, capped between 0 and 1 (a stability of -2.5 gives 1, 0.5 or more gives 0).
+Levels: 0-19 low, 20-39 guarded, 40-59 elevated, 60-79 high, 80+ severe.
+
+Usage: through risk.py (downloads into RISK_CACHE or ~/.cache/commodity-radar-risk, writes OUT)
+"""
+import csv, io, json, math, os, re, sys, time, urllib.request, zipfile, datetime, calendar
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.environ.get("RISK_CACHE") or os.path.expanduser("~/.cache/commodity-radar-risk")  # download cache, outside git (5 Dec 2026)
+OUT = os.path.join(HERE, "live", "risk.json")  # risk.py points it to a temporary file before the checks
+UCDP_PAGE = "https://ucdp.uu.se/downloads/"
+WB_URL = "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV.EST?source=3&format=json&date=2018:2030&per_page=5000"
+ISO_URL = "https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.csv"
+
+# UCDP names that differ from the ISO list (after removing the part in brackets), as ISO alpha-3 codes
+ALIAS = {
+    "Antigua & Barbuda": "ATG", "Bosnia-Herzegovina": "BIH", "Cape Verde": "CPV", "Czech Republic": "CZE",
+    "DR Congo": "COD", "Congo": "COG", "East Timor": "TLS", "Federated States of Micronesia": "FSM", "Ivory Coast": "CIV",
+    "Kingdom of eSwatini": "SWZ", "Vatican City State": "VAT", "Myanmar": "MMR", "Russia": "RUS", "Iran": "IRN",
+    "Syria": "SYR", "Bolivia": "BOL", "Venezuela": "VEN", "Tanzania": "TZA", "Laos": "LAO", "Vietnam": "VNM",
+    "North Korea": "PRK", "South Korea": "KOR", "Moldova": "MDA", "United States of America": "USA",
+    "United Kingdom": "GBR", "Taiwan": "TWN", "Turkey": "TUR", "Palestine": "PSE", "Brunei": "BRN",
+    "Macedonia, FYR": "MKD", "North Macedonia": "MKD", "Yemen": "YEM", "Cambodia": "KHM", "Zimbabwe": "ZWE",
+}
+LEVELS = [(80, "severe"), (60, "high"), (40, "elevated"), (20, "guarded"), (0, "low")]
+
+
+def fetch(url, path, max_days=None):
+    """Downloads once into the cache; max_days refreshes a file that changes (World Bank). Written to a temporary
+    file then renamed, so a cut connection never leaves an empty file that breaks every later run."""
+    stale = max_days is not None and os.path.exists(path) and (time.time() - os.path.getmtime(path)) > max_days * 86400
+    if not os.path.exists(path) or os.path.getsize(path) == 0 or stale:
+        req = urllib.request.Request(url, headers={"User-Agent": "commodity-radar-risk/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = r.read()
+        with open(path + ".part", "wb") as f:
+            f.write(data)
+        os.replace(path + ".part", path)
+    return path
+
+
+def main():
+    os.makedirs(WORK, exist_ok=True)
+    page = urllib.request.urlopen(urllib.request.Request(UCDP_PAGE, headers={"User-Agent": "commodity-radar-risk/1.0"}), timeout=60).read().decode("utf-8", "replace")
+    cand = sorted(set(re.findall(r'https://ucdp\.uu\.se/downloads/candidateged/GEDEvent_v(\d\d)_[0-9_]+\.csv', page)))
+    year2 = max(cand) if cand else None
+    files = sorted(set(re.findall(r'https://ucdp\.uu\.se/downloads/candidateged/GEDEvent_v%s_[0-9_]+\.csv' % year2, page))) if year2 else []
+    if not files:
+        sys.exit("No UCDP candidate file found on " + UCDP_PAGE)
+
+    iso_rows = list(csv.DictReader(open(fetch(ISO_URL, os.path.join(WORK, "iso.csv")), encoding="utf-8")))
+    by_name = {r["name"]: r["country-code"] for r in iso_rows}
+    by_a3 = {r["alpha-3"]: r["country-code"] for r in iso_rows}
+
+    deaths, abroad, struck, wars, months, last_date, seen, geo = {}, {}, {}, {}, set(), "", set(), []
+    unknown = set()
+    for url in files:
+        path = fetch(url, os.path.join(WORK, url.rsplit("/", 1)[1]))
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            if r["id"] in seen:  # the monthly files and a cumulated file could list the same event
+                continue
+            seen.add(r["id"])
+            if r["latitude"] and r["longitude"]:
+                geo.append(r)
+            name = re.sub(r"\s*\(.*\)", "", r["country"]).strip()
+            code = by_a3.get(ALIAS[name]) if name in ALIAS else by_name.get(name)
+            if not code:
+                unknown.add(r["country"]); continue
+            # Gaza and the West Bank are coded under Israel by UCDP; the map has a Palestine shape (275)
+            if code == by_a3["ISR"] and re.search(r"Gaza|West Bank", r["adm_1"] + " " + r["where_description"]):
+                code = by_a3["PSE"]
+            # state-based (1) and one-sided (3) violence count in full, non-state violence (2: cartels, gangs, communal clashes) at half
+            w = 0.5 if r["type_of_violence"] == "2" else 1.0
+            n = w * int(r["best"] or 0)
+            deaths[code] = deaths.get(code, 0) + n
+            # a government fighting a war abroad (state-based violence) is credited half of those deaths: a belligerent
+            # carries sanctions, mobilisation and retaliation risk (Russia in Ukraine, Israel in Lebanon)
+            if r["type_of_violence"] == "1":
+                # a side can group several governments: "Government of Israel, Government of United States of America"
+                def govs_of(side):
+                    out = []
+                    for g in re.findall(r"Government of ([^,]+?(?:\s*\([^)]*\))?)(?=,|$)", side):
+                        gname = re.sub(r"\s*\(.*\)", "", g).strip()
+                        gc = by_a3.get(ALIAS[gname]) if gname in ALIAS else by_name.get(gname)
+                        if gc:
+                            out.append(gc)
+                    return out
+                host = by_a3["ISR"] if code == by_a3["PSE"] else code  # Gaza: Israel is the host government, not a foreign one
+                sides = [govs_of(r["side_a"]), govs_of(r["side_b"])]
+                for gs in sides:
+                    for gcode in gs:
+                        if gcode != host:
+                            abroad[gcode] = abroad.get(gcode, 0) + 0.5 * n
+                # struck by a foreign state: a foreign government on a side that does not include the host government
+                # (a foreign army fighting rebels alongside the host, as in Iraq or Mozambique, is not a strike on the country)
+                if code != by_a3["PSE"] and any(any(g != host for g in gs) and host not in gs for gs in sides):
+                    struck[code] = struck.get(code, 0) + 1
+                # relations (the map's "who fights whom" arcs), two kinds:
+                # "s" governments on opposite sides (a war between states), stored with the two codes in order;
+                # "g" a government fighting armed groups on another country's soil without that country's government at its side
+                # (Israel in Lebanon, Israel in Gaza, Turkey in Iraq), stored as [the government, the country]
+                pairs = {(*sorted((a, b)), "s") for a in sides[0] for b in sides[1] if a != b}
+                # (only against a non-state side: two states fighting in a third country's waters, as off Sri Lanka, do not make it a party)
+                if not (sides[0] and sides[1]):
+                    pairs |= {(g, code, "g") for gs in sides for g in gs if g != code and (host not in gs or code == by_a3["PSE"])}
+                # an event's deaths are shared between its pairs (a coalition used to count them once per member)
+                for pr in pairs:
+                    wars[pr] = wars.get(pr, 0) + n / len(pairs)
+            months.add(r["date_start"][:7])
+    n_months = max(1, len(months))
+    # data run to the end of the last month covered (events are filed by their start date)
+    ym = max(months)
+    last_date = f"{ym}-{calendar.monthrange(int(ym[:4]), int(ym[5:7]))[1]:02d}"
+
+    # last 12 months = this year's months + the missing months of last year at last year's monthly average
+    # (UCDP organised violence country-year dataset); multiplying a few months by 12 was fragile early in the year
+    prev, prev_year = {}, str(int(last_date[:4]) - 1)
+    ov = sorted(set(re.findall(r'https://ucdp\.uu\.se/downloads/organizedviolencecy/organizedviolencecy-(\d+)-csv\.zip', page)), key=int)
+    ov = [f"https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-{v}-csv.zip" for v in ov]
+    if ov and n_months < 12:
+        zpath = fetch(ov[-1], os.path.join(WORK, ov[-1].rsplit("/", 1)[1]))
+        with zipfile.ZipFile(zpath) as z:
+            name_csv = next(n for n in z.namelist() if n.endswith(".csv"))
+            for r in csv.DictReader(io.TextIOWrapper(z.open(name_csv), encoding="utf-8")):
+                if r["year"] != prev_year:
+                    continue
+                name = re.sub(r"\s*\(.*\)", "", r["country"]).strip()
+                code = by_a3.get(ALIAS[name]) if name in ALIAS else by_name.get(name)
+                if code:
+                    v = lambda k: float(r.get(k) or 0)
+                    prev[code] = v("sb_total_deaths_best") + v("os_total_deaths_best") + 0.5 * v("ns_total_deaths_best")
+    fill = (12 - n_months) / 12 if prev else 0
+    if n_months < 12 and not prev:
+        print(f"Warning: no {prev_year} country-year file yet; the 12 months are projected from {n_months} month(s) of {last_date[:4]}")
+    # Israel and Palestine: the country-year file puts Gaza under Israel, so both are projected from this year's months only
+    no_fill = {by_a3["ISR"], by_a3["PSE"]}
+
+    wb = json.load(open(fetch(WB_URL, os.path.join(WORK, "wgi_pv.json"), max_days=30), encoding="utf-8"))[1]
+    stab, stab_year = {}, ""
+    for r in wb:
+        if r["value"] is None or r["countryiso3code"] not in by_a3:
+            continue
+        code = by_a3[r["countryiso3code"]]
+        if code not in stab or r["date"] > stab[code][0]:
+            stab[code] = (r["date"], r["value"])
+        stab_year = max(stab_year, r["date"])
+
+    # straits: incidents at sea or on the strait's coast and islands within 150 km over the last 90 days (UCDP), the facts that
+    # light a strait on the map (Arthur, 1 Dec 2026: a strait lit by its neighbour's risk was only a guess)
+    cps = {k: tuple(v) for k, v in json.load(open(os.path.join(HERE, "straits.json"), encoding="utf-8")).items()}  # [lon, lat], copied from the site's CHOKE list
+    # 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
+    # (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count
+    sea = re.compile(r"\b(ships?|vessels?|tankers?|boats?|fishermen|fishing|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
+    since = (datetime.date.fromisoformat(last_date) - datetime.timedelta(days=90)).isoformat()
+    def km(a, b):
+        la1, lo1, la2, lo2 = map(math.radians, (a[1], a[0], b[1], b[0]))
+        return 2 * 6371 * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2))
+    def headline(h):
+        # UCDP lists several press headlines per event, separated by ";": the first, shortened, says what happened
+        h = re.split(r"\s*;\s*", (h or "").strip())[0].strip().strip('"')
+        return h if len(h) <= 90 else h[:87].rsplit(" ", 1)[0] + "..."
+    straits = {}
+    for cp, at in cps.items():
+        hits = [r for r in geo if r["date_start"][:10] >= since and km(at, (float(r["longitude"]), float(r["latitude"]))) <= 150
+                and sea.search(r["source_headline"] + " " + r["where_description"])]
+        if hits:
+            hits.sort(key=lambda r: r["date_start"], reverse=True)
+            straits[cp] = {"n": len(hits), "d": sum(int(r["best"] or 0) for r in hits),
+                           "ev": [[r["date_start"][:10], re.sub(r"\s+(town|city|island|county|village)$", "", r["where_coordinates"]).strip(), int(r["best"] or 0), headline(r["source_headline"])] for r in hits[:3]]}
+
+    out = {}
+    for code in sorted(set(stab) | set(deaths) | set(abroad) | set(prev)):
+        d12 = round(deaths.get(code, 0) + prev.get(code, 0) * fill) if prev and code not in no_fill else round(deaths.get(code, 0) * 12 / n_months)
+
+        a12 = round(abroad.get(code, 0) * 12 / n_months)
+        # below 25 deaths a year (UCDP's own threshold for an armed conflict) the conflict part stays at 0: a handful of
+        # deaths used to add 15 to 25 points to quiet countries
+        part = lambda d: min(1.0, max(0.0, math.log10(1 + d) - math.log10(26)) / (math.log10(50001) - math.log10(26)))
+        conflict, home = part(d12 + a12), part(d12)
+        # struck by a foreign state at least 3 times: the conflict part is at least 0.45 (elevated at the lowest), whatever the toll
+        if struck.get(code, 0) >= 3:
+            conflict, home = max(conflict, 0.45), max(home, 0.45)
+        pv = stab.get(code, (None, None))[1]
+        instab = min(1.0, max(0.0, (0.5 - pv) / 3)) if pv is not None else conflict
+        # a war alone is enough for the top of the scale; instability alone tops out at 60
+        score = round(100 * (1 - (1 - conflict) * (1 - 0.6 * instab)))
+        # "on its soil": the same score without the deaths of wars fought abroad, used for the supply at risk of each commodity
+        # (a belligerent's own mines and oil fields are not where the fighting is, e.g. the United States in 2026)
+        soil = round(100 * (1 - (1 - home) * (1 - 0.6 * instab)))
+        # struck at least once by a foreign state (Oman on the Hormuz coast): at least guarded
+        if struck.get(code, 0) >= 1:
+            score, soil = max(score, 20), max(soil, 20)
+        level = next(name for floor, name in LEVELS if score >= floor)
+        soil_level = next(name for floor, name in LEVELS if soil >= floor)
+        # no stability index (Taiwan, some territories) and no conflict: no score, rather than a misleading 0
+        if pv is None and d12 < 25 and a12 < 25 and struck.get(code, 0) < 3:
+            continue
+        out[code] = {"s": score, "l": level, "h": soil, "hl": soil_level, "d": d12, "a": a12, "k": struck.get(code, 0), "pv": round(pv, 2) if pv is not None else None}
+
+    risk = {
+        "updated": datetime.date.today().isoformat(),
+        "conflict_through": last_date,
+        "conflict_months": n_months,
+        "conflict_from": (prev_year + "-" + str(n_months + 1).zfill(2)) if prev and n_months < 12 else last_date[:4] + "-01",
+        "stability_year": stab_year,
+        "method": "Score 0-100 combining conflict (UCDP deaths over the last 12 months, log scale from 25 deaths, 50,000 or more = maximum; criminal and communal violence counts at half; a government at war abroad is credited half of those deaths; a country struck by a foreign state is at least guarded, and at least elevated from 3 events) and instability (World Bank political stability, -2.5 = maximum). A war alone reaches 100; instability alone stops at 60.",
+        "sources": [
+            {"name": "UCDP Candidate Events Dataset (Uppsala University)", "url": "https://ucdp.uu.se/downloads/"},
+            {"name": "World Bank, Worldwide Governance Indicators: Political Stability and Absence of Violence", "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators"},
+        ],
+        "c": out,
+        # incidents near each strait (UCDP, last 90 days): count, deaths, the three latest [date, place, deaths]
+        "cp": straits, "cp_since": since,
+        # wars between states or on a foreign state's soil: [country, country, deaths a year (this year, annualised)], 25 or more
+        # (this year's months only, annualised: noisier early in the year than the scores, said in Data sources and limits)
+        "w": sorted(([a, b, round(d * 12 / n_months), k] for (a, b, k), d in wars.items() if d * 12 / n_months >= 25), key=lambda x: -x[2]),
+    }
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(risk, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(out)} countries, conflict data through {last_date} ({n_months} months), stability {stab_year}")
+    if unknown:
+        print("UCDP names not matched:", ", ".join(sorted(unknown)))
+
+
+if __name__ == "__main__":
+    main()

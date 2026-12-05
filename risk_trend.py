@@ -1,0 +1,112 @@
+"""Builds live/risk_daily.json, the daily trend of the geopolitical layer (written 1 Dec 2026 on the site's branch
+"civilization" as update_risk_daily.py; moved to commodity-radar-data on 5 Dec 2026: run by risk.py).
+
+Source: GDELT 1.0 daily event files (free, open), https://data.gdeltproject.org/events/YYYYMMDD.export.CSV.zip
+For each day, counts the events of violence reported by the world's media (CAMEO root codes 18 assault,
+19 fight, 20 mass violence) by the country where they happen (ActionGeo_CountryCode, FIPS 10-4).
+
+Trend per country: events over the last 7 days against the weekly average of the 8 weeks before.
+- "up" when the last 7 days reach 1.5 times the usual level, with at least 40 events;
+- "down" when they fall to 0.6 times or less, from a usual level of at least 40 events a week.
+GDELT counts news coverage, not facts on the ground: it only flags a change of attention, never a score.
+
+History of daily counts is kept in the work folder (risk_gdelt_history.json, 64 days), so each run downloads only the missing days.
+Usage: through risk.py (cache in RISK_CACHE or ~/.cache/commodity-radar-risk, writes OUT)
+"""
+import csv, datetime, io, json, os, sys, urllib.request, zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.environ.get("RISK_CACHE") or os.path.expanduser("~/.cache/commodity-radar-risk")  # download cache, outside git (5 Dec 2026)
+HIST = os.path.join(WORK, "risk_gdelt_history.json")  # kept out of git (cache); in production, next to the daily task
+OUT = os.path.join(HERE, "live", "risk_daily.json")  # risk.py points it to a temporary file before the checks
+FIPS_URL = "https://raw.githubusercontent.com/mysociety/gaze/master/data/fips-10-4-to-iso-country-codes.csv"
+ISO_URL = "https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.csv"
+DAYS = 64
+UA = {"User-Agent": "commodity-radar-risk/1.0"}
+
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
+        return r.read()
+
+
+def cached(url, name):
+    path = os.path.join(WORK, name)
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        data = get(url)
+        open(path + ".part", "wb").write(data)
+        os.replace(path + ".part", path)
+    return path
+
+
+def fips_to_numeric():
+    iso2 = {r["alpha-2"]: r["country-code"] for r in csv.DictReader(open(cached(ISO_URL, "iso.csv"), encoding="utf-8"))}
+    out = {}
+    for r in csv.DictReader(open(cached(FIPS_URL, "fips.csv"), encoding="utf-8")):
+        if r["ISO 3166"] in iso2:
+            out[r["FIPS 10-4"]] = iso2[r["ISO 3166"]]
+    return out
+
+
+def day_counts(day, fips):
+    raw = get(f"https://data.gdeltproject.org/events/{day}.export.CSV.zip")
+    counts = {}
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        with z.open(z.namelist()[0]) as f:
+            for line in io.TextIOWrapper(f, encoding="utf-8", errors="replace"):
+                c = line.split("\t")
+                if len(c) < 52 or c[28] not in ("18", "19", "20"):
+                    continue
+                code = fips.get(c[51])
+                if code:
+                    counts[code] = counts.get(code, 0) + 1
+    return counts
+
+
+def main():
+    os.makedirs(WORK, exist_ok=True)
+    fips = fips_to_numeric()
+    hist = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {}
+    today = datetime.date.today()
+    wanted = [(today - datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(1, DAYS + 1)]
+    for day in wanted:
+        if day in hist:
+            continue
+        try:
+            hist[day] = day_counts(day, fips)
+            print("GDELT", day, sum(hist[day].values()), "events")
+        except Exception as e:  # a missing day is skipped, never fatal
+            print("GDELT", day, "skipped:", e)
+    hist = {d: hist[d] for d in sorted(hist) if d in wanted}
+    json.dump(hist, open(HIST + ".part", "w", encoding="utf-8"), separators=(",", ":"))
+    os.replace(HIST + ".part", HIST)
+
+    days = sorted(hist, reverse=True)
+    if len(days) < 21:
+        sys.exit("Not enough GDELT days to compute a trend")
+    last7, before = days[:7], days[7:63]
+    weeks = len(before) / 7
+    codes = {k for d in days for k in hist[d]}
+    out = {}
+    for code in codes:
+        w = sum(hist[d].get(code, 0) for d in last7)
+        base = sum(hist[d].get(code, 0) for d in before) / weeks
+        t = None
+        if w >= 40 and w >= 1.5 * max(base, 1):
+            t = "up"
+        elif base >= 40 and w <= 0.6 * base:
+            t = "down"
+        if t or w >= 40:
+            out[code] = {"w": w, "b": round(base), "t": t}
+    res = {
+        "date": days[0][:4] + "-" + days[0][4:6] + "-" + days[0][6:],
+        "method": "Violent events reported by the media (GDELT, CAMEO codes 18 to 20) over the last 7 days, against the weekly average of the 8 weeks before. Up: 1.5 times or more (40 events minimum). Down: 0.6 times or less. A change of news attention, not a measure of the fighting.",
+        "source": {"name": "GDELT Project, daily events", "url": "https://www.gdeltproject.org/"},
+        "c": out,
+    }
+    json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(out)} countries, {sum(1 for v in out.values() if v['t'] == 'up')} up, {sum(1 for v in out.values() if v['t'] == 'down')} down, through {res['date']}")
+
+
+if __name__ == "__main__":
+    main()
