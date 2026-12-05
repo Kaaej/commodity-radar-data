@@ -32,7 +32,11 @@ Wars, risk.json "w" (format of the 3rd evaluation of 5 Dec 2026), 25 deaths or m
     annualised; "w_from" later than conflict_from means no source covered last year's months;
   - deaths of the last 3 months: the month of conflict_through and the two before (0: no deadly fighting lately);
   - a 6th item [allies] only when both sides have several governments (country = first of the smaller side).
-If the UCDP downloads page does not answer, the build uses the UCDP files already in the cache and says so (NOTES).
+If the UCDP downloads page does not answer, the build uses the UCDP files already in the cache and says so (NOTES);
+likewise for the World Bank API, with a valid cached file of any age (the indicator is annual; 4th evaluation of 5 Dec 2026).
+World Bank rows without an ISO code ("Taiwan, China", Jersey, Reunion...) are matched by name (WB_ALIAS).
+The build stops (ValueError, risk.py prints FAILED) when a UCDP file lacks a column it reads (named in the message), and
+when state-based events of 25 deaths or more name no known government on either side (a war would vanish from w).
 
 Usage: through risk.py (downloads into RISK_CACHE or ~/.cache/commodity-radar-risk, writes OUT)
 """
@@ -55,14 +59,21 @@ ALIAS = {
     "United Kingdom": "GBR", "Taiwan": "TWN", "Turkey": "TUR", "Palestine": "PSE", "Brunei": "BRN",
     "Macedonia, FYR": "MKD", "North Macedonia": "MKD", "Yemen": "YEM", "Cambodia": "KHM", "Zimbabwe": "ZWE",
 }
+# World Bank rows that come without an ISO code (countryiso3code ""), matched by their name (4th evaluation of
+# 5 Dec 2026: "Taiwan, China" was dropped, so Taiwan had no score); names checked in the API answer of 5 Dec 2026
+WB_ALIAS = {
+    "Taiwan, China": "TWN", "Jersey": "JEY", "Reunion": "REU", "Martinique": "MTQ", "French Guiana": "GUF",
+    "Anguilla": "AIA", "Cook Islands": "COK", "Niue": "NIU",
+}
 LEVELS = [(80, "severe"), (60, "high"), (40, "elevated"), (20, "guarded"), (0, "low")]
 MAX_UNKNOWN_DEATHS = 25  # an unmatched UCDP country name with this many deaths stops the build (evaluation of 5 Dec 2026)
 MAX_STRAIT_EVENTS = 10  # events kept per strait in cp[*].ev (2nd evaluation of 5 Dec 2026)
 MIN_MONTHS_WITHOUT_PREV = 6  # fewer months of this year and no previous-year file: one month would be multiplied by 12
 
 # 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
-# (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count
-SEA = re.compile(r"\b(ships?|vessels?|tankers?|boats?|fishermen|fishing|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
+# (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count;
+# "port city" and "port town" name a town on land, not a harbour (4th evaluation of 5 Dec 2026: an attack on Al Mukha)
+SEA = re.compile(r"\b(ships?|vessels?|tankers?|boats?|fishermen|fishing|crews?|sailors?|seafarers?|cargo|shipping|freighters?|maritime|naval|navy|port(?!\s+(?:city|town))|harbou?r|frigates?|warships?|sea mines?|naval mines?)\b", re.I)  # not "mine" alone: land mines on the Yemeni coast are not sea incidents
 
 
 def is_sea_incident(headline, place):
@@ -169,6 +180,30 @@ def valid_world_bank(data):
 
 
 UCDP_COLUMNS = {"id", "country", "best", "date_start"}
+# columns read for every event (4th evaluation of 5 Dec 2026: a renamed column gave a bare KeyError)
+UCDP_READ = ["id", "country", "best", "date_start", "latitude", "longitude", "adm_1", "where_description",
+             "where_coordinates", "type_of_violence", "side_a", "side_b", "source_headline"]
+
+
+def check_columns(fields, source):
+    """Raises ValueError naming the columns that the UCDP file lacks."""
+    missing = [c for c in UCDP_READ if c not in (fields or [])]
+    if missing:
+        raise ValueError(f"UCDP file {source}: column(s) missing: {', '.join(missing)} (renamed by UCDP?)")
+
+
+UNCLEAR = re.compile(r"^XXX\d+$")
+
+
+def check_state_sides(nameless):
+    """nameless: {"side A / side B": deaths} of state-based events (type 1) where no side names a known government
+    (unclear actors "XXX<number>" excepted), summed over the events of that pair of sides.
+    From 25 deaths that is a war lost from w without warning (4th evaluation of 5 Dec 2026: "Government of" renamed),
+    so the build stops until the side names are read again (govs_of) or ALIAS is completed."""
+    big = {k: v for k, v in nameless.items() if v >= MAX_UNKNOWN_DEATHS}
+    if big:
+        raise ValueError("UCDP state-based events with no known government on either side: "
+                         + ", ".join(f"{k} ({v} deaths)" for k, v in sorted(big.items())))
 
 
 def valid_ucdp_csv(data):
@@ -222,6 +257,21 @@ def fetch(url, path, max_days=None, valid=None):
             f.write(data)
         os.replace(path + ".part", path)
     return path
+
+
+def world_bank():
+    """Path of the World Bank file, refreshed after 30 days. When the API fails and a valid copy is cached, even older
+    than 30 days, the copy is used and the build says so (4th evaluation of 5 Dec 2026: the indicator is annual, an
+    outage no longer blocks risk.json); without a valid copy the error goes on."""
+    path = os.path.join(WORK, "wgi_pv.json")
+    try:
+        return fetch(WB_URL, path, max_days=30, valid=valid_world_bank)
+    except Exception as e:
+        if not (os.path.exists(path) and valid_world_bank(open(path, "rb").read())):
+            raise
+        age = int((time.time() - os.path.getmtime(path)) // 86400)
+        note(f"World Bank unreachable ({type(e).__name__}: {e}): stability index from the cache, downloaded {age} days ago")
+        return path
 
 
 NOTES = []  # facts of the last build that risk.py adds to its summary line (UCDP page unreachable, short war window)
@@ -294,12 +344,14 @@ def main():
     by_a3 = {r["alpha-3"]: r["country-code"] for r in iso_rows}
 
     deaths, abroad, struck, war_events, months, last_date, seen, geo = {}, {}, {}, [], set(), "", set(), []
-    unknown = {}
+    unknown, nameless = {}, {}
     def read(urls, keep=None, wars_only=False):
         """Adds the events of these candidate files; keep: the only months taken (previous version, A1)."""
         for url in urls:
             path = fetch(url, os.path.join(WORK, url.rsplit("/", 1)[1]), valid=valid_ucdp_csv)
-            read_rows(csv.DictReader(open(path, encoding="utf-8")), keep, wars_only)
+            rows = csv.DictReader(open(path, encoding="utf-8"))
+            check_columns(rows.fieldnames, url.rsplit("/", 1)[1])
+            read_rows(rows, keep, wars_only)
 
     def read_rows(rows, keep=None, wars_only=False):
         """wars_only: only the wars of w take these events (last year's missing months, when d uses the country-year file)."""
@@ -339,6 +391,10 @@ def main():
                         return out
                     host = by_a3["ISR"] if code == by_a3["PSE"] else code  # Gaza: Israel is the host government, not a foreign one
                     sides = [govs_of(r["side_a"]), govs_of(r["side_b"])]
+                    # "XXX<country number>" on both sides: UCDP's code for unclear actors, not a renamed government
+                    if not (sides[0] or sides[1]) and not all(UNCLEAR.match(x.strip()) for x in (r["side_a"], r["side_b"])):
+                        k = f'{r["side_a"]} / {r["side_b"]}'
+                        nameless[k] = nameless.get(k, 0) + int(r["best"] or 0)
                     for gs in sides:
                         for gcode in gs:
                             if gcode != host and not wars_only:
@@ -397,6 +453,7 @@ def main():
         missing = set(months_to_complete(months))
         rows = ged_rows(page, prev_year)
         if rows is not None:
+            check_columns(list(rows[0].keys()) if rows else UCDP_READ, f"ged{prev_year}")
             read_rows(rows, keep=missing, wars_only=True)
             w_from = min(missing)
         elif prev_files:
@@ -413,13 +470,15 @@ def main():
     no_fill = {by_a3["ISR"], by_a3["PSE"]}
 
     check_unknown(unknown)
+    check_state_sides(nameless)
 
-    wb = json.load(open(fetch(WB_URL, os.path.join(WORK, "wgi_pv.json"), max_days=30, valid=valid_world_bank), encoding="utf-8"))[1]
+    wb = json.load(open(world_bank(), encoding="utf-8"))[1]
     stab, stab_year = {}, ""
     for r in wb:
-        if r["value"] is None or r["countryiso3code"] not in by_a3:
+        a3 = r.get("countryiso3code") or WB_ALIAS.get((r.get("country") or {}).get("value"), "")
+        if r["value"] is None or a3 not in by_a3:
             continue
-        code = by_a3[r["countryiso3code"]]
+        code = by_a3[a3]
         if code not in stab or r["date"] > stab[code][0]:
             stab[code] = (r["date"], r["value"])
         stab_year = max(stab_year, r["date"])

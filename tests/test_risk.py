@@ -215,7 +215,8 @@ def main():
 class PerFilePublication(unittest.TestCase):
     """A3: risk.py replaces each file in live/ as soon as it passes its own checks, and still ends FAILED (code 1)
     when the other one fails. The two builders are replaced by fakes, so nothing is downloaded."""
-    def run_risk(self, *args, scores="ok", trend="ok", old_levels="low"):
+    def run_risk(self, *args, scores="ok", trend="ok", old_levels="low", in_live=True, last=None):
+        """in_live: the old files are in live/; last: {name: file} already in the cache's last/ folder."""
         d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, d, True)
         subprocess.run(["git", "init", "-q", "-b", "main", d], check=True)
@@ -229,11 +230,17 @@ class PerFilePublication(unittest.TestCase):
         for v in old["risk"]["c"].values():
             v["l"] = old_levels
         for n, v in old.items():
-            (live / f"{n}.json").write_text(json.dumps(v), encoding="utf-8")
-        before = {n: (live / f"{n}.json").read_text(encoding="utf-8") for n in old}
+            if in_live:
+                (live / f"{n}.json").write_text(json.dumps(v), encoding="utf-8")
+        self.last = Path(d, "cache", "last")
+        for n, v in (last or {}).items():
+            self.last.mkdir(parents=True, exist_ok=True)
+            (self.last / f"{n}.json").write_text(json.dumps(v), encoding="utf-8")
+        read = lambda n: (live / f"{n}.json").read_text(encoding="utf-8") if (live / f"{n}.json").exists() else None
+        before = {n: read(n) for n in old}
         r = subprocess.run([sys.executable, "-I", "risk.py", *args], cwd=d, capture_output=True, text=True, timeout=60,
                            env=dict(os.environ, **NO_NET, RISK_CACHE=os.path.join(d, "cache"), FAKE_SCORES=scores, FAKE_TREND=trend))
-        changed = {n for n in old if (live / f"{n}.json").read_text(encoding="utf-8") != before[n]}
+        changed = {n for n in old if read(n) != before[n]}
         return r, changed
 
     def test_gdelt_outage_still_publishes_risk_json(self):
@@ -269,6 +276,39 @@ class PerFilePublication(unittest.TestCase):
         r, changed = self.run_risk("--accept-level-changes", old_levels="severe")
         self.assertEqual((changed, r.returncode), ({"risk", "risk_daily"}, 0), r.stdout + r.stderr)
 
+    # A4 (4th evaluation of 5 Dec 2026): with live/ empty, the comparison checks ran against nothing; the last output
+    # that passed is kept in the cache (last/) and used as the reference when live/ has no copy
+    def test_dry_run_keeps_its_output_in_the_cache(self):
+        r, _ = self.run_risk("--dry-run", in_live=False)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for n in ("risk", "risk_daily"):
+            self.assertTrue((self.last / f"{n}.json").exists(), n)
+        self.assertEqual(json.loads((self.last / "risk.json").read_text())["c"]["000"]["l"], "low")
+
+    def test_empty_live_compared_with_the_last_output(self):
+        old = risk()
+        for v in old["c"].values():
+            v["l"] = "severe"
+        r, _ = self.run_risk("--dry-run", in_live=False, last={"risk": old})
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        last = r.stdout.splitlines()[-1]
+        self.assertIn("level-change cap", last)
+        self.assertIn("last", last)  # says which reference was used
+
+    def test_failed_output_does_not_replace_the_last_one(self):
+        old = risk()
+        for v in old["c"].values():
+            v["l"] = "severe"
+        self.run_risk("--dry-run", in_live=False, last={"risk": old})
+        self.assertEqual(json.loads((self.last / "risk.json").read_text())["c"]["000"]["l"], "severe")
+
+    def test_live_copy_preferred_to_the_last_output(self):
+        old = risk()
+        for v in old["c"].values():
+            v["l"] = "severe"
+        r, _ = self.run_risk("--dry-run", last={"risk": old})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
 
 class SeaFilter(unittest.TestCase):
     """A1: the maritime word must be in the headline; the UCDP place ("near the port of Mocha") does not count."""
@@ -277,6 +317,16 @@ class SeaFilter(unittest.TestCase):
 
     def test_ship_incident_kept(self):
         self.assertTrue(risk_scores.is_sea_incident("tanker hit off Mocha", "near the port of Mocha"))
+
+    # A2 (4th evaluation of 5 Dec 2026): "port city" / "port town" names a town on land, not a ship or a harbour
+    def test_port_city_and_port_town_refused(self):
+        self.assertFalse(risk_scores.is_sea_incident("Houthi attack on the port city of Al Mukha kills four", ""))
+        self.assertFalse(risk_scores.is_sea_incident("Shelling of the port town of Mocha", ""))
+        self.assertFalse(risk_scores.is_sea_incident("US, Israeli strikes hit Iran port city near Hormuz strait", ""))
+
+    def test_port_itself_still_kept(self):
+        self.assertTrue(risk_scores.is_sea_incident("Drone strike on Hodeidah port", ""))
+        self.assertTrue(risk_scores.is_sea_incident("Missile hits port city; tanker set ablaze", ""))
 
 
 class ScoreGuards(unittest.TestCase):
@@ -451,25 +501,30 @@ class WarWindow(unittest.TestCase):
                  + [(3, "2026-10-01", 5, "Lebanon", IR, "Government of Israel")])
     LAST_YEAR = [(9, "2025-06-15", 900, "Iran", IR, IL_US), (10, "2025-12-02", 30, "Iran", IR, IL_US)]
 
-    def build(self, ged=True, page_down=False, work=None):
+    WB = b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5}]]'
+
+    def build(self, ged=True, page_down=False, work=None, wb=None, wb_down=False, last_file=None):
+        """wb: World Bank answer; wb_down: the World Bank API raises; last_file: bytes of the latest candidate file."""
         work = work or tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, work, True)
         page = f'<a href="{UCDP}GEDEvent_v26_01_26_09.csv"> <a href="{UCDP}GEDEvent_v26_0_10.csv"> <a href="{OV}">'
         net = {
             risk_scores.UCDP_PAGE: (page + (f' <a href="{GED}">' if ged else "")).encode(),
             UCDP + "GEDEvent_v26_01_26_09.csv": war_csv(self.THIS_YEAR[:-2]),
-            UCDP + "GEDEvent_v26_0_10.csv": war_csv(self.THIS_YEAR[-2:]),
+            UCDP + "GEDEvent_v26_0_10.csv": last_file or war_csv(self.THIS_YEAR[-2:]),
             OV: zipped("ov.csv", "country,year,sb_total_deaths_best,os_total_deaths_best,ns_total_deaths_best\nIran,2025,1200,0,0\n"),
             GED: zipped("GEDEvent_v26_1.csv", war_csv(self.LAST_YEAR).decode()),
             risk_scores.ISO_URL: (b"name,alpha-3,country-code\nIran,IRN,364\nIsrael,ISR,376\nLebanon,LBN,422\n"
-                                  b"United States,USA,840\nPalestine,PSE,275\n"),
-            risk_scores.WB_URL: b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5}]]',
+                                  b"United States,USA,840\nPalestine,PSE,275\n\"Taiwan, Province of China\",TWN,158\n"),
+            risk_scores.WB_URL: wb or self.WB,
         }
         out = io.StringIO()
 
         def urlopen(req, timeout=None):
             if page_down and req.full_url == risk_scores.UCDP_PAGE:
                 raise risk_scores.urllib.error.URLError("timed out")
+            if wb_down and req.full_url == risk_scores.WB_URL:
+                raise risk_scores.urllib.error.URLError("simulated World Bank outage")
             return FakeResponse(net[req.full_url])
         saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen)
         try:
@@ -513,6 +568,78 @@ class UcdpPageDown(unittest.TestCase):
         self.addCleanup(shutil.rmtree, work, True)
         with self.assertRaises(SystemExit):
             t.build(page_down=True, work=work)
+
+
+class WorldBankNames(unittest.TestCase):
+    """A1 (4th evaluation of 5 Dec 2026): the World Bank gives no ISO code for "Taiwan, China" (and Jersey, Reunion,
+    Martinique...); those rows were dropped, so Taiwan had no score. They are matched by name."""
+    def test_taiwan_matched_by_name(self):
+        wb = (b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5},'
+              b'{"countryiso3code":"","country":{"id":"","value":"Taiwan, China"},"date":"2025","value":0.9987}]]')
+        r, _ = WarWindow.build(self._t(), wb=wb)
+        self.assertEqual(r["c"]["158"]["pv"], 1.0)
+        self.assertEqual(r["c"]["158"]["s"], 0)
+
+    def test_name_aliases_cover_the_territories_without_code(self):
+        for name in ("Taiwan, China", "Jersey", "Reunion", "Martinique", "French Guiana"):
+            self.assertIn(name, risk_scores.WB_ALIAS)
+
+    def _t(self):
+        t = WarWindow(); t._cleanups = []
+        self.addCleanup(t.doCleanups)
+        return t
+
+
+class WorldBankDown(unittest.TestCase):
+    """A3 (4th evaluation of 5 Dec 2026): a World Bank outage with a valid cached file, even older than 30 days, uses
+    the cache (an annual indicator) and says so, instead of blocking risk.json."""
+    def setUp(self):
+        self.t = WarWindow(); self.t._cleanups = []
+        self.addCleanup(self.t.doCleanups)
+
+    def test_old_cache_used_and_said(self):
+        work = tempfile.mkdtemp()
+        first, _ = self.t.build(work=work)
+        p = os.path.join(work, "wgi_pv.json")
+        old = os.path.getmtime(p) - 40 * 86400
+        os.utime(p, (old, old))
+        again, out = self.t.build(work=work, wb_down=True)
+        self.assertEqual(again["c"], first["c"])
+        self.assertIn("World Bank", out)
+        self.assertTrue(any("World Bank" in n and "cache" in n for n in risk_scores.NOTES), risk_scores.NOTES)
+
+    def test_fails_without_a_cached_file(self):
+        with self.assertRaises(Exception):
+            self.t.build(wb_down=True)
+
+
+class UcdpSides(unittest.TestCase):
+    """A5 (4th evaluation of 5 Dec 2026): a war between states whose sides name no known government (UCDP renaming
+    "Government of" into something else) would vanish from w without warning; a new column name gave a bare KeyError."""
+    def setUp(self):
+        self.t = WarWindow(); self.t._cleanups = []
+        self.addCleanup(self.t.doCleanups)
+
+    def test_state_war_without_a_known_government_stops_the_build(self):
+        bad = war_csv([(7, "2026-10-02", 40, "Iran", "Govt. of Iran", "Govt. of Israel")])
+        with self.assertRaises(ValueError) as e:
+            self.t.build(last_file=bad)
+        self.assertIn("Govt. of Iran", str(e.exception))
+
+    def test_small_state_event_without_a_known_government_tolerated(self):
+        ok = war_csv([(7, "2026-10-02", 3, "Iran", "Govt. of Iran", "Govt. of Israel")])
+        self.t.build(last_file=ok)
+
+    def test_unclear_actors_placeholder_tolerated(self):
+        # UCDP candidate files code state-based events of unclear actors "XXX<country number>" on both sides
+        self.t.build(last_file=war_csv([(7, "2026-10-02", 400, "Iran", "XXX630", "XXX630")]))
+
+    def test_renamed_column_named_in_the_error(self):
+        data = war_csv(WarWindow.THIS_YEAR[-2:]).replace(b"side_a,", b"side_a_name,", 1)
+        with self.assertRaises(ValueError) as e:
+            self.t.build(last_file=data)
+        self.assertIn("side_a", str(e.exception))
+        self.assertIn("missing", str(e.exception))
 
 
 class StraitEvents(unittest.TestCase):

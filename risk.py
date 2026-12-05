@@ -19,7 +19,10 @@ longer holds back risk.json, nor a UCDP or World Bank outage risk_daily.json). D
 ~/.cache/commodity-radar-risk.
 The last line printed starts with OK when both files passed, or FAILED (exit code 1) when one of them did not, even if
 the other was published; it says which files were published and why the others were not. A risk.json held back by the
-cap of level changes starts the FAILED line with that cause and the option --accept-level-changes (3rd evaluation). Tests: tests/test_risk.py."""
+cap of level changes starts the FAILED line with that cause and the option --accept-level-changes (3rd evaluation).
+Each file that passes its checks, dry run included, is also kept in the cache folder last/ (4th evaluation of 5 Dec 2026);
+when live/ has no copy of a file, the checks compare the new file with that last output, so the level and war
+comparisons run every day; the FAILED line then names last/. Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
@@ -55,6 +58,7 @@ today = datetime.date.today()
 CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels),
           "risk_daily": lambda new, old: check_daily(new, old, today)}
 tmp = Path(tempfile.mkdtemp(prefix="risk-"))
+last_dir = Path(risk_scores.WORK) / "last"  # last output that passed its checks, the reference when live/ has no copy
 ok, failed = {}, {}  # file name: summary of the new file / reason it is not published
 try:
     os.makedirs(risk_scores.WORK, exist_ok=True)
@@ -67,10 +71,15 @@ try:
             failed[n] = f"{label} not built ({type(e).__name__}: {e})"
             continue
         p = root / "live" / f"{n}.json"
-        problems = CHECKS[n](new, json.loads(p.read_text(encoding="utf-8")) if p.exists() else None)
+        ref = p if p.exists() else last_dir / f"{n}.json"  # 4th evaluation of 5 Dec 2026: live/ empty, compare with last/
+        problems = CHECKS[n](new, json.loads(ref.read_text(encoding="utf-8")) if ref.exists() else None)
         if problems:
-            failed[n] = "checks not passed: " + "; ".join(problems[:8])
+            against = f" (compared with the last output kept in {ref})" if ref.exists() and ref != p else ""
+            failed[n] = "checks not passed: " + "; ".join(problems[:8]) + against
             continue
+        last_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(tmp / f"{n}.json", last_dir / f"{n}.json.part")
+        os.replace(last_dir / f"{n}.json.part", last_dir / f"{n}.json")
         ok[n] = (f"{len(new['c'])} countries, conflict data through {new['conflict_through']}, "
                  f"{len(new.get('cp') or {})} straits with incidents, {len(new.get('w') or [])} wars since {new.get('w_from')}"
                  + "".join(f" ({x})" for x in getattr(risk_scores, "NOTES", []))) if n == "risk" \
