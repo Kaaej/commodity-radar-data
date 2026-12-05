@@ -14,11 +14,15 @@ Write rules (nothing is ever deleted or silently overwritten):
 Checks before commit: the JSON files are valid lists, no id has disappeared, no file
 has fewer items than before, every incoming item is present. If a check fails,
 nothing is written, committed or pushed.
-Check after push: GitHub serves every incoming id (raw.githubusercontent.com, read by the site) within 3 minutes.
+Check after push: the pushed commit serves every incoming id within 3 minutes (read at its own address, so the
+300 s cache of .../main/ cannot cause a false FAILED; since 5 Dec 2026, online.py).
 The last line printed starts with OK or FAILED, for the morning task's report.
 """
 import json, subprocess, sys, time, datetime, urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from online import raw_base, wait_online  # noqa: E402
 
 SITE = "https://raw.githubusercontent.com/Kaaej/commodity-radar-data/main/live/"
 NAMES = ("events", "rates", "calendar", "editions")
@@ -127,19 +131,18 @@ if no_verify:
     sys.exit(0)
 
 # check the live site
-deadline = time.time() + 180
-while True:
-    missing = []
-    for name, ids in expected.items():
-        try:
-            req = urllib.request.Request(SITE + f"{name}.json?t={int(time.time())}", headers={"Cache-Control": "no-cache"})
-            online = {r["id"] for r in json.load(urllib.request.urlopen(req, timeout=20))}
-        except Exception:
-            online = set()
-        missing += [f"{name}/{i}" for i in ids - online]
-    if not missing:
-        print("OK: published and checked online: " + msg)
-        sys.exit(0)
-    if time.time() > deadline:
-        fail("pushed to GitHub but not yet served by raw.githubusercontent.com after 3 minutes: " + ", ".join(missing[:10]))
-    time.sleep(15)
+sha = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+
+
+def fetch(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "commodity-radar-data-check/1.0"}), timeout=20))
+
+
+try:
+    missing = wait_online(expected, raw_base(sha), fetch)
+except ValueError as e:
+    fail(f"pushed, but the commit hash cannot be read ({e})")
+if missing:
+    fail(f"pushed to GitHub but commit {sha[:7]} does not serve every incoming id after 3 minutes: " + ", ".join(missing[:10]))
+print("OK: published and checked online: " + msg)
+sys.exit(0)

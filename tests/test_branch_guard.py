@@ -15,6 +15,7 @@ def run_on_branch(branch, script, *args, python=sys.executable):
     try:
         subprocess.run(["git", "init", "-q", "-b", branch, d], check=True)
         shutil.copy(ROOT / script, d)
+        shutil.copy(ROOT / "online.py", d)  # imported by add_live.py since 5 Dec 2026
         os.makedirs(os.path.join(d, "live"))
         Path(d, "in.json").write_text(json.dumps({"events": []}), encoding="utf-8")
         return subprocess.run([str(python), "-I", script, *args], cwd=d, capture_output=True, text=True,
