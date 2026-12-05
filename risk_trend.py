@@ -2,8 +2,12 @@
 "civilization" as update_risk_daily.py; moved to commodity-radar-data on 5 Dec 2026: run by risk.py).
 
 Source: GDELT 1.0 daily event files (free, open), https://data.gdeltproject.org/events/YYYYMMDD.export.CSV.zip
-A day under 50% of the median daily total of the cached days is refused and never cached (30% until the 6th
-evaluation of 5 Dec 2026). For each day, counts the events of violence reported by the world's media (CAMEO root codes 18 assault,
+A day under 50% of the median daily total of the cached days of the same weekday is refused and never cached (30% until
+the 6th evaluation of 5 Dec 2026; against the median of all days until the 9th, when Sundays ran at 60% of it).
+A refused day stays out of the trend, and two of them in the last 7 days fail it for a week (window over 8 days):
+risk.py --accept-trend lets through by hand a day refused for a known reason (KNOWN_LOW_DAYS: Christmas, New Year) that
+still reaches 25% of its weekday median; risk.py names the option only when every day refused has such a reason
+(REFUSED, risk_check.trend_option_for), never for a day low without reason (9th evaluation of 5 Dec 2026). For each day, counts the events of violence reported by the world's media (CAMEO root codes 18 assault,
 19 fight, 20 mass violence) by the country where they happen (ActionGeo_CountryCode, FIPS 10-4).
 
 Trend per country: events over the last 7 days on file ("from" to "date", refused when GDELT days are missing and
@@ -58,12 +62,55 @@ EVENT_ROOT, ACTION_GEO_COUNTRY = 28, 51
 # a day below 50% of the usual daily total is a broken file, not a quiet day (30% until the 6th evaluation of 5 Dec 2026,
 # when a day at 40% passed; lowest real day of the cache on 5 Dec 2026: 60% of the median, on weekends)
 MIN_SHARE = 0.5
+# 9th evaluation of 5 Dec 2026: each day against the median of the same weekday (cache of 5 Dec 2026: lowest day at 75%
+# of its weekday median), from MIN_SAME_WEEKDAY cached days of that weekday, else against the median of all days
+MIN_SAME_WEEKDAY = 3
+# days known to be quiet in the world's media; with risk.py --accept-trend, one of them is counted from MIN_HOLIDAY_SHARE
+KNOWN_LOW_DAYS = {"1224": "Christmas Eve", "1225": "Christmas Day", "1231": "New Year's Eve", "0101": "New Year's Day"}
+MIN_HOLIDAY_SHARE = 0.25
+ACCEPT = False  # set by risk.py --accept-trend
+REFUSED = {}  # days refused as too low in the last run: {YYYYMMDD: known reason or None}, read by risk.py
 
 
-def count_events(lines, fips, usual_total=None):
+class LowDay(ValueError):
+    """A day under MIN_SHARE of its usual total; reason: its known reason (day_reason()) or None."""
+    def __init__(self, msg, reason=None):
+        super().__init__(msg)
+        self.reason = reason
+
+
+def _median(v):
+    v = sorted(v)
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+
+
+def _date(d):
+    return datetime.date(int(d[:4]), int(d[4:6]), int(d[6:8]))
+
+
+def usual_for(day, totals):
+    """Usual total of day (YYYYMMDD): the median of the cached days {YYYYMMDD: total} of the same weekday, from
+    MIN_SAME_WEEKDAY of them, else the median of all of them from 7 days, else None (9th evaluation of 5 Dec 2026)."""
+    wd = _date(day).weekday()
+    same = [t for d, t in totals.items() if d != day and t and _date(d).weekday() == wd]
+    if len(same) >= MIN_SAME_WEEKDAY:
+        return _median(same)
+    every = [t for d, t in totals.items() if d != day and t]
+    return _median(every) if len(every) >= 7 else None
+
+
+def day_reason(day, total, usual):
+    """The known reason why day (YYYYMMDD) is low (KNOWN_LOW_DAYS), when its total still reaches MIN_HOLIDAY_SHARE of
+    usual; None otherwise (a broken file, even on Christmas)."""
+    reason = KNOWN_LOW_DAYS.get((day or "")[4:8])
+    return reason if reason and usual and total >= MIN_HOLIDAY_SHARE * usual else None
+
+
+def count_events(lines, fips, usual_total=None, day=None, accept=False):
     """Violent events (CAMEO roots 18 to 20) by country. Raises ValueError, so the day is skipped and never cached
     (evaluation of 5 Dec 2026: a cached empty day stayed 64 days), when no line has the GDELT 1.0 width, when nothing
-    is counted, or when the total falls under MIN_SHARE of usual_total."""
+    is counted, or (LowDay) when the total falls under MIN_SHARE of usual_total; accept (risk.py --accept-trend) lets a
+    low day with a known reason through (day_reason(), 9th evaluation of 5 Dec 2026)."""
     counts, rows = {}, 0
     for line in lines:
         c = line.rstrip("\r\n").split("\t")
@@ -81,15 +128,19 @@ def count_events(lines, fips, usual_total=None):
     if not total:
         raise ValueError("no violent event counted")
     if usual_total and total < MIN_SHARE * usual_total:
-        raise ValueError(f"{total} events, under {MIN_SHARE:.0%} of the usual {round(usual_total)}")
+        reason = day_reason(day, total, usual_total)
+        if accept and reason:
+            return counts
+        raise LowDay(f"{total} events, under {MIN_SHARE:.0%} of the usual {round(usual_total)} for that weekday"
+                     + (f" ({reason}: risk.py --accept-trend counts it)" if reason else ""), reason)
     return counts
 
 
-def day_counts(day, fips, usual_total=None):
+def day_counts(day, fips, usual_total=None, accept=False):
     raw = get(f"https://data.gdeltproject.org/events/{day}.export.CSV.zip")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         with z.open(z.namelist()[0]) as f:
-            return count_events(io.TextIOWrapper(f, encoding="utf-8", errors="replace"), fips, usual_total)
+            return count_events(io.TextIOWrapper(f, encoding="utf-8", errors="replace"), fips, usual_total, day, accept)
 
 
 def main():
@@ -98,15 +149,17 @@ def main():
     hist = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {}
     today = datetime.date.today()
     wanted = [(today - datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(1, DAYS + 1)]
-    totals = sorted(sum(v.values()) for v in hist.values() if v)
-    usual = totals[len(totals) // 2] if len(totals) >= 7 else None  # median daily total of the cached days
+    totals = {d: sum(v.values()) for d, v in hist.items() if v}  # the usual total of each day: usual_for()
+    REFUSED.clear()
     for day in wanted:
         if day in hist:
             continue
         try:
-            hist[day] = day_counts(day, fips, usual)
+            hist[day] = day_counts(day, fips, usual_for(day, totals), ACCEPT)
             print("GDELT", day, sum(hist[day].values()), "events")
         except Exception as e:  # a missing day is skipped, never fatal
+            if isinstance(e, LowDay):
+                REFUSED[day] = e.reason
             print("GDELT", day, "skipped:", e)
     hist = {d: hist[d] for d in sorted(hist) if d in wanted}
     json.dump(hist, open(HIST + ".part", "w", encoding="utf-8"), separators=(",", ":"))
@@ -120,8 +173,10 @@ def main():
     span = (datetime.date.fromisoformat(iso(last7[0])) - datetime.date.fromisoformat(iso(last7[-1]))).days + 1
     if span > MAX_WINDOW_DAYS:
         # GDELT days missing: these 7 days would cover a longer stretch and still be compared with a week
+        refused = ", ".join(f"{iso(d)} {r or 'low without known reason'}" for d, r in sorted(REFUSED.items()))
         sys.exit(f"GDELT days missing: the last 7 days on file cover {span} calendar days ({iso(last7[-1])} to "
-                 f"{iso(last7[0])}), more than {MAX_WINDOW_DAYS}; trend not built")
+                 f"{iso(last7[0])}), more than {MAX_WINDOW_DAYS}; trend not built"
+                 + (f" (days refused as too low: {refused})" if refused else ""))
     weeks = len(before) / 7
     codes = {k for d in days for k in hist[d]}
     out = {}

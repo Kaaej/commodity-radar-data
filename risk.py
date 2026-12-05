@@ -18,6 +18,11 @@ Usage:
                              within the 90-day window (a UCDP revision that recodes the incidents did that for two months,
                              hormuz_recoded; a cut file too, so look first). Manual only, never with a problem of the months
                              (8th evaluation of 5 Dec 2026).
+  --accept-trend             same, for risk_daily.json: counts the GDELT days refused as too low against their weekday
+                             median when each has a known reason (Christmas, New Year, see risk_trend.KNOWN_LOW_DAYS) and
+                             still reaches 25% of it; two refused days in the last 7 would otherwise fail the trend for a
+                             week. Named in the FAILED line only when every day refused has such a reason, never for a day
+                             low without reason (9th evaluation of 5 Dec 2026). Manual only.
   The options can be given together: when every problem of risk.json has its option, the FAILED line names all of them.
 
 Steps: risk_scores.py (UCDP + World Bank, live/risk.json) and risk_trend.py (GDELT, live/risk_daily.json) write to a
@@ -42,6 +47,9 @@ file is never offered --accept-war-drops nor --accept-level-changes.
 Since the 8th evaluation of 5 Dec 2026, a strait gone has its option (--accept-strait-drop), option_for() names every
 option needed together (a level cap and a war drop at once), and the FAILED line names the countries ("war Russia (643)
 against Ukraine (804)", from the ISO list in the cache).
+Since the 9th evaluation of 5 Dec 2026, a World Bank index on another scale is refused with no option (risk_check SCALE),
+stability_year is a year covered by 150 countries at least, risk.json says whether Israel and Palestine are projected
+(il_projected), and GDELT days are compared with their weekday median (--accept-trend for a known holiday).
 Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
@@ -53,6 +61,7 @@ push, dry = "--push" in args, "--dry-run" in args
 accept_levels = "--accept-level-changes" in args  # manual unblocking of a wave of level changes (see the docstring)
 accept_wars = "--accept-war-drops" in args  # manual unblocking of a war that lost more than half its toll (see the docstring)
 accept_straits = "--accept-strait-drop" in args  # manual unblocking of a strait gone (see the docstring, 8th evaluation)
+accept_trend = "--accept-trend" in args  # manual counting of GDELT days low for a known reason (9th evaluation)
 
 
 def fail(msg):
@@ -74,7 +83,9 @@ if push and not dry:
              "Run from a checkout of main, or without --push")
 
 import risk_scores, risk_trend  # noqa: E402
-from risk_check import check_risk, check_daily, option_for, country_names  # noqa: E402
+from risk_check import check_risk, check_daily, option_for, trend_option_for, country_names  # noqa: E402
+
+risk_trend.ACCEPT = accept_trend
 
 today = datetime.date.today()
 # country names for the FAILED line (8th evaluation of 5 Dec 2026), read after the build has cached the ISO list
@@ -94,6 +105,9 @@ try:
             new = json.loads((tmp / f"{n}.json").read_text(encoding="utf-8"))
         except BaseException as e:  # SystemExit from the scripts included
             failed[n] = f"{label} not built ({type(e).__name__}: {e})"
+            # GDELT days refused for a known reason only (9th evaluation of 5 Dec 2026): --accept-trend is named
+            if n == "risk_daily" and trend_option_for(failed[n], getattr(mod, "REFUSED", {})):
+                capped[n] = trend_option_for(failed[n], getattr(mod, "REFUSED", {}))
             continue
         p = root / "live" / f"{n}.json"
         ref = p if p.exists() else last_dir / f"{n}.json"  # 4th evaluation of 5 Dec 2026: live/ empty, compare with last/
@@ -136,6 +150,10 @@ def end():
         opts = (capped.get("risk") or "").split()
         cap = (f"risk.json blocked by {' and '.join(why[o][0] for o in opts)}: look at {' and '.join(why[o][1] for o in opts)}, "
                f"then rerun with {' '.join(opts)}. ") if opts else ""
+        if capped.get("risk_daily"):  # 9th evaluation of 5 Dec 2026
+            days = ", ".join(f"{d[:4]}-{d[4:6]}-{d[6:]} {r}" for d, r in sorted(risk_trend.REFUSED.items()))
+            cap += (f"risk_daily.json blocked by GDELT days low for a known reason ({days}): look at them, "
+                    f"then rerun with {capped['risk_daily']}. ")
         fail(f"{cap}{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
     print(f"OK ({where}): {msg}")
     sys.exit(0)

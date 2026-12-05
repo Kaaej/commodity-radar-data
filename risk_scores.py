@@ -49,6 +49,11 @@ so that risk_check compares a month's deaths with the reference file only while 
 If the UCDP downloads page does not answer, the build uses the UCDP files already in the cache and says so (NOTES);
 likewise for the World Bank API, with a valid cached file of any age (the indicator is annual; 4th evaluation of 5 Dec 2026).
 World Bank rows without an ISO code ("Taiwan, China", Jersey, Reunion...) are matched by name (WB_ALIAS).
+stability_year (9th evaluation of 5 Dec 2026): the latest World Bank year with at least MIN_STABILITY_COUNTRIES (150)
+countries; a more recent year published for fewer countries is ignored for every country and named in NOTES (25
+countries of 2026 made the whole site say "World Bank 2026"); no such year stops the build (stability_index()).
+"il_projected" (9th evaluation of 5 Dec 2026): true only when Israel and Palestine are projected from this year's months
+(no yearly GED file for last year's missing months), false otherwise; the site shows its special window only then.
 The build stops (ValueError, risk.py prints FAILED) when a UCDP file lacks a column it reads (named in the message), and
 when state-based events of 25 deaths or more name no known government on either side (a war would vanish from w).
 
@@ -84,6 +89,8 @@ MAX_UNKNOWN_DEATHS = 25  # an unmatched UCDP country name with this many deaths 
 MAX_STRAIT_EVENTS = 10  # events kept per strait in cp[*].ev (2nd evaluation of 5 Dec 2026)
 MIN_MONTHS_WITHOUT_PREV = 6  # fewer months of this year and no previous-year file: one month would be multiplied by 12
 MIN_MONTH_EVENTS = 100  # a month covered by the candidate files has this many events (real months: 1,450 to 2,400)
+# a World Bank year counts from this many countries (9th evaluation of 5 Dec 2026; 214 to 215 countries in 2018 to 2025)
+MIN_STABILITY_COUNTRIES = 150
 
 # 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
 # (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count;
@@ -307,6 +314,32 @@ def fetch(url, path, max_days=None, valid=None):
             f.write(data)
         os.replace(path + ".part", path)
     return path
+
+
+def stability_index(rows, by_a3, min_countries=None):
+    """({numeric code: (year, value)}, stability_year, {year ignored: countries}) from the World Bank rows. stability_year
+    is the latest year with at least min_countries (MIN_STABILITY_COUNTRIES) countries; each country takes its latest
+    value up to that year, a more recent year being ignored for all (9th evaluation of 5 Dec 2026: 25 countries of 2026
+    made the whole site say "World Bank 2026"). ValueError when no year has enough countries."""
+    least = MIN_STABILITY_COUNTRIES if min_countries is None else min_countries
+    vals = []
+    for r in rows:
+        a3 = r.get("countryiso3code") or WB_ALIAS.get((r.get("country") or {}).get("value"), "")
+        if r.get("value") is not None and a3 in by_a3:
+            vals.append((by_a3[a3], str(r["date"]), r["value"]))
+    per_year = {}
+    for code, y, _ in vals:
+        per_year.setdefault(y, set()).add(code)
+    full = [y for y, cs in per_year.items() if len(cs) >= least]
+    if not full:
+        raise ValueError(f"no World Bank year with {least} countries or more: "
+                         + ", ".join(f"{y} ({len(cs)})" for y, cs in sorted(per_year.items())))
+    year = max(full)
+    stab = {}
+    for code, y, v in vals:
+        if y <= year and (code not in stab or y > stab[code][0]):
+            stab[code] = (y, v)
+    return stab, year, {y: len(cs) for y, cs in sorted(per_year.items()) if y > year}
 
 
 def world_bank():
@@ -541,15 +574,9 @@ def main():
     check_state_sides(nameless)
 
     wb = json.load(open(world_bank(), encoding="utf-8"))[1]
-    stab, stab_year = {}, ""
-    for r in wb:
-        a3 = r.get("countryiso3code") or WB_ALIAS.get((r.get("country") or {}).get("value"), "")
-        if r["value"] is None or a3 not in by_a3:
-            continue
-        code = by_a3[a3]
-        if code not in stab or r["date"] > stab[code][0]:
-            stab[code] = (r["date"], r["value"])
-        stab_year = max(stab_year, r["date"])
+    stab, stab_year, ignored = stability_index(wb, by_a3)
+    for y, n in ignored.items():
+        note(f"World Bank {y} ignored, {n} countries only (at least {MIN_STABILITY_COUNTRIES}): stability {stab_year}")
 
     # straits: incidents at sea or on the strait's coast and islands within 150 km over the last 90 days (UCDP), the facts that
     # light a strait on the map (Arthur, 1 Dec 2026: a strait lit by its neighbour's risk was only a guess)
@@ -628,6 +655,9 @@ def main():
         # source of each month of m: "g" yearly GED file (most of its events), "c" candidate files; risk_check compares
         # the deaths of a month with the reference file only while its source stays the same (7th evaluation of 5 Dec 2026)
         "msrc": {k: "g" if 2 * world_g.get(k, 0) > world_n[k] else "c" for k in m12},
+        # Israel and Palestine projected from this year's months (no yearly GED file for last year): the site shows
+        # its special window "January to ... annualised" only then (9th evaluation of 5 Dec 2026)
+        "il_projected": not in_full and n_months < 12,
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(risk, f, ensure_ascii=False, separators=(",", ":"))

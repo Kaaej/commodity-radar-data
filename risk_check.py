@@ -22,7 +22,11 @@ more than a third of the countries "up".
 8th evaluation of 5 Dec 2026: a strait gone is tagged STRAIT_GONE (risk.py --accept-strait-drop, hormuz_recoded);
 option_for() names every option needed together when all the problems have one (a cap and a war drop at once, as at
 the GED passage of June), still never with a problem of the months; the messages name the countries ("war Russia (643)
-against Ukraine (804)", names read from the cached ISO list by country_names())."""
+against Ukraine (804)", names read from the cached ISO list by country_names()).
+9th evaluation of 5 Dec 2026: a World Bank index outside [-3.5, 3.5] (an index passed to a 0 to 100 scale moved 53
+levels and was offered --accept-level-changes) is refused under SCALE, which withholds every option; il_projected must
+be true or false (the site reads it); trend_option_for() tells risk.py when to name --accept-trend for risk_daily.json
+(GDELT days refused, every one of them for a known reason)."""
 import csv, datetime, json, re
 from pathlib import Path
 
@@ -49,6 +53,10 @@ MONTHS = "risk: months"
 WAR_SILENCED = "risk: war silenced"
 # 8th evaluation of 5 Dec 2026 (hormuz_recoded): a strait gone has its tag, so risk.py can name --accept-strait-drop
 STRAIT_GONE = "risk: strait gone"
+# 9th evaluation of 5 Dec 2026 (wb_rescale): the World Bank index runs from about -2.5 to 2.5 (real extremes of the
+# cache of 5 Dec 2026: -2.72 and 1.76); outside [-MAX_PV, MAX_PV] it is on another scale, and no option lets it through
+SCALE = "risk: stability scale"
+MAX_PV = 3.5
 # the problems that a manual option lets through, in the order risk.py names them (8th evaluation of 5 Dec 2026)
 OPTIONS = ((LEVEL_CAP, "--accept-level-changes"), (WAR_DROP, "--accept-war-drops"), (STRAIT_GONE, "--accept-strait-drop"))
 # each month of m / me against the same month of the reference file (7th evaluation of 5 Dec 2026). Set on the real
@@ -158,11 +166,24 @@ def option_for(problems):
     of the months or a war silenced (7th evaluation of 5 Dec 2026: cum_half was offered --accept-war-drops), nor with a
     problem that no option lets through; otherwise every option needed, together, in the order of OPTIONS (8th
     evaluation of 5 Dec 2026: the GED passage of June moves levels and lowers a war at once)."""
-    if not problems or any(x.startswith((MONTHS, WAR_SILENCED)) for x in problems):
+    if not problems or any(x.startswith((MONTHS, WAR_SILENCED, SCALE)) for x in problems):
         return None
     if not all(x.startswith(tuple(t for t, _ in OPTIONS)) for x in problems):
         return None
     return " ".join(opt for tag, opt in OPTIONS if any(x.startswith(tag) for x in problems))
+
+
+TREND_WINDOW = "GDELT days missing"  # start of risk_trend's message when the last 7 days cover too many calendar days
+
+
+def trend_option_for(why, refused):
+    """"--accept-trend" when risk_daily.json failed because GDELT days are missing from its window (why: the reason
+    risk.py gives) and every day refused this run has a known reason (refused: risk_trend.REFUSED {day: reason or None},
+    9th evaluation of 5 Dec 2026: Christmas falls on a Friday); None otherwise, as option_for: a day low for no known
+    reason is never offered a way through."""
+    if TREND_WINDOW not in (why or "") or not refused or not all(refused.values()):
+        return None
+    return "--accept-trend"
 
 
 def country_names(path, alias=None):
@@ -254,6 +275,15 @@ def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_dro
     if old_risk:
         p += _months_against(risk, old_risk)
     c = risk.get("c") or {}
+    # an index on another scale first: it explains the level changes that follow (9th evaluation of 5 Dec 2026)
+    off = sorted(k for k, v in c.items() if isinstance(v, dict) and isinstance(v.get("pv"), (int, float))
+                 and not isinstance(v.get("pv"), bool) and abs(v["pv"]) > MAX_PV)
+    if off:
+        shown = ", ".join(f"{_named(k, names)} {c[k]['pv']}" for k in off[:5]) + (", ..." if len(off) > 5 else "")
+        p.append(f"{SCALE}: {len(off)} countries with a World Bank stability index (pv) outside -{MAX_PV} to {MAX_PV} "
+                 f"({shown}): index passed to another scale?")
+    if not isinstance(risk.get("il_projected"), bool):
+        p.append(f"risk: il_projected {risk.get('il_projected')!r} is not true or false")
     if len(c) < MIN_COUNTRIES:
         p.append(f"risk: only {len(c)} countries scored (at least {MIN_COUNTRIES} expected)")
     for code, v in c.items():

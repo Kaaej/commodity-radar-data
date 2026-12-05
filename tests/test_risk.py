@@ -30,7 +30,7 @@ def risk(n=160, through="2026-11-30"):
     return {"updated": "2026-12-05", "conflict_through": through, "conflict_from": first, "stability_year": "2025", "c": c,
             "cp": {"hormuz": {"n": 1, "d": 1, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"]]}},
             "w": [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]], "w_from": first,
-            "m": {m: 13000 for m in months12(through)}, "me": {m: 2000 for m in months12(through)}}
+            "m": {m: 13000 for m in months12(through)}, "me": {m: 2000 for m in months12(through)}, "il_projected": False}
 
 
 def daily(n=50, date="2026-12-04"):
@@ -292,17 +292,27 @@ def main():
         w[0] = ["643", ["804"], 20000, "s", 5000]
     if os.environ.get("FAKE_SCORES") == "cum_half":  # every month cut alike: nothing to see inside the 12 months
         m = {m: 3250 for m in months}
+    if os.environ.get("FAKE_SCORES") == "rescale":  # World Bank index passed to a 0 to 100 scale (wb_rescale)
+        for v in c.values():
+            v["pv"] = 52.0
     if os.environ.get("FAKE_SCORES") == "strait_gone":  # a UCDP revision recodes the Hormuz incidents (hormuz_recoded)
         cp = {}
     json.dump({"updated": t.isoformat(), "conflict_through": through.isoformat(),
                "conflict_from": months[-1], "stability_year": "2025", "c": c, "cp": cp, "w": w,
-               "w_from": months[-1], "m": m, "me": {m: 2000 for m in months}},
+               "w_from": months[-1], "m": m, "me": {m: 2000 for m in months}, "il_projected": False},
               open(OUT, "w"))
 """
-FAKE_TREND = """import datetime, json, os
+FAKE_TREND = """import datetime, json, os, sys
 WORK = os.environ["RISK_CACHE"]
 OUT = None
+ACCEPT = False  # set by risk.py --accept-trend
+REFUSED = {}
 def main():
+    if os.environ.get("FAKE_TREND") in ("holiday", "broken") and not ACCEPT:  # two days refused: the window fails a week
+        REFUSED.update({"20261225": "Christmas Day", "20261224": "Christmas Eve"})
+        if os.environ.get("FAKE_TREND") == "broken":
+            REFUSED["20261223"] = None
+        sys.exit("GDELT days missing: the last 7 days on file cover 9 calendar days; trend not built")
     age = 6 if os.environ.get("FAKE_TREND") == "stale" else 1  # a GDELT outage of 5 days leaves a 6-day-old trend
     d = datetime.date.today() - datetime.timedelta(days=age)
     json.dump({"date": d.isoformat(), "from": (d - datetime.timedelta(days=6)).isoformat(),
@@ -411,8 +421,31 @@ class PerFilePublication(unittest.TestCase):
 
     def test_options_documented_in_the_header(self):
         doc = (ROOT / "risk.py").read_text(encoding="utf-8").split('"""')[1]
-        for opt in ("--dry-run", "--push", "--accept-level-changes", "--accept-war-drops", "--accept-strait-drop"):
+        for opt in ("--dry-run", "--push", "--accept-level-changes", "--accept-war-drops", "--accept-strait-drop", "--accept-trend"):
             self.assertIn(opt, doc)
+
+    # 9th evaluation of 5 Dec 2026: two GDELT days refused for a known reason (Christmas) failed the trend for a week
+    def test_holiday_days_offer_accept_trend(self):
+        r, _ = self.run_risk("--dry-run", trend="holiday")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertIn("rerun with --accept-trend", last)
+        self.assertIn("Christmas Day", last)
+        r, _ = self.run_risk("--dry-run", "--accept-trend", trend="holiday")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_day_low_without_reason_offers_nothing(self):
+        r, _ = self.run_risk("--dry-run", trend="broken")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertNotIn("rerun with", last)
+
+    def test_scale_problem_offers_no_option(self):
+        r, _ = self.run_risk("--dry-run", scores="rescale", old_levels="severe")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertIn("stability scale", last)
+        self.assertNotIn("rerun with", last)
 
     # 7th evaluation of 5 Dec 2026: cum_half was refused, but the FAILED line offered --accept-war-drops; a month problem
     # (against the reference or inside the 12 months) withholds every option
@@ -629,16 +662,19 @@ class NewUcdpVersion(unittest.TestCase):
             risk_scores.ISO_URL: b"name,alpha-3,country-code\nFrance,FRA,250\nIsrael,ISR,376\nPalestine,PSE,275\n",
             risk_scores.WB_URL: b'[{"page":1},[{"countryiso3code":"FRA","date":"2025","value":0.5}]]',
         }
-        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS)
+        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS,
+                 risk_scores.MIN_STABILITY_COUNTRIES)
         try:
             risk_scores.WORK, risk_scores.OUT = work, os.path.join(work, "risk.json")
             risk_scores.MIN_MONTH_EVENTS = 1  # one event a month in these fixtures
+            risk_scores.MIN_STABILITY_COUNTRIES = 1  # one World Bank row in these fixtures
             risk_scores.urllib.request.urlopen = lambda req, timeout=None: FakeResponse(net[req.full_url])
             with contextlib.redirect_stdout(io.StringIO()):
                 risk_scores.main()
             return json.load(open(risk_scores.OUT, encoding="utf-8"))
         finally:
-            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS = saved
+            (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS,
+             risk_scores.MIN_STABILITY_COUNTRIES) = saved
 
     def test_january_completed_with_the_previous_version(self):
         r = self.build(range(1, 13))
@@ -680,10 +716,10 @@ class WarWindow(unittest.TestCase):
     WB = b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5}]]'
 
     def build(self, ged=True, page_down=False, work=None, wb=None, wb_down=False, last_file=None, cum_file=None, min_events=1,
-              last_year=None):
+              last_year=None, min_stability=1):
         """wb: World Bank answer; wb_down: the World Bank API raises; last_file: bytes of the latest candidate file;
         cum_file: bytes of the cumulated candidate file; min_events: MIN_MONTH_EVENTS (one event a month in the fixtures);
-        last_year: events of the yearly GED file (LAST_YEAR by default)."""
+        last_year: events of the yearly GED file (LAST_YEAR by default); min_stability: MIN_STABILITY_COUNTRIES."""
         work = work or tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, work, True)
         page = f'<a href="{UCDP}GEDEvent_v26_01_26_09.csv"> <a href="{UCDP}GEDEvent_v26_0_10.csv"> <a href="{OV}">'
@@ -706,16 +742,19 @@ class WarWindow(unittest.TestCase):
             if wb_down and req.full_url == risk_scores.WB_URL:
                 raise risk_scores.urllib.error.URLError("simulated World Bank outage")
             return FakeResponse(net[req.full_url])
-        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS)
+        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS,
+                 risk_scores.MIN_STABILITY_COUNTRIES)
         try:
             risk_scores.WORK, risk_scores.OUT = work, os.path.join(work, "risk.json")
             risk_scores.MIN_MONTH_EVENTS = min_events
+            risk_scores.MIN_STABILITY_COUNTRIES = min_stability
             risk_scores.urllib.request.urlopen = urlopen
             with contextlib.redirect_stdout(out):
                 risk_scores.main()
             return json.load(open(risk_scores.OUT, encoding="utf-8")), out.getvalue()
         finally:
-            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS = saved
+            (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS,
+             risk_scores.MIN_STABILITY_COUNTRIES) = saved
 
     def test_same_twelve_months_as_d_without_annualising(self):
         r, _ = self.build()
@@ -1350,6 +1389,168 @@ class TrendUpCap(unittest.TestCase):
 
     def test_more_than_a_third_refused(self):
         self.assertTrue(any("up" in p and "11 of 30" in p for p in self.with_up(11)))
+
+
+# 9th evaluation of 5 Dec 2026 (civilization c62ca59, data 37bf681), with the cases of the evaluator's harness eval11/sim/h2.py
+class StabilityScale(unittest.TestCase):
+    """A1: the World Bank stability index runs from about -2.5 to 2.5; an index passed to a 0 to 100 scale (wb_rescale)
+    moved 53 levels and was offered --accept-level-changes. A pv outside [-3.5, 3.5] is refused under its own tag, which
+    no option lets through."""
+    def test_index_on_another_scale_refused(self):
+        from risk_check import SCALE
+        r = real(); r["c"]["050"]["pv"] = 51.4; r["c"]["051"]["pv"] = -3.6
+        p = check_risk(r, real(), TODAY)
+        self.assertTrue(any(x.startswith(SCALE) and "050" in x and "051" in x for x in p), p)
+
+    def test_real_range_and_missing_index_accepted(self):
+        r = real(); r["c"]["050"]["pv"] = -2.72; r["c"]["051"]["pv"] = 3.5; r["c"]["052"]["pv"] = None
+        self.assertEqual(check_risk(r, real(), TODAY), [])
+
+    def test_no_option_with_a_scale_problem(self):
+        from risk_check import option_for, SCALE, LEVEL_CAP
+        self.assertIsNone(option_for([f"{SCALE}: x", f"{LEVEL_CAP}: y"]))
+        self.assertIsNone(option_for([f"{SCALE}: x"]))
+
+
+WB_ROWS = [{"countryiso3code": a3, "date": y, "value": v} for a3, y, v in
+           (("IRN", "2025", -1.5), ("FRA", "2025", 0.3), ("ISR", "2025", -1.0), ("IRN", "2026", -2.3), ("FRA", "2024", 0.2))]
+
+
+class StabilityYear(unittest.TestCase):
+    """A2: a World Bank year published for 25 countries only (wb_partial_year) became stability_year for the whole site.
+    A year counts only when at least MIN_STABILITY_COUNTRIES countries have it; a more recent year is ignored for all."""
+    BY_A3 = {"IRN": "364", "FRA": "250", "ISR": "376"}
+
+    def test_threshold_is_150_countries(self):
+        self.assertEqual(risk_scores.MIN_STABILITY_COUNTRIES, 150)
+
+    def test_partial_year_ignored_for_every_country(self):
+        stab, year, ignored = risk_scores.stability_index(WB_ROWS, self.BY_A3, min_countries=3)
+        self.assertEqual(year, "2025")
+        self.assertEqual(stab["364"], ("2025", -1.5))  # Iran's 2026 value ignored
+        self.assertEqual(ignored, {"2026": 1})
+
+    def test_full_year_taken(self):
+        stab, year, ignored = risk_scores.stability_index(WB_ROWS, self.BY_A3, min_countries=1)
+        self.assertEqual((year, stab["364"], ignored), ("2026", ("2026", -2.3), {}))
+
+    def test_no_full_year_stops_the_build(self):
+        with self.assertRaises(ValueError):
+            risk_scores.stability_index(WB_ROWS, self.BY_A3, min_countries=4)
+
+    def test_build_says_the_year_ignored(self):
+        t = WarWindow(); t._cleanups = []
+        self.addCleanup(t.doCleanups)
+        wb = (b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5},{"countryiso3code":"ISR","date":"2025",'
+              b'"value":-1.0},{"countryiso3code":"IRN","date":"2026","value":-2.3}]]')
+        r, _ = t.build(wb=wb, min_stability=2)
+        self.assertEqual((r["stability_year"], r["c"]["364"]["pv"]), ("2025", -1.5))
+        self.assertTrue(any("2026" in n and "World Bank" in n for n in risk_scores.NOTES), risk_scores.NOTES)
+
+
+class IsraelProjected(unittest.TestCase):
+    """A4: risk.json says whether Israel and Palestine are projected from this year's months (no yearly GED file for
+    last year), so the site shows its special window only then."""
+    def setUp(self):
+        self.t = WarWindow(); self.t._cleanups = []
+        self.addCleanup(self.t.doCleanups)
+
+    def test_false_with_last_year_in_full(self):
+        r, _ = self.t.build()
+        self.assertIs(r["il_projected"], False)
+
+    def test_true_without_the_yearly_file(self):
+        r, _ = self.t.build(ged=False)
+        self.assertIs(r["il_projected"], True)
+
+    def test_checked(self):
+        for bad in ("yes", None, 1):
+            r = real(); r["il_projected"] = bad
+            self.assertTrue(any("il_projected" in x for x in check_risk(r, None, TODAY)), bad)
+        r = real(); del r["il_projected"]
+        self.assertTrue(any("il_projected" in x for x in check_risk(r, None, TODAY)))
+
+
+def ymd(d):
+    return d.strftime("%Y%m%d")
+
+
+class WeekdayMedian(unittest.TestCase):
+    """A3: GDELT Sundays run at 60% of the median of all days; each day is now compared with the median of the same
+    weekday among the cached days."""
+    def totals(self):
+        start = datetime.date(2026, 10, 1)
+        return {ymd(start + datetime.timedelta(days=i)): (4000 if (start + datetime.timedelta(days=i)).weekday() == 6 else 8000)
+                for i in range(63)}
+
+    def test_same_weekday_median(self):
+        t = self.totals()
+        self.assertEqual(risk_trend.usual_for("20261206", t), 4000)  # a Sunday
+        self.assertEqual(risk_trend.usual_for("20261204", t), 8000)  # a Friday
+
+    def test_too_few_days_of_that_weekday_falls_back_to_all_days(self):
+        t = {ymd(datetime.date(2026, 11, 2) + datetime.timedelta(days=i)): 7000 for i in range(14)}
+        t["20261108"] = 3000; t["20261115"] = 3000  # two Sundays only
+        self.assertEqual(risk_trend.usual_for("20261122", t), 7000)
+        self.assertIsNone(risk_trend.usual_for("20261122", {"20261115": 3000}))
+
+    def test_quiet_sunday_kept_by_the_build(self):
+        work = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, work, True)
+        today = datetime.date.today()
+        sunday = today - datetime.timedelta(days=(today.weekday() + 1) % 7 or 7)  # last Sunday before today
+        hist = {}
+        for i in range(1, 65):
+            d = today - datetime.timedelta(days=i)
+            if d != sunday:
+                hist[ymd(d)] = {"368": 40 if d.weekday() == 6 else 80}
+        json.dump(hist, open(os.path.join(work, "h.json"), "w"))
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("day.CSV", gdelt_line() * 30)  # 75% of the Sundays, 37% of all days
+        saved = (risk_trend.WORK, risk_trend.HIST, risk_trend.OUT, risk_trend.get, risk_trend.fips_to_numeric)
+        self.addCleanup(lambda: [setattr(risk_trend, k, v) for k, v in zip(("WORK", "HIST", "OUT", "get", "fips_to_numeric"), saved)])
+        risk_trend.WORK, risk_trend.HIST, risk_trend.OUT = work, os.path.join(work, "h.json"), os.path.join(work, "out.json")
+        risk_trend.get = lambda url: buf.getvalue()
+        risk_trend.fips_to_numeric = lambda: {"IZ": "368"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            risk_trend.main()
+        self.assertEqual(json.load(open(risk_trend.HIST, encoding="utf-8"))[ymd(sunday)], {"368": 30})
+
+
+class AcceptTrend(unittest.TestCase):
+    """A3: a low day with a known reason (Christmas, New Year) can be let through by hand with risk.py --accept-trend;
+    a day low for no known reason, or far too low even for a holiday, never."""
+    FIPS = {"IZ": "368"}
+
+    def test_known_reasons(self):
+        self.assertTrue(risk_trend.day_reason("20261225", 400, 1000))
+        self.assertTrue(risk_trend.day_reason("20270101", 400, 1000))
+        self.assertIsNone(risk_trend.day_reason("20261203", 400, 1000))
+        self.assertIsNone(risk_trend.day_reason("20261225", 100, 1000))  # under 25%: a broken file, even on Christmas
+
+    def test_low_day_raises_with_its_reason(self):
+        with self.assertRaises(risk_trend.LowDay) as e:
+            risk_trend.count_events([gdelt_line()] * 400, self.FIPS, usual_total=1000, day="20261225")
+        self.assertTrue(e.exception.reason)
+        with self.assertRaises(risk_trend.LowDay) as e:
+            risk_trend.count_events([gdelt_line()] * 400, self.FIPS, usual_total=1000, day="20261203")
+        self.assertIsNone(e.exception.reason)
+
+    def test_accept_lets_only_a_known_reason_through(self):
+        self.assertEqual(risk_trend.count_events([gdelt_line()] * 400, self.FIPS, 1000, day="20261225", accept=True), {"368": 400})
+        with self.assertRaises(ValueError):
+            risk_trend.count_events([gdelt_line()] * 400, self.FIPS, 1000, day="20261203", accept=True)
+        with self.assertRaises(ValueError):
+            risk_trend.count_events([gdelt_line()] * 100, self.FIPS, 1000, day="20261225", accept=True)
+
+    def test_option_named_only_when_every_refused_day_has_a_reason(self):
+        from risk_check import trend_option_for
+        why = "GDELT trend not built (SystemExit: GDELT days missing: the last 7 days on file cover 9 calendar days)"
+        self.assertEqual(trend_option_for(why, {"20261225": "Christmas Day", "20261224": "Christmas Eve"}), "--accept-trend")
+        self.assertIsNone(trend_option_for(why, {"20261225": "Christmas Day", "20261203": None}))
+        self.assertIsNone(trend_option_for(why, {}))
+        self.assertIsNone(trend_option_for("checks not passed: trend: 40 of 90 countries up", {"20261225": "Christmas Day"}))
 
 
 if __name__ == "__main__":
