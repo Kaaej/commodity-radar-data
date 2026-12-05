@@ -46,9 +46,22 @@ def get(url):
         return r.read()
 
 
+def on_main_or_fail():
+    """Publish only from main (5 Dec 2026: the site's macro update went to the "civilization" branch, nothing online)."""
+    try:
+        branch = subprocess.run(["git", "-C", str(ROOT), "branch", "--show-current"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as e:
+        fail(f"cannot read the git branch ({e}); nothing written or pushed")
+    if branch != "main":
+        fail(f"the repository is on branch \"{branch or 'detached HEAD'}\", not on main: nothing written or pushed. "
+             "Run from a checkout of main, or use --dry-run")
+
+
 def main():
     push = "--push" in sys.argv
     dry = "--dry-run" in sys.argv
+    if push and not dry:
+        on_main_or_fail()
     try:
         html = get(PAGE).decode("utf-8", "replace")
     except Exception as e:
