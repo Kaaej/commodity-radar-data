@@ -243,7 +243,8 @@
   "time": "14:30",
   "type": "data",
   "url": "https://www.bls.gov/schedule/2026/home.htm",
-  "expected": "+86k"
+  "expected": "+86k",
+  "actual": "-6k"
  },
  {
   "id": "2026-12-02-eia-wpsr",

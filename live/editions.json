@@ -1,5 +1,122 @@
 [
  {
+  "id": "2026-12-05",
+  "date": "2026-12-05",
+  "note": "Veille 2026-12-05, brief du matin",
+  "stories": [
+   {
+    "title": "US payrolls fall unexpectedly; yields ease and gold jumps",
+    "markets": [
+     "macro",
+     "metals"
+    ],
+    "lead": "The US economy lost 6,000 jobs in November against roughly 90,000 expected, with the jobless rate at 4.0%. Spot gold rose 1.63% to about $3,793 an ounce and silver 0.95% to $46.24 late on Friday.",
+    "body": "September and October were revised down by a combined 78,000 jobs, and hourly earnings rose only 0.2% on the month. According to Kitco, the weak report pulled the 10-year Treasury yield toward 5.00% and the 2-year below 4.80%, and the dollar eased from multi-month highs, which lifted precious metals after gold had dipped below $3,650 overnight. Copper also pared losses as the dollar weakened, according to Reuters.",
+    "why": "A shrinking payroll count with a Fed still expected to hike on December 9 puts real rates, not fear, in charge of gold; the next tests are the Fed decision and the November CPI on December 10.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+     },
+     {
+      "name": "Reuters via Kitco",
+      "url": "https://kitco.com/news/off-the-wire/2026-12-04/copper-price-pares-losses-after-us-jobs-data-set-weekly-gain"
+     }
+    ]
+   },
+   {
+    "title": "Nvidia cannot file its quarterly report, citing control weaknesses",
+    "markets": [
+     "equities",
+     "metals"
+    ],
+    "lead": "After Friday's close, Nvidia told the SEC it was unable to file its 10-Q for the quarter to October 25 because of material weaknesses in its internal control over financial reporting. The Nasdaq had ended the day down 2.37%.",
+    "body": "Nvidia said past financial statements were not misstated, but earlier assessments of its controls by management and its auditor should no longer be relied on, and the board's probe now also covers possible export-control violations, according to the Financial Times. According to Reuters, the Nasdaq fell, led by Nvidia, after reports that the filing would be delayed, and the AI slump briefly dragged LME copper down 3.3% to a one-week low.",
+    "why": "Copper and power demand from data centres now trade with AI stocks, so governance risk at the largest AI supplier can spill into metals and credit.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/5b6c122b-1b13-4d06-8f4e-b43705b68803"
+     },
+     {
+      "name": "Reuters via Kitco",
+      "url": "https://kitco.com/news/off-the-wire/2026-12-04/copper-price-pares-losses-after-us-jobs-data-set-weekly-gain"
+     }
+    ]
+   },
+   {
+    "title": "US F-16 goes down near Hormuz as Iran says it is open to talks",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "A US Air Force F-16 went down near the coast of Oman, close to the Strait of Hormuz, on December 4; the pilot was rescued in good condition. Brent had settled at $91.63 (-1.4%) and WTI at $83.15 (-1.43%).",
+    "body": "US Central Command said the cause was under investigation, while Iranian sources gave conflicting accounts on Saturday, one blaming friendly fire and another claiming an Iranian air-defence hit. The same day, President Pezeshkian said Iran was ready for dialogue with Washington, on condition of guarantees against new attacks and compensation. According to Reuters, oil had fallen on the weak US payrolls and a build in US crude inventories.",
+    "why": "The incident lands after a week in which oil weighed a 2027 surplus against Gulf shipping attacks; Monday's open will show whether the risk premium returns.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04/"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iranian-president-says-iran-is-ready-for-dialogue-with-us-5067672"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions-5065931"
+     }
+    ]
+   },
+   {
+    "title": "Venezuela's opposition would review oil contracts signed without tender",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "An adviser to opposition leader Maria Corina Machado said the more than 80 oil agreements signed by the acting government, with 21 more under negotiation, would be reviewed if the opposition wins power.",
+    "body": "Contracts found to break the law would be reversed and offered again through public tenders, a review that could take months. The opposition estimates the energy sector needs about $200 billion of investment over ten years, including $150 billion for oil production, and plans an independent regulator. No election date has been set.",
+    "why": "Contract risk could slow the return of foreign capital to Venezuela's oil sector.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/venezuela-oil-contracts-will-be-reviewed-and-could-be-changed-if-opposition-wins-election-adviser-says-5067772"
+     }
+    ]
+   },
+   {
+    "title": "US consumer sentiment beats forecasts as inflation expectations ease",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The University of Michigan's preliminary December sentiment index rose to 55.7, against 53 expected and 51.5 in November.",
+    "body": "Year-ahead inflation expectations eased to 3.5% from 3.7%, and long-run expectations to 3.2% from 3.3%. For a fourth month, at least 60% of consumers expect interest rates to rise, according to Kitco.",
+    "why": "Easing inflation expectations give the Fed room to present a December hike as one of the last of the cycle.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-04/gold-price-trades-near-3720oz-after-preliminary-consumer-sentiment-rises"
+     }
+    ]
+   },
+   {
+    "title": "Chicago grains close the week lower",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "December corn fell 6 cents to $4.44 a bushel on Friday, December wheat 3.5 cents to $5.62 and January soybeans 3 cents to $12.58.",
+    "body": "Oats were the exception, up 16.75 cents to $3.63. The USDA's December WASDE report on December 10 is the next scheduled update for grain balances.",
+    "why": "Grain prices head into the WASDE update near recent ranges, with corn back below $4.50.",
+    "sources": [
+     {
+      "name": "AP via WTOP",
+      "url": "https://wtop.com/national/2026/12/grains-mostly-lower-livestock-mixed-72"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-04",
   "date": "2026-12-04",
   "note": "Veille 2026-12-04, brief du matin",
