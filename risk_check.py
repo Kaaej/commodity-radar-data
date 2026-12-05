@@ -30,6 +30,7 @@ MIN_MONTHS_COMPARED = 3  # fewer other months: nothing to compare with
 MAX_WAR_DROP = 0.5  # a war with deaths over the last 3 months may not lose more than half its deaths (6th evaluation)
 STRAIT_WINDOW = 90  # days of cp (risk_scores.py): a strait lit inside the new window may not vanish (6th evaluation)
 LEVEL_CAP = "risk: level-change cap"  # risk.py looks for it to name --accept-level-changes in its FAILED line
+WAR_DROP = "risk: war drop"  # risk.py looks for it to name --accept-war-drops (7th round of 5 Dec 2026)
 DAY = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-\d{2}$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
@@ -119,7 +120,7 @@ def _wars_against(w, old_w):
         same = same or [x for x in w if x[3] == o[3] and _parties(o) <= _parties(x)]
         now = max((x[2] for x in same), default=0)
         if now < (1 - MAX_WAR_DROP) * o[2]:
-            p.append(f"risk: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[2]} to {now} deaths, more than "
+            p.append(f"{WAR_DROP}: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[2]} to {now} deaths, more than "
                      f"{MAX_WAR_DROP:.0%} lost while it had {o[4]} deaths over its last 3 months (UCDP file cut short?)")
     return p
 
@@ -148,7 +149,7 @@ def check(risk, daily, old_risk, old_daily, today, accept_level_changes=False):
     return check_risk(risk, old_risk, today, accept_level_changes) + check_daily(daily, old_daily, today)
 
 
-def check_risk(risk, old_risk, today, accept_level_changes=False):
+def check_risk(risk, old_risk, today, accept_level_changes=False, accept_war_drops=False):
     """Problems of risk.json alone (UCDP and World Bank), against the published old_risk (None when absent). The
     problems of the months come first: they name the cause (a cut UCDP file) of most of the others (6th evaluation)."""
     p = _months(risk)
@@ -201,7 +202,8 @@ def check_risk(risk, old_risk, today, accept_level_changes=False):
         p.append("risk: no war listed (w is empty)")
     elif old_risk and isinstance(old_risk.get("w"), list) and len(w) < 0.5 * len(old_risk["w"]):
         p.append(f"risk: {len(w)} wars, fewer than half of the {len(old_risk['w'])} already published")
-    if isinstance(w, list) and all(_war_ok(x) for x in w) and old_risk and isinstance(old_risk.get("w"), list):
+    # accept_war_drops: risk.py --accept-war-drops, by hand only, when a heavy month left the 12-month window
+    if not accept_war_drops and isinstance(w, list) and all(_war_ok(x) for x in w) and old_risk and isinstance(old_risk.get("w"), list):
         p += _wars_against(w, old_risk["w"])
     if old_risk and isinstance(old_risk.get("cp"), dict):
         p += _straits_against(risk, old_risk["cp"])

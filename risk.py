@@ -10,6 +10,9 @@ Usage:
                              change level against the published file in the same World Bank year (a new stability_year
                              passes on its own). Manual unblocking only, after a look at the new levels; never in a
                              scheduled run.
+  --accept-war-drops         same, for a war that loses more than half its 12-month toll against the published file
+                             while it still had deaths over its last 3 months (a heavy month leaving the window can do
+                             that; a cut UCDP file too, so look first). Manual only.
 
 Steps: risk_scores.py (UCDP + World Bank, live/risk.json) and risk_trend.py (GDELT, live/risk_daily.json) write to a
 temporary folder. Each file is then handled on its own (2nd evaluation of 5 Dec 2026): risk_check.check_risk() and
@@ -36,6 +39,7 @@ sys.path.insert(0, str(root))
 args = sys.argv[1:]
 push, dry = "--push" in args, "--dry-run" in args
 accept_levels = "--accept-level-changes" in args  # manual unblocking of a wave of level changes (see the docstring)
+accept_wars = "--accept-war-drops" in args  # manual unblocking of a war that lost more than half its toll (see the docstring)
 
 
 def fail(msg):
@@ -57,10 +61,10 @@ if push and not dry:
              "Run from a checkout of main, or without --push")
 
 import risk_scores, risk_trend  # noqa: E402
-from risk_check import check_risk, check_daily, LEVEL_CAP  # noqa: E402
+from risk_check import check_risk, check_daily, LEVEL_CAP, WAR_DROP  # noqa: E402
 
 today = datetime.date.today()
-CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels),
+CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels, accept_wars),
           "risk_daily": lambda new, old: check_daily(new, old, today)}
 tmp = Path(tempfile.mkdtemp(prefix="risk-"))
 last_dir = Path(risk_scores.WORK) / "last"  # last output that passed its checks, the reference when live/ has no copy
@@ -82,7 +86,11 @@ try:
         if problems:
             against = f" (compared with the last output kept in {ref})" if ref.exists() and ref != p else ""
             failed[n] = "checks not passed: " + "; ".join(problems[:8]) + against
-            capped[n] = len(problems) == 1 and problems[0].startswith(LEVEL_CAP)
+            # an option is named only when every problem is of its one kind: a cut UCDP file trips both checks at once,
+            # and must never be offered a way through (7th round of 5 Dec 2026)
+            for tag, opt in ((LEVEL_CAP, "--accept-level-changes"), (WAR_DROP, "--accept-war-drops")):
+                if all(x.startswith(tag) for x in problems):
+                    capped[n] = opt
             continue
         last_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(tmp / f"{n}.json", last_dir / f"{n}.json.part")
@@ -107,8 +115,9 @@ def end():
     held back by the cap of level changes says so first, with the option that lets it through (3rd evaluation of 5 Dec 2026),
     only when the cap is its one problem (6th evaluation: a cut UCDP file also moves levels)."""
     if failed:
-        cap = "risk.json blocked by the cap of level changes: look at the new levels, then rerun with --accept-level-changes. " \
-            if capped.get("risk") else ""
+        why = {"--accept-level-changes": "the cap of level changes: look at the new levels",
+               "--accept-war-drops": "a war losing more than half its toll: look at the new wars"}
+        cap = f"risk.json blocked by {why[capped['risk']]}, then rerun with {capped['risk']}. " if capped.get("risk") else ""
         fail(f"{cap}{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
     print(f"OK ({where}): {msg}")
     sys.exit(0)

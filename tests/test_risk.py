@@ -1002,6 +1002,25 @@ class WarAgainstReference(unittest.TestCase):
         self.assertEqual(check_risk(real(w=w), real(), TODAY), [])
 
 
+class WarDropOverride(unittest.TestCase):
+    """A war can lose more than half its 12-month toll for a true reason (a heavy month leaving the window): risk.py
+    --accept-war-drops lets it through by hand, after a look (7th round of 5 Dec 2026)."""
+    def test_override_lets_the_drop_through(self):
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        self.assertEqual(check_risk(real(w=w), real(), TODAY, accept_war_drops=True), [])
+
+    def test_war_drop_problem_is_tagged(self):
+        from risk_check import WAR_DROP
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        p = check_risk(real(w=w), real(), TODAY)
+        self.assertTrue(p and all(x.startswith(WAR_DROP) for x in p), p)
+
+    def test_override_does_not_hide_other_problems(self):
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        r = real(w=w); r["c"] = dict(list(r["c"].items())[:100])
+        self.assertTrue(check_risk(r, real(), TODAY, accept_war_drops=True))
+
+
 class StraitAgainstReference(unittest.TestCase):
     """A2 (6th evaluation of 5 Dec 2026): a strait of the reference whose latest incident is less than 90 days before the
     new conflict_through may not vanish (cum_cut: Hormuz went dark)."""
