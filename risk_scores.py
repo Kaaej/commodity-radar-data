@@ -34,6 +34,8 @@ Wars, risk.json "w" (format of the 3rd evaluation of 5 Dec 2026), 25 deaths or m
   - a 6th item [allies] only when both sides have several governments (country = first of the smaller side);
   - a "g" war whose events all fall on one day is set aside and named in NOTES (5th evaluation of 5 Dec 2026: "Houthi
     forces fight in Iraq", 27 deaths in 3 events of 29 July 2026, was a UCDP coding error).
+Covered months (6th evaluation of 5 Dec 2026): a month counts only with 100 events or more (MIN_MONTH_EVENTS), and
+from the first one every month read must be covered: a candidate file cut short stops the build (ValueError).
 World totals, risk.json "m" and "me" (5th evaluation of 5 Dec 2026): deaths (UCDP best, every kind in full) and events
 of the whole world by month over the 12 months, so risk_check can refuse a new monthly file cut short or emptied.
 If the UCDP downloads page does not answer, the build uses the UCDP files already in the cache and says so (NOTES);
@@ -73,6 +75,7 @@ LEVELS = [(80, "severe"), (60, "high"), (40, "elevated"), (20, "guarded"), (0, "
 MAX_UNKNOWN_DEATHS = 25  # an unmatched UCDP country name with this many deaths stops the build (evaluation of 5 Dec 2026)
 MAX_STRAIT_EVENTS = 10  # events kept per strait in cp[*].ev (2nd evaluation of 5 Dec 2026)
 MIN_MONTHS_WITHOUT_PREV = 6  # fewer months of this year and no previous-year file: one month would be multiplied by 12
+MIN_MONTH_EVENTS = 100  # a month covered by the candidate files has this many events (real months: 1,450 to 2,400)
 
 # 1 Dec 2026 (external review): the event itself must involve a ship, a port or a crew; a place merely "near the strait"
 # (fighting towards Mokha, Jabal Kahbub) is a land battle, so the place name and the words "strait" and "sea" no longer count;
@@ -92,6 +95,27 @@ def check_unknown(unknown):
     big = {k: v for k, v in unknown.items() if v >= MAX_UNKNOWN_DEATHS}
     if big:
         raise ValueError("UCDP country names not matched, add them to ALIAS: " + ", ".join(f"{k} ({v} deaths)" for k, v in sorted(big.items())))
+
+
+def covered_months(counts, min_events=None):
+    """Months (YYYY-MM, in order) covered by the candidate files read, from counts {month: events} (6th evaluation of
+    5 Dec 2026: one April line of the October file counted as a month, and a cumulated file cut after March gave a
+    window of 15 months). A month of fewer than MIN_MONTH_EVENTS events is not covered; before the first covered month
+    it is ignored (a stray event), from it on every month up to the latest one read must be covered, else ValueError."""
+    least = MIN_MONTH_EVENTS if min_events is None else min_events
+    full = sorted(m for m, n in counts.items() if n >= least)
+    if not full:
+        raise ValueError(f"no month with {least} UCDP events or more: {dict(sorted(counts.items()))}")
+    want, m = [], full[0]
+    while m <= max(counts):
+        want.append(m)
+        y, mo = int(m[:4]), int(m[5:7])
+        m = f"{y + mo // 12}-{mo % 12 + 1:02d}"
+    gaps = [f"{x} ({counts.get(x, 0)} events)" for x in want if counts.get(x, 0) < least]
+    if gaps:
+        raise ValueError(f"UCDP months not covered after {full[0]} (fewer than {least} events): {', '.join(gaps)}: "
+                         "candidate file cut short or missing?")
+    return want
 
 
 def check_previous_year(prev, n_months, prev_year):
@@ -355,7 +379,7 @@ def main():
     by_name = {r["name"]: r["country-code"] for r in iso_rows}
     by_a3 = {r["alpha-3"]: r["country-code"] for r in iso_rows}
 
-    deaths, abroad, struck, war_events, months, last_date, seen, geo = {}, {}, {}, [], set(), "", set(), []
+    deaths, abroad, struck, war_events, month_n, last_date, seen, geo = {}, {}, {}, [], {}, "", set(), []
     unknown, nameless = {}, {}
     world_d, world_n = {}, {}  # deaths and events of the whole world by month, every row read (risk.json m and me)
     def read(urls, keep=None, wars_only=False):
@@ -433,8 +457,10 @@ def main():
                     if links:
                         war_events.append((kind, links, n, r["date_start"][:10]))
                 if not wars_only:
-                    months.add(r["date_start"][:7])
+                    month_n[r["date_start"][:7]] = month_n.get(r["date_start"][:7], 0) + 1
     read(files)
+    # covered months: 100 events or more, one after the other (6th evaluation of 5 Dec 2026)
+    months = covered_months(month_n)
     # data run to the end of the last month covered (events are filed by their start date)
     ym = max(months)
     last_date = f"{ym}-{calendar.monthrange(int(ym[:4]), int(ym[5:7]))[1]:02d}"
@@ -461,6 +487,7 @@ def main():
     # 5 Dec 2026: the build failed until June); it fails only when no source covers them
     if not prev and len(months) < 12 and prev_files:
         read(prev_files, keep=set(months_to_complete(months)))
+        months = covered_months(month_n)
     # the wars of w cover the same 12 months as d (3rd evaluation of 5 Dec 2026, no more x12/n): when d completes last
     # year with the country-year file, w takes the events of the missing months from the yearly GED file, else from the
     # previous version's candidate files; without either, w counts from January only (w_from says so)

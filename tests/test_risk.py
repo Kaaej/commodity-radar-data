@@ -26,9 +26,10 @@ def months12(through):
 
 def risk(n=160, through="2026-11-30"):
     c = {f"{i:03d}": {"s": i % 101, "l": lvl(i % 101), "h": i % 101, "hl": lvl(i % 101), "d": 0, "a": 0, "k": 0, "pv": 0.1} for i in range(n)}
-    return {"updated": "2026-12-05", "conflict_through": through, "conflict_from": "2025-11", "stability_year": "2025", "c": c,
+    first = months12(through)[0]
+    return {"updated": "2026-12-05", "conflict_through": through, "conflict_from": first, "stability_year": "2025", "c": c,
             "cp": {"hormuz": {"n": 1, "d": 1, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"]]}},
-            "w": [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]], "w_from": "2025-11",
+            "w": [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]], "w_from": first,
             "m": {m: 13000 for m in months12(through)}, "me": {m: 2000 for m in months12(through)}}
 
 
@@ -106,8 +107,33 @@ class Check(unittest.TestCase):
         return old
 
     def test_level_changes_pass_with_a_new_stability_year(self):
+        new, old = risk(), self.wave()
+        new["stability_year"] = "2026"
+        for k in self.moved(old, new):
+            new["c"][k]["pv"] = 0.4
+        self.assertEqual(check(new, daily(), old, None, TODAY), [])
+
+    def moved(self, old, new):
+        return [k for k in new["c"] if new["c"][k]["l"] != old["c"][k]["l"]]
+
+    # A4 (6th evaluation of 5 Dec 2026): a new stability_year raised the cap, it no longer lifts it; the moves it lets
+    # through are those of countries whose stability index (pv) moved
+    def test_new_stability_year_does_not_excuse_moves_with_the_same_index(self):
         new = risk(); new["stability_year"] = "2026"
-        self.assertEqual(check(new, daily(), self.wave(), None, TODAY), [])
+        p = check_risk(new, self.wave(), TODAY)
+        self.assertTrue(any("level-change cap" in x and "stability index" in x for x in p), p)
+
+    def test_new_stability_year_raises_the_cap_without_removing_it(self):
+        old, new = risk(), risk()
+        new["stability_year"] = "2026"
+        for i in range(31):
+            code = f"{i * 5 + 1:03d}"
+            old["c"][code]["l"] = "severe" if old["c"][code]["l"] != "severe" else "low"
+            new["c"][code]["pv"] = 0.4
+        p = check_risk(new, old, TODAY)
+        self.assertTrue(any("level-change cap" in x and "31" in x for x in p), p)
+        old["c"]["001"]["l"] = new["c"]["001"]["l"]
+        self.assertEqual(check_risk(new, old, TODAY), [])
 
     def test_level_changes_pass_when_accepted_by_hand(self):
         self.assertTrue(check(risk(), daily(), self.wave(), None, TODAY))
@@ -257,9 +283,13 @@ def main():
     c = {"%03d" % i: {"s": 10, "l": "low", "h": 10, "hl": "low", "d": 0, "a": 0, "k": 0, "pv": 0.1} for i in range(160)}
     through = t - datetime.timedelta(days=30)
     months = ["%d-%02d" % (through.year - (through.month <= k), (through.month - 1 - k) % 12 + 1) for k in range(12)]
+    cp = {"hormuz": {"n": 1, "d": 1, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"]]}}
+    w = [["643", ["804"], 84810, "s", 20000], ["422", ["376"], 5533, "g", 300]]
+    if os.environ.get("FAKE_SCORES") == "cut":  # a cut UCDP file: Russia-Ukraine loses most of its deaths
+        w[0] = ["643", ["804"], 20000, "s", 5000]
     json.dump({"updated": t.isoformat(), "conflict_through": through.isoformat(),
-               "conflict_from": "2025-11", "stability_year": "2025", "c": c, "cp": {}, "w": [["643", ["804"], 100, "s", 30]],
-               "w_from": "2025-11", "m": {m: 13000 for m in months}, "me": {m: 2000 for m in months}},
+               "conflict_from": months[-1], "stability_year": "2025", "c": c, "cp": cp, "w": w,
+               "w_from": months[-1], "m": {m: 13000 for m in months}, "me": {m: 2000 for m in months}},
               open(OUT, "w"))
 """
 FAKE_TREND = """import datetime, json, os
@@ -336,6 +366,15 @@ class PerFilePublication(unittest.TestCase):
         self.assertIn("rerun with --accept-level-changes", last)
         r, changed = self.run_risk("--accept-level-changes", old_levels="severe")
         self.assertEqual((changed, r.returncode), ({"risk", "risk_daily"}, 0), r.stdout + r.stderr)
+
+    # 6th evaluation of 5 Dec 2026: the option is named only when the cap is the one problem (a cut file also moves
+    # levels; letting it through by hand would publish the cut file)
+    def test_accept_level_changes_not_offered_for_a_cut_file(self):
+        r, changed = self.run_risk("--dry-run", scores="cut", old_levels="severe")
+        last = r.stdout.splitlines()[-1]
+        self.assertEqual(r.returncode, 1, last)
+        self.assertNotIn("rerun with --accept-level-changes", last)
+        self.assertIn("643", last)
 
     # A4 (4th evaluation of 5 Dec 2026): with live/ empty, the comparison checks ran against nothing; the last output
     # that passed is kept in the cache (last/) and used as the reference when live/ has no copy
@@ -515,15 +554,16 @@ class NewUcdpVersion(unittest.TestCase):
             risk_scores.ISO_URL: b"name,alpha-3,country-code\nFrance,FRA,250\nIsrael,ISR,376\nPalestine,PSE,275\n",
             risk_scores.WB_URL: b'[{"page":1},[{"countryiso3code":"FRA","date":"2025","value":0.5}]]',
         }
-        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen)
+        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS)
         try:
             risk_scores.WORK, risk_scores.OUT = work, os.path.join(work, "risk.json")
+            risk_scores.MIN_MONTH_EVENTS = 1  # one event a month in these fixtures
             risk_scores.urllib.request.urlopen = lambda req, timeout=None: FakeResponse(net[req.full_url])
             with contextlib.redirect_stdout(io.StringIO()):
                 risk_scores.main()
             return json.load(open(risk_scores.OUT, encoding="utf-8"))
         finally:
-            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen = saved
+            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS = saved
 
     def test_january_completed_with_the_previous_version(self):
         r = self.build(range(1, 13))
@@ -564,14 +604,15 @@ class WarWindow(unittest.TestCase):
 
     WB = b'[{"page":1},[{"countryiso3code":"IRN","date":"2025","value":-1.5}]]'
 
-    def build(self, ged=True, page_down=False, work=None, wb=None, wb_down=False, last_file=None):
-        """wb: World Bank answer; wb_down: the World Bank API raises; last_file: bytes of the latest candidate file."""
+    def build(self, ged=True, page_down=False, work=None, wb=None, wb_down=False, last_file=None, cum_file=None, min_events=1):
+        """wb: World Bank answer; wb_down: the World Bank API raises; last_file: bytes of the latest candidate file;
+        cum_file: bytes of the cumulated candidate file; min_events: MIN_MONTH_EVENTS (one event a month in the fixtures)."""
         work = work or tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, work, True)
         page = f'<a href="{UCDP}GEDEvent_v26_01_26_09.csv"> <a href="{UCDP}GEDEvent_v26_0_10.csv"> <a href="{OV}">'
         net = {
             risk_scores.UCDP_PAGE: (page + (f' <a href="{GED}">' if ged else "")).encode(),
-            UCDP + "GEDEvent_v26_01_26_09.csv": war_csv(self.THIS_YEAR[:-2]),
+            UCDP + "GEDEvent_v26_01_26_09.csv": cum_file or war_csv(self.THIS_YEAR[:-2]),
             UCDP + "GEDEvent_v26_0_10.csv": last_file or war_csv(self.THIS_YEAR[-2:]),
             OV: zipped("ov.csv", "country,year,sb_total_deaths_best,os_total_deaths_best,ns_total_deaths_best\nIran,2025,1200,0,0\n"),
             GED: zipped("GEDEvent_v26_1.csv", war_csv(self.LAST_YEAR).decode()),
@@ -587,15 +628,16 @@ class WarWindow(unittest.TestCase):
             if wb_down and req.full_url == risk_scores.WB_URL:
                 raise risk_scores.urllib.error.URLError("simulated World Bank outage")
             return FakeResponse(net[req.full_url])
-        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen)
+        saved = (risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS)
         try:
             risk_scores.WORK, risk_scores.OUT = work, os.path.join(work, "risk.json")
+            risk_scores.MIN_MONTH_EVENTS = min_events
             risk_scores.urllib.request.urlopen = urlopen
             with contextlib.redirect_stdout(out):
                 risk_scores.main()
             return json.load(open(risk_scores.OUT, encoding="utf-8")), out.getvalue()
         finally:
-            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen = saved
+            risk_scores.WORK, risk_scores.OUT, risk_scores.urllib.request.urlopen, risk_scores.MIN_MONTH_EVENTS = saved
 
     def test_same_twelve_months_as_d_without_annualising(self):
         r, _ = self.build()
@@ -759,7 +801,14 @@ class GdeltDay(unittest.TestCase):
     def test_abnormal_drop_raises(self):
         with self.assertRaises(ValueError):
             risk_trend.count_events([gdelt_line()] * 10, self.FIPS, usual_total=1000)
-        self.assertEqual(risk_trend.count_events([gdelt_line()] * 400, self.FIPS, usual_total=1000), {"368": 400})
+        self.assertEqual(risk_trend.count_events([gdelt_line()] * 500, self.FIPS, usual_total=1000), {"368": 500})
+
+    def test_day_at_40_percent_raises(self):
+        # A4 (6th evaluation of 5 Dec 2026): the threshold went from 30% to 50% (lowest real day of the cache: 60%)
+        with self.assertRaises(ValueError):
+            risk_trend.count_events([gdelt_line()] * 400, self.FIPS, usual_total=1000)
+        with self.assertRaises(ValueError):
+            risk_trend.count_events([gdelt_line()] * 499, self.FIPS, usual_total=1000)
 
     def test_empty_day_never_cached(self):
         work = tempfile.mkdtemp()
@@ -853,6 +902,154 @@ class StraitHeadline(unittest.TestCase):
         import risk_scores
         self.assertEqual(risk_scores.headline("Clashes in Taiz; Strikes on Hodeidah"), "Clashes in Taiz")
 
+
+# 6th evaluation of 5 Dec 2026: a cumulated UCDP file (January to September) cut short passed as OK. The cases of the
+# evaluator's harness (eval8/sim/h.py), with the real figures of the files built from them:
+#   cum_half: the cumulated file cut at half its lines (Russia-Ukraine from 91,582 to 27,144 deaths, 15 level changes);
+#   cum_cut: the cumulated file cut after March (Hormuz gone, window announced from 2025-08);
+#   only_oct: the cumulated file missing, October alone (already refused).
+BASE_M = {"2025-11": 15202, "2025-12": 14207, "2026-01": 39917, "2026-02": 14165, "2026-03": 17324, "2026-04": 12518,
+          "2026-05": 12262, "2026-06": 9473, "2026-07": 9724, "2026-08": 11341, "2026-09": 13471, "2026-10": 13065}
+BASE_ME = {"2025-11": 1679, "2025-12": 1768, "2026-01": 1698, "2026-02": 1450, "2026-03": 2055, "2026-04": 1800,
+           "2026-05": 1769, "2026-06": 1997, "2026-07": 2021, "2026-08": 1860, "2026-09": 1990, "2026-10": 2387}
+BASE_W = [["643", ["804"], 91582, "s", 18173], ["422", ["376"], 4665, "g", 69], ["364", ["376", "840"], 3864, "s", 26],
+          ["275", ["376"], 1459, "g", 379], ["004", ["586"], 738, "s", 49], ["116", ["764"], 162, "s", 0],
+          ["004", ["586"], 117, "g", 50], ["368", ["376", "840"], 95, "s", 0], ["840", ["862"], 81, "s", 0],
+          ["148", ["566"], 68, "g", 9], ["682", ["887"], 57, "g", 57], ["148", ["729"], 29, "g", 5]]
+BASE_CP = {"hormuz": {"n": 3, "d": 4, "ev": [["2026-09-23", "Strait of Hormuz", 1, "Sailor killed in attack on vessel"],
+                                               ["2026-08-31", "Strait of Hormuz", 2, "Two dead after attack on tanker"]]},
+           "bab": {"n": 1, "d": 8, "ev": [["2026-10-20", "Kadahah", 8, "8 fishermen killed"]]}}
+
+
+def real(**k):
+    """risk.json of 5 Dec 2026 (data through October 2026), with k replaced."""
+    r = risk(through="2026-10-31")
+    r.update({"conflict_from": "2025-11", "w_from": "2025-11", "m": dict(BASE_M), "me": dict(BASE_ME),
+              "w": copy.deepcopy(BASE_W), "cp": copy.deepcopy(BASE_CP)})
+    r.update(k)
+    return r
+
+
+class EveryMonth(unittest.TestCase):
+    """A1 (6th evaluation of 5 Dec 2026): each of the 12 months of m and me is checked, not only the latest, and m must
+    hold exactly the 12 consecutive months from w_from to conflict_through."""
+    def test_real_file_of_today_passes(self):
+        self.assertEqual(check_risk(real(), real(), TODAY), [])
+
+    def test_month_in_the_middle_far_below_the_others_refused(self):
+        m = dict(BASE_M, **{"2026-05": 1000})
+        p = check_risk(real(m=m), None, TODAY)
+        self.assertTrue(any("2026-05" in x and "deaths" in x for x in p), p)
+
+    def test_threshold_is_30_percent_of_the_median_of_the_other_months(self):
+        others = sorted(v for k, v in BASE_ME.items() if k != "2026-06")
+        median = others[5]  # 11 other months
+        ok = dict(BASE_ME, **{"2026-06": int(0.3 * median) + 1})
+        bad = dict(BASE_ME, **{"2026-06": int(0.3 * median) - 1})
+        self.assertEqual(check_risk(real(me=ok), None, TODAY), [])
+        self.assertTrue(any("2026-06" in x and "events" in x for x in check_risk(real(me=bad), None, TODAY)))
+
+    def test_month_problems_listed_first(self):
+        w = [x for x in BASE_W if x[0] != "682"]
+        p = check_risk(real(w=w, w_from="2026-01"), real(), TODAY)
+        self.assertIn("12 consecutive months", p[0])
+
+    def test_cum_cut_months_missing_refused(self):
+        m = {k: v for k, v in BASE_M.items() if k not in ("2026-05", "2026-06", "2026-07")}
+        m.update({"2026-04": 1, "2026-08": 3, "2026-09": 260})
+        me = {k: (1 if k in ("2026-04", "2026-08") else v) for k, v in BASE_ME.items() if k in m}
+        p = check_risk(real(m=m, me=me), None, TODAY)
+        self.assertTrue(any("12 consecutive months" in x for x in p), p)
+        self.assertTrue(any("2026-04" in x for x in p), p)
+
+    def test_months_not_starting_at_w_from_refused(self):
+        p = check_risk(real(w_from="2026-01"), None, TODAY)
+        self.assertTrue(any("12 consecutive months" in x and "w_from" in x for x in p), p)
+
+    def test_window_longer_than_12_months_refused(self):
+        # cum_cut announced its window from 2025-08: 15 months
+        p = check_risk(real(conflict_from="2025-08"), None, TODAY)
+        self.assertTrue(any("conflict_from" in x and "2025-08" in x for x in p), p)
+
+
+class WarAgainstReference(unittest.TestCase):
+    """A2 (6th evaluation of 5 Dec 2026): each war is compared with the same pair (and kind) in the reference file."""
+    def test_cum_half_russia_ukraine_cut_refused(self):
+        w = copy.deepcopy(BASE_W); w[0][2], w[0][4] = 27144, 6237
+        p = check_risk(real(w=w), real(), TODAY)
+        self.assertTrue(any("643" in x and "804" in x and "91582" in x and "27144" in x for x in p), p)
+
+    def test_drop_of_less_than_half_accepted(self):
+        w = copy.deepcopy(BASE_W); w[0][2] = 46000
+        self.assertEqual(check_risk(real(w=w), real(), TODAY), [])
+
+    def test_drop_of_a_war_without_recent_deaths_accepted(self):
+        w = copy.deepcopy(BASE_W); w[5][2] = 30  # Cambodia-Thailand, no death over the last 3 months
+        self.assertEqual(check_risk(real(w=w), real(), TODAY), [])
+
+    def test_war_with_recent_deaths_gone_refused(self):
+        w = [x for x in BASE_W if x[0] != "682"]
+        p = check_risk(real(w=w), real(), TODAY)
+        self.assertTrue(any("682" in x and "887" in x for x in p), p)
+
+    def test_same_pair_of_another_kind_not_mixed_up(self):
+        w = copy.deepcopy(BASE_W); w[6][2], w[6][4] = 50, 20  # "g" Pakistan on Afghan soil halved, the "s" war intact
+        p = check_risk(real(w=w), real(), TODAY)
+        self.assertTrue(any("004" in x and "117" in x for x in p), p)
+
+    def test_war_regrouped_into_a_coalition_still_found(self):
+        w = copy.deepcopy(BASE_W); w[2] = ["364", ["376", "840"], 3864, "s", 26, ["368"]]
+        self.assertEqual(check_risk(real(w=w), real(), TODAY), [])
+
+
+class StraitAgainstReference(unittest.TestCase):
+    """A2 (6th evaluation of 5 Dec 2026): a strait of the reference whose latest incident is less than 90 days before the
+    new conflict_through may not vanish (cum_cut: Hormuz went dark)."""
+    def test_cum_cut_hormuz_gone_refused(self):
+        cp = {"bab": BASE_CP["bab"]}
+        p = check_risk(real(cp=cp), real(), TODAY)
+        self.assertTrue(any("hormuz" in x and "2026-09-23" in x for x in p), p)
+
+    def test_strait_with_old_incidents_may_go(self):
+        old = real(); old["cp"]["hormuz"]["ev"] = [["2026-07-20", "Strait of Hormuz", 1, "Tanker hit"]]
+        self.assertEqual(check_risk(real(cp={"bab": BASE_CP["bab"]}), old, TODAY), [])
+
+
+class CoveredMonths(unittest.TestCase):
+    """A3 (6th evaluation of 5 Dec 2026): a month of fewer than MIN_MONTH_EVENTS events is not a covered month (one
+    April line of the October file counted as April), and covered months must follow each other."""
+    def test_full_months_kept(self):
+        self.assertEqual(risk_scores.covered_months({"2026-01": 1698, "2026-02": 1450, "2026-03": 2055}),
+                         ["2026-01", "2026-02", "2026-03"])
+
+    def test_threshold_is_100_events(self):
+        self.assertEqual(risk_scores.MIN_MONTH_EVENTS, 100)
+
+    def test_stray_month_before_the_first_covered_one_ignored(self):
+        self.assertEqual(risk_scores.covered_months({"2025-12": 3, "2026-01": 1698, "2026-02": 1450}), ["2026-01", "2026-02"])
+
+    def test_cum_cut_refused(self):
+        with self.assertRaises(ValueError) as e:
+            risk_scores.covered_months({"2026-01": 1698, "2026-02": 1450, "2026-03": 2055, "2026-04": 1, "2026-08": 1,
+                                        "2026-09": 27, "2026-10": 2389})
+        self.assertIn("2026-04", str(e.exception))
+        self.assertIn("2026-05", str(e.exception))
+
+    def test_thin_latest_month_refused(self):
+        with self.assertRaises(ValueError):
+            risk_scores.covered_months({"2026-09": 1984, "2026-10": 40})
+
+    def test_build_stops_on_a_cut_cumulated_file(self):
+        t = WarWindow(); t._cleanups = []
+        self.addCleanup(t.doCleanups)
+        cut = war_csv([(60 + i, f"2026-0{m}-0{i + 1}", 0, "Lebanon", "Government of Lebanon", "Civilians")
+                       for m in (1, 2, 3) for i in range(2)])
+        with self.assertRaises(ValueError) as e:
+            t.build(cum_file=cut, last_file=war_csv([(90, "2026-04-02", 1, "Lebanon", "Government of Lebanon", "Civilians"),
+                                                      (91, "2026-10-02", 1, "Lebanon", "Government of Lebanon", "Civilians"),
+                                                      (92, "2026-10-03", 1, "Lebanon", "Government of Lebanon", "Civilians")]),
+                    min_events=2)
+        self.assertIn("2026-04", str(e.exception))
 
 if __name__ == "__main__":
     unittest.main()

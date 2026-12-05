@@ -5,7 +5,13 @@ the problems of each file (2nd evaluation of 5 Dec 2026: risk.py publishes each 
 publishable. check() returns both lists, for compatibility. old_* are the files already in live/ (None when absent):
 a run never replaces them with a much poorer file. check_risk also reads the world totals by month of the new file
 (m deaths, me events): the month of conflict_through under 30% of the median of the 11 months before is refused
-(5th evaluation of 5 Dec 2026: a UCDP file cut to 15 lines, or with every death at 0, passed)."""
+(5th evaluation of 5 Dec 2026: a UCDP file cut to 15 lines, or with every death at 0, passed).
+6th evaluation of 5 Dec 2026 (a cumulated UCDP file cut short passed as OK): each of the 12 months of m and me is
+checked against the median of the 11 others, and m must hold exactly the 12 consecutive months from w_from to
+conflict_through (conflict_from no earlier than w_from); each war of w is compared with the same pair and kind in the
+reference file (more than half of its deaths lost while it had deaths over the last 3 months: refused); a strait of the
+reference whose latest incident falls inside the new 90-day window may not vanish from cp; a new stability_year raises
+the cap of level changes (MAX_LEVEL_CHANGES_NEW_YEAR) instead of lifting it, and only for countries whose pv moved."""
 import datetime, json, re
 from pathlib import Path
 
@@ -16,8 +22,13 @@ MAX_CONFLICT_AGE = 75   # days: UCDP candidate events come out monthly, about a 
 MAX_TREND_AGE = 3       # days: GDELT publishes every day
 MAX_TREND_WINDOW = 8   # calendar days covered by the "last 7 days" of the trend (3rd evaluation of 5 Dec 2026)
 MAX_LEVEL_CHANGES = 15  # countries changing level against the published file, same World Bank year (evaluation of 5 Dec 2026)
-MIN_MONTH_SHARE = 0.3  # latest month of m / me against the median of the months before (5th evaluation of 5 Dec 2026)
-MIN_MONTHS_COMPARED = 3  # fewer earlier months: nothing to compare with
+# new World Bank year (6th evaluation of 5 Dec 2026): the cap is raised, not lifted; replayed on the cache of 5 Dec 2026,
+# each yearly WGI update from 2021 to 2025 moved 6 to 11 levels on its own
+MAX_LEVEL_CHANGES_NEW_YEAR = 30
+MIN_MONTH_SHARE = 0.3  # each month of m / me against the median of the 11 others (5th, then 6th evaluation of 5 Dec 2026)
+MIN_MONTHS_COMPARED = 3  # fewer other months: nothing to compare with
+MAX_WAR_DROP = 0.5  # a war with deaths over the last 3 months may not lose more than half its deaths (6th evaluation)
+STRAIT_WINDOW = 90  # days of cp (risk_scores.py): a strait lit inside the new window may not vanish (6th evaluation)
 LEVEL_CAP = "risk: level-change cap"  # risk.py looks for it to name --accept-level-changes in its FAILED line
 DAY = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-\d{2}$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -55,26 +66,80 @@ def _age(day, today):
 
 def _months(risk):
     """Problems of the world totals by month (m: deaths, me: events): a new UCDP file cut short or with every death at 0
-    passed as OK (5th evaluation of 5 Dec 2026). The latest month (that of conflict_through) may not fall under
-    MIN_MONTH_SHARE of the median of the 11 months before, in deaths or in events."""
+    passed as OK (5th evaluation of 5 Dec 2026), then a cumulated file cut at half or after March (6th evaluation).
+    m and me must hold exactly the 12 consecutive months from w_from to conflict_through, and no month may fall under
+    MIN_MONTH_SHARE of the median of the 11 others, in deaths or in events."""
     p = []
+    last = str(risk.get("conflict_through"))[:7]
+    want = sorted(_last_months(last, 12)) if MONTH.match(last) else None
     for k, what in (("m", "deaths"), ("me", "events")):
         v = risk.get(k)
         if not isinstance(v, dict) or not v or not all(isinstance(m, str) and MONTH.match(m) and _count(n) for m, n in v.items()):
             p.append(f"risk: world {what} by month ({k}) missing or not shaped {{YYYY-MM: count}}")
             continue
-        last = str(risk.get("conflict_through"))[:7]
         if last not in v:
             p.append(f"risk: world {what} by month ({k}) lack {last}, the month of conflict_through")
             continue
-        before = sorted([v[m] for m in sorted(v) if m < last][-11:])
-        if len(before) < MIN_MONTHS_COMPARED:
+        if want and (sorted(v) != want or risk.get("w_from") != want[0]):
+            gaps = [m for m in want if m not in v]
+            p.append(f"risk: world {what} by month ({k}) do not hold the 12 consecutive months from w_from "
+                     f"{risk.get('w_from')} to {last} (expected {want[0]} to {last}"
+                     + (f", missing {', '.join(gaps)}" if gaps else "") + "): UCDP file cut short?")
+        for m in sorted(v):
+            others = sorted(n for o, n in v.items() if o != m)
+            if len(others) < MIN_MONTHS_COMPARED:
+                break
+            mid = len(others) // 2
+            median = others[mid] if len(others) % 2 else (others[mid - 1] + others[mid]) / 2
+            if v[m] < MIN_MONTH_SHARE * median:
+                p.append(f"risk: {m} has {v[m]} world {what}, under {MIN_MONTH_SHARE:.0%} of the median {round(median)} "
+                         f"of the other months (UCDP file cut short or empty?)")
+    return p
+
+
+def _last_months(ym, n):
+    """The n months (YYYY-MM) ending with ym (as risk_scores.last_months)."""
+    y, m = int(ym[:4]), int(ym[5:7])
+    return [f"{y + (m - 1 - k) // 12}-{(m - 1 - k) % 12 + 1:02d}" for k in range(n)]
+
+
+def _parties(w):
+    return {w[0], *w[1], *(w[5] if len(w) > 5 else [])}
+
+
+def _wars_against(w, old_w):
+    """Each war of the reference with deaths over its last 3 months, against the same pair and kind in w (6th
+    evaluation of 5 Dec 2026: a cut UCDP file took Russia-Ukraine from 91,582 to 27,144 deaths). A war regrouped into a
+    larger coalition is found among the wars of the same kind that hold all its governments."""
+    p = []
+    for o in old_w:
+        if not (isinstance(o, list) and _war_ok(o)) or not o[4]:
             continue
-        mid = len(before) // 2
-        median = before[mid] if len(before) % 2 else (before[mid - 1] + before[mid]) / 2
-        if v[last] < MIN_MONTH_SHARE * median:
-            p.append(f"risk: {last} has {v[last]} world {what}, under {MIN_MONTH_SHARE:.0%} of the median {round(median)} "
-                     f"of the months before (UCDP file cut short or empty?)")
+        same = [x for x in w if x[0] == o[0] and x[1] == o[1] and x[3] == o[3]]
+        same = same or [x for x in w if x[3] == o[3] and _parties(o) <= _parties(x)]
+        now = max((x[2] for x in same), default=0)
+        if now < (1 - MAX_WAR_DROP) * o[2]:
+            p.append(f"risk: war {o[0]} against {', '.join(o[1])} ({o[3]}) falls from {o[2]} to {now} deaths, more than "
+                     f"{MAX_WAR_DROP:.0%} lost while it had {o[4]} deaths over its last 3 months (UCDP file cut short?)")
+    return p
+
+
+def _straits_against(risk, old_cp):
+    """A strait of the reference whose latest incident falls inside the new 90-day window may not vanish (6th evaluation
+    of 5 Dec 2026: Hormuz went dark with a cumulated file cut after March)."""
+    p = []
+    try:
+        since = (datetime.date.fromisoformat(str(risk.get("conflict_through"))[:10])
+                 - datetime.timedelta(days=STRAIT_WINDOW)).isoformat()
+    except ValueError:
+        return p
+    cp = risk.get("cp") or {}
+    for k, v in old_cp.items():
+        ev = v.get("ev") if isinstance(v, dict) else None
+        latest = max((e[0] for e in ev if _event_ok(e)), default="") if isinstance(ev, list) else ""
+        if k not in cp and latest >= since:
+            p.append(f"risk: strait {k} gone, while its latest incident ({latest}) is within the {STRAIT_WINDOW} days "
+                     f"before {str(risk.get('conflict_through'))[:10]} (UCDP file cut short?)")
     return p
 
 
@@ -84,8 +149,9 @@ def check(risk, daily, old_risk, old_daily, today, accept_level_changes=False):
 
 
 def check_risk(risk, old_risk, today, accept_level_changes=False):
-    """Problems of risk.json alone (UCDP and World Bank), against the published old_risk (None when absent)."""
-    p = []
+    """Problems of risk.json alone (UCDP and World Bank), against the published old_risk (None when absent). The
+    problems of the months come first: they name the cause (a cut UCDP file) of most of the others (6th evaluation)."""
+    p = _months(risk)
     c = risk.get("c") or {}
     if len(c) < MIN_COUNTRIES:
         p.append(f"risk: only {len(c)} countries scored (at least {MIN_COUNTRIES} expected)")
@@ -105,13 +171,23 @@ def check_risk(risk, old_risk, today, accept_level_changes=False):
         p.append(f"risk: unreadable conflict_through {risk.get('conflict_through')!r}")
     if old_risk and len(c) < 0.9 * len(old_risk.get("c") or {}):
         p.append(f"risk: {len(c)} countries, fewer than 90% of the {len(old_risk['c'])} already published")
-    # a new World Bank year moves many levels at once (yearly update): not a broken build (2nd evaluation of 5 Dec 2026);
-    # risk.py --accept-level-changes lets a wave through by hand after a look at the new file
-    if old_risk and not accept_level_changes and risk.get("stability_year") == old_risk.get("stability_year"):
+    # a new World Bank year moves more levels at once (yearly update, 2nd evaluation of 5 Dec 2026): the cap is then
+    # raised, not lifted, and the countries whose stability index (pv) did not move still count against the usual cap
+    # (6th evaluation); risk.py --accept-level-changes lets a wave through by hand after a look at the new file
+    if old_risk and not accept_level_changes:
         oc = old_risk.get("c") or {}
         moved = [k for k, v in c.items() if k in oc and v.get("l") != oc[k].get("l")]
-        if len(moved) > MAX_LEVEL_CHANGES:
-            p.append(f"{LEVEL_CAP}: {len(moved)} countries change level against the published file (at most {MAX_LEVEL_CHANGES})")
+        if risk.get("stability_year") == old_risk.get("stability_year"):
+            if len(moved) > MAX_LEVEL_CHANGES:
+                p.append(f"{LEVEL_CAP}: {len(moved)} countries change level against the published file (at most {MAX_LEVEL_CHANGES})")
+        else:
+            same_pv = [k for k in moved if c[k].get("pv") == oc[k].get("pv")]
+            if len(moved) > MAX_LEVEL_CHANGES_NEW_YEAR:
+                p.append(f"{LEVEL_CAP}: {len(moved)} countries change level against the published file, at most "
+                         f"{MAX_LEVEL_CHANGES_NEW_YEAR} with a new stability_year {risk.get('stability_year')}")
+            elif len(same_pv) > MAX_LEVEL_CHANGES:
+                p.append(f"{LEVEL_CAP}: {len(same_pv)} countries change level with the same stability index (pv), at most "
+                         f"{MAX_LEVEL_CHANGES}: the new stability_year {risk.get('stability_year')} does not explain them")
     for cp, v in (risk.get("cp") or {}).items():
         if cp not in STRAITS:
             p.append(f"risk: unknown strait {cp!r}")
@@ -125,11 +201,19 @@ def check_risk(risk, old_risk, today, accept_level_changes=False):
         p.append("risk: no war listed (w is empty)")
     elif old_risk and isinstance(old_risk.get("w"), list) and len(w) < 0.5 * len(old_risk["w"]):
         p.append(f"risk: {len(w)} wars, fewer than half of the {len(old_risk['w'])} already published")
-    p += _months(risk)
+    if isinstance(w, list) and all(_war_ok(x) for x in w) and old_risk and isinstance(old_risk.get("w"), list):
+        p += _wars_against(w, old_risk["w"])
+    if old_risk and isinstance(old_risk.get("cp"), dict):
+        p += _straits_against(risk, old_risk["cp"])
     for k in ("conflict_from", "w_from"):
         v = risk.get(k)
         if not isinstance(v, str) or not MONTH.match(v):
             p.append(f"risk: {k} {v!r} is not YYYY-MM")
+    # the window announced on the site: 12 months at most (6th evaluation of 5 Dec 2026: a cut file announced 2025-08)
+    first = str(risk.get("w_from"))
+    cf = risk.get("conflict_from")
+    if isinstance(cf, str) and MONTH.match(cf) and MONTH.match(first) and cf < first:
+        p.append(f"risk: conflict_from {cf} earlier than w_from {first}: a window of more than 12 months")
     return p
 
 

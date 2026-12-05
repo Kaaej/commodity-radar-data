@@ -24,7 +24,10 @@ Each file that passes its checks, dry run included, is also kept in the cache fo
 when live/ has no copy of a file, the checks compare the new file with that last output, so the level and war
 comparisons run every day; the FAILED line then names last/. Since the 5th evaluation of 5 Dec 2026 the OK line also
 names the wars set aside from w (a war on a foreign soil with all its events on one day), and a latest UCDP month far
-below the others (file cut short or emptied) is refused by check_risk. Tests: tests/test_risk.py."""
+below the others (file cut short or emptied) is refused by check_risk. Since the 6th evaluation of 5 Dec 2026, a cut
+cumulated UCDP file is refused too (every month of m checked, wars and straits compared with the reference file, see
+risk_check.py), and the FAILED line names --accept-level-changes only when the cap is the one problem of risk.json.
+Tests: tests/test_risk.py."""
 import datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
@@ -62,6 +65,7 @@ CHECKS = {"risk": lambda new, old: check_risk(new, old, today, accept_levels),
 tmp = Path(tempfile.mkdtemp(prefix="risk-"))
 last_dir = Path(risk_scores.WORK) / "last"  # last output that passed its checks, the reference when live/ has no copy
 ok, failed = {}, {}  # file name: summary of the new file / reason it is not published
+capped = {}  # file name: True when the cap of level changes is its one problem (6th evaluation of 5 Dec 2026)
 try:
     os.makedirs(risk_scores.WORK, exist_ok=True)
     risk_scores.OUT, risk_trend.OUT = str(tmp / "risk.json"), str(tmp / "risk_daily.json")
@@ -78,6 +82,7 @@ try:
         if problems:
             against = f" (compared with the last output kept in {ref})" if ref.exists() and ref != p else ""
             failed[n] = "checks not passed: " + "; ".join(problems[:8]) + against
+            capped[n] = len(problems) == 1 and problems[0].startswith(LEVEL_CAP)
             continue
         last_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(tmp / f"{n}.json", last_dir / f"{n}.json.part")
@@ -99,10 +104,11 @@ status = ((" | passed, not written (dry run): " if dry else " | published: ") + 
 
 def end():
     """Last line: OK when both files passed, FAILED (code 1) when one did not, even if the other was published. A risk.json
-    held back by the cap of level changes says so first, with the option that lets it through (3rd evaluation of 5 Dec 2026)."""
+    held back by the cap of level changes says so first, with the option that lets it through (3rd evaluation of 5 Dec 2026),
+    only when the cap is its one problem (6th evaluation: a cut UCDP file also moves levels)."""
     if failed:
         cap = "risk.json blocked by the cap of level changes: look at the new levels, then rerun with --accept-level-changes. " \
-            if LEVEL_CAP in failed.get("risk", "") else ""
+            if capped.get("risk") else ""
         fail(f"{cap}{', '.join(f'{n}.json' for n in failed)} ({where}){status}")
     print(f"OK ({where}): {msg}")
     sys.exit(0)

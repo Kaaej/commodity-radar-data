@@ -2,7 +2,8 @@
 "civilization" as update_risk_daily.py; moved to commodity-radar-data on 5 Dec 2026: run by risk.py).
 
 Source: GDELT 1.0 daily event files (free, open), https://data.gdeltproject.org/events/YYYYMMDD.export.CSV.zip
-For each day, counts the events of violence reported by the world's media (CAMEO root codes 18 assault,
+A day under 50% of the median daily total of the cached days is refused and never cached (30% until the 6th
+evaluation of 5 Dec 2026). For each day, counts the events of violence reported by the world's media (CAMEO root codes 18 assault,
 19 fight, 20 mass violence) by the country where they happen (ActionGeo_CountryCode, FIPS 10-4).
 
 Trend per country: events over the last 7 days on file ("from" to "date", refused when GDELT days are missing and
@@ -54,7 +55,9 @@ def fips_to_numeric():
 # ActionGeo_CountryCode column 51 (ActionGeo_Type 49, ActionGeo_FullName 50)
 COLUMNS = (57, 58)
 EVENT_ROOT, ACTION_GEO_COUNTRY = 28, 51
-MIN_SHARE = 0.3  # a day below 30% of the usual daily total is a broken file, not a quiet day (lowest seen: 65%)
+# a day below 50% of the usual daily total is a broken file, not a quiet day (30% until the 6th evaluation of 5 Dec 2026,
+# when a day at 40% passed; lowest real day of the cache on 5 Dec 2026: 60% of the median, on weekends)
+MIN_SHARE = 0.5
 
 
 def count_events(lines, fips, usual_total=None):
