@@ -1,5 +1,18 @@
 [
  {
+  "id": "2026-12-05-copper-reko-diq-suspended",
+  "date": "2026-12-05",
+  "commodity": "copper",
+  "place": "586",
+  "title": "Barrick suspends all operations at Reko Diq after a deadly militant attack",
+  "move": "8 killed, all operations suspended",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/asia-pacific/militants-attack-barricks-reko-diq-project-pakistan-take-hostages-2026-12-04/",
+  "note": "Veille 2026-12-06",
+  "edition": "2026-12-06",
+  "story": 0
+ },
+ {
   "id": "2026-12-04-crude-musandam-attacks",
   "date": "2026-12-04",
   "commodity": "crude",
@@ -102,6 +115,45 @@
   "note": "Veille 2026-12-05",
   "edition": "2026-12-05",
   "story": 5
+ },
+ {
+  "id": "2026-12-04-gas-eu-storage-drawdown",
+  "date": "2026-12-04",
+  "commodity": "gas",
+  "place": "world",
+  "title": "EU gas storage drains at the fastest pace in a decade",
+  "move": "EU storage 63% full vs 74% a year ago",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Europe-Is-Burning-Through-Its-Gas-Reserves-at-the-Fastest-Pace-in-a-Decade.html",
+  "note": "Veille 2026-12-06",
+  "edition": "2026-12-06",
+  "story": 1
+ },
+ {
+  "id": "2026-12-04-gold-weekly-gain-survey",
+  "date": "2026-12-04",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold ends the week near $3,795 and analysts lean bullish before the Fed",
+  "move": "Gold $3,794.89 (+6.41% on the week)",
+  "source": "Kitco",
+  "url": "http://www.kitco.com/news/article/2026-12-04/wall-street-abandons-bearish-bias-after-gold-flirts-3800-main-street",
+  "note": "Veille 2026-12-06",
+  "edition": "2026-12-06",
+  "story": 2
+ },
+ {
+  "id": "2026-12-04-crude-us-rig-count",
+  "date": "2026-12-04",
+  "commodity": "crude",
+  "place": "840",
+  "title": "US drilling activity flat for a second week",
+  "move": "607 rigs (unchanged), 470 oil rigs",
+  "source": "Reuters via BOE Report",
+  "url": "https://boereport.com/2026/12/04/us-energy-firms-leave-total-rig-count-unchanged-for-second-week-says-baker-hughes/",
+  "note": "Veille 2026-12-06",
+  "edition": "2026-12-06",
+  "story": 4
  },
  {
   "id": "2026-12-03-crude-iran-infrastructure-threat",

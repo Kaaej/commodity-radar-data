@@ -1,5 +1,94 @@
 [
  {
+  "id": "2026-12-06",
+  "date": "2026-12-06",
+  "note": "Veille 2026-12-06, brief du matin",
+  "stories": [
+   {
+    "title": "Barrick halts Reko Diq after militants kill eight at the Pakistan copper-gold project",
+    "markets": [
+     "metals",
+     "geopolitics"
+    ],
+    "lead": "Barrick suspended all operations at its Reko Diq copper-gold project in Pakistan's Baluchistan province after a separatist attack left eight people dead, including one Australian and two South Africans.",
+    "body": "Militants from the Baloch Liberation Front attacked the project camp and held dozens of people hostage; the military operation that followed lasted about 24 hours, and all seven attackers and one soldier were also killed, Pakistani authorities said on Saturday. Barrick had already slowed development at the site in March over security concerns. Markets were closed over the weekend, so no price reaction has been recorded yet.",
+    "why": "Reko Diq is one of the largest copper projects scheduled for the end of the decade, and each new delay feeds the view of a structural copper deficit later on, even while nearby physical supply looks ample.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/militants-attack-barricks-reko-diq-project-pakistan-take-hostages-2026-12-04/"
+     }
+    ]
+   },
+   {
+    "title": "EU gas storage drains at the fastest pace in a decade",
+    "markets": [
+     "energy",
+     "lng"
+    ],
+    "lead": "EU gas storage stood at 63% full on December 3, against 74% a year earlier, after losing nearly 12 percentage points in just over five weeks.",
+    "body": "Net withdrawals have run above the five-year average since November 20. Below-normal temperatures and weak wind in north-western Europe pushed power systems to burn more gas. Europe is drawing most US spot LNG cargoes, paying a premium over Asia, where demand is soft.",
+    "why": "Faster winter withdrawals mean larger refill purchases next summer, which supports summer gas prices and the shape of the TTF curve.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Europe-Is-Burning-Through-Its-Gas-Reserves-at-the-Fastest-Pace-in-a-Decade.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold ends the week up 6.4% as analysts turn bullish before the Fed",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold last traded at $3,794.89 on Friday, up 6.41% on the week, after a low of $3,570.58 on Tuesday.",
+    "body": "Kitco's weekly survey found 5 of 11 analysts expecting higher prices next week, 2 expecting lower and 4 neutral; 52% of 130 online voters expected a rise. Kitco tied the rebound to the negative November payrolls, bargain hunting, safe-haven demand and uncertainty around Hormuz, after a stronger dollar and higher yields weighed early in the week.",
+    "why": "Gold is trading on real rates ahead of the Fed: its reaction to Wednesday's decision will show whether markets see a last hike of the cycle.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "http://www.kitco.com/news/article/2026-12-04/wall-street-abandons-bearish-bias-after-gold-flirts-3800-main-street"
+     }
+    ]
+   },
+   {
+    "title": "Fed week: a 25 bp hike is expected on December 9, US CPI follows a day later",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The Fed is expected to lift its target range by 25 bp to 4.00-4.25% on Wednesday, December 9, a move described as priced in; November US CPI is due on Thursday, December 10.",
+    "body": "The decision comes after the US economy lost 6,000 jobs in November. Central banks in Australia, New Zealand, Canada and Switzerland also meet during the week, and the Fed will publish new projections with its decision.",
+    "why": "With the hike priced in, the projections for 2027 and the CPI print will drive short-dated yields, the dollar and gold.",
+    "sources": [
+     {
+      "name": "Caixin",
+      "url": "https://www.caixinglobal.com/2026-12-05/the-week-ahead-dec-7-13-fed-rate-decision-hang-seng-tech-expansion-102511935.html"
+     },
+     {
+      "name": "Kitco",
+      "url": "http://www.kitco.com/news/article/2026-12-04/wall-street-abandons-bearish-bias-after-gold-flirts-3800-main-street"
+     }
+    ]
+   },
+   {
+    "title": "US rig count flat for a second week at 607",
+    "markets": [
+     "energy"
+    ],
+    "lead": "Baker Hughes counted 607 active US oil and gas rigs in the week to December 4, unchanged on the week and up 58, or 11%, from a year earlier.",
+    "body": "Oil rigs held at 470 and gas rigs at 127. The EIA projects US crude output at 13.9 million barrels per day in 2026, up from a record 13.7 million in 2025.",
+    "why": "Flat drilling despite higher prices this year suggests US supply growth stays measured, which matters for the 2027 surplus debate.",
+    "sources": [
+     {
+      "name": "Reuters via BOE Report",
+      "url": "https://boereport.com/2026/12/04/us-energy-firms-leave-total-rig-count-unchanged-for-second-week-says-baker-hughes/"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-05",
   "date": "2026-12-05",
   "note": "Veille 2026-12-05, brief du matin",
