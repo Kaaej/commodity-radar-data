@@ -1,8 +1,26 @@
 [
  {
+  "id": "2027-01-21-eia-wpsr",
+  "date": "2027-01-21",
+  "time": "18:00",
+  "region": "US",
+  "type": "energy",
+  "event": "EIA weekly petroleum stocks (delayed by MLK Day)",
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2027-01-20-iea-omr",
+  "date": "2027-01-20",
+  "time": "10:00",
+  "region": "WORLD",
+  "type": "energy",
+  "event": "IEA Oil Market Report (January)",
+  "url": "https://www.iea.org/data-and-statistics/data-product/oil-market-report-omr"
+ },
+ {
   "id": "2027-01-14-us-ppi",
   "date": "2027-01-14",
-  "time": "",
+  "time": "14:30",
   "region": "US",
   "type": "data",
   "event": "PPI (December)",
@@ -25,6 +43,15 @@
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
   "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2027-01-12-eia-steo",
+  "date": "2027-01-12",
+  "time": "18:00",
+  "region": "US",
+  "type": "energy",
+  "event": "EIA Short-Term Energy Outlook (January)",
+  "url": "https://www.eia.gov/outlooks/steo/release_schedule.php"
  },
  {
   "id": "2027-01-08-us-nfp",
@@ -63,6 +90,16 @@
   "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html"
  },
  {
+  "id": "2027-01-05-us-jolts",
+  "date": "2027-01-05",
+  "time": "16:00",
+  "region": "US",
+  "type": "data",
+  "event": "JOLTS job openings (November)",
+  "url": "https://www.bls.gov/schedule/2027/01_sched.htm",
+  "previous": "7.7 M"
+ },
+ {
   "id": "2026-12-31-cn-pmi",
   "date": "2026-12-31",
   "time": "02:30",
@@ -79,6 +116,15 @@
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
   "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2026-12-30-us-fomc-minutes",
+  "date": "2026-12-30",
+  "time": "20:00",
+  "region": "US",
+  "type": "cb",
+  "event": "FOMC minutes (December 8-9 meeting)",
+  "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
  },
  {
   "id": "2026-12-23-us-gdp-pce",
@@ -220,7 +266,7 @@
  {
   "id": "2026-12-08-eia-steo",
   "date": "2026-12-08",
-  "time": "",
+  "time": "18:00",
   "region": "US",
   "type": "energy",
   "event": "EIA Short-Term Energy Outlook",
@@ -265,7 +311,8 @@
   "region": "EA",
   "time": "",
   "type": "data",
-  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html"
+  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html",
+  "actual": "3.7% y/y"
  },
  {
   "id": "2026-12-01-us-jolts",
@@ -286,7 +333,8 @@
   "region": "CN",
   "type": "data",
   "event": "NBS manufacturing PMI (November)",
-  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html"
+  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+  "actual": "49.4"
  },
  {
   "id": "2026-11-29-opec-ministerial",

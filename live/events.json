@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-07-crude-tanker-attacks-rebound",
+  "date": "2026-12-07",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Oil rebounds as fresh tanker attacks hit ships near Hormuz and Fujairah",
+  "move": "Brent $92.99 (+1.5%), WTI $84.43 (+1.5%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-slips-for-third-session-on-concerns-about-rising-supplies-us-economy-5069824",
+  "note": "Veille 2026-12-07",
+  "edition": "2026-12-07",
+  "story": 0
+ },
+ {
+  "id": "2026-12-07-semis-taiwan-ai-servers-probe",
+  "date": "2026-12-07",
+  "commodity": "semis",
+  "place": "158",
+  "title": "Taiwan stocks slide on a US probe into AI servers re-exported to China, as Nvidia nears its 10-Q deadline",
+  "move": "Taiwan index -4.1%, Nasdaq futures -0.7%",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-07/",
+  "note": "Veille 2026-12-07",
+  "edition": "2026-12-07",
+  "story": 1
+ },
+ {
+  "id": "2026-12-07-gold-fed-tightening-dip",
+  "date": "2026-12-07",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold eases ahead of an expected Fed hike",
+  "move": "Gold $3,771 (-0.5%), silver $45.85 (-1.1%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-rises-for-fourth-day-as-traders-reassess-fed-rate-outlook-ahead-of-meeting-5069815",
+  "note": "Veille 2026-12-07",
+  "edition": "2026-12-07",
+  "story": 2
+ },
+ {
+  "id": "2026-12-07-corn-farm-bill-e15",
+  "date": "2026-12-06",
+  "commodity": "corn",
+  "place": "840",
+  "title": "US farm bill text would allow year-round E15 ethanol blend sales",
+  "move": "Five-year bill, SNAP for about 40 million people",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/us-farm-bill-text-released-calls-for-foodaid-program-renewal-5069921",
+  "note": "Veille 2026-12-07",
+  "edition": "2026-12-07",
+  "story": 5
+ },
+ {
   "id": "2026-12-05-copper-reko-diq-suspended",
   "date": "2026-12-05",
   "commodity": "copper",
@@ -11,6 +63,19 @@
   "note": "Veille 2026-12-06",
   "edition": "2026-12-06",
   "story": 0
+ },
+ {
+  "id": "2026-12-07-crude-saudi-asia-osp-cut",
+  "date": "2026-12-05",
+  "commodity": "crude",
+  "place": "682",
+  "title": "Saudi Arabia cuts January crude prices for Asia to the lowest since 2003",
+  "move": "Lowest Asian OSP since 2003",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Higher-as-Fresh-Tanker-Attacks-Rattle-Markets.html",
+  "note": "Veille 2026-12-07",
+  "edition": "2026-12-07",
+  "story": 4
  },
  {
   "id": "2026-12-04-crude-musandam-attacks",

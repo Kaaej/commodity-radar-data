@@ -1,5 +1,121 @@
 [
  {
+  "id": "2026-12-07",
+  "date": "2026-12-07",
+  "note": "Veille 2026-12-07, brief du matin",
+  "stories": [
+   {
+    "title": "Oil rebounds 1.5% as tanker attacks flare around Hormuz",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent rose $1.42 to about $93 a barrel and WTI 1.5% to $84.43 in Asian trade on Monday, after a 1.4% drop on Friday and a 4% weekly loss for Brent.",
+    "body": "An Indian-flagged crude tanker was hit at the Fujairah anchorage on December 5, Iran's Revolutionary Guards claimed five more tankers caught fire in the eastern Strait of Hormuz, and the Houthis struck a power plant on Saudi Arabia's Farasan Island. The rise stays modest: Gulf crude exports ran near 80% of pre-war levels in November and US crude stocks rose 3.3 million barrels to 422.2 million.",
+    "why": "A small rally on burning tankers shows how much of the Hormuz risk is already priced, while forecasts of a 2027 surplus cap the upside.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-slips-for-third-session-on-concerns-about-rising-supplies-us-economy-5069824"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Higher-as-Fresh-Tanker-Attacks-Rattle-Markets.html"
+     }
+    ]
+   },
+   {
+    "title": "AI jitters greet the first day of 23-hour US stock trading",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "Taiwan's index fell 4.1%, Nasdaq futures 0.7% and EURO STOXX 50 futures 0.6% as round-the-clock trading of US shares began.",
+    "body": "Nvidia must file its delayed 10-Q by Wednesday after reporting material weaknesses in internal controls, and its shares traded around $136 to $137.50 in Asia against a $138.81 close on Friday. Taiwan said it was cooperating with a US investigation into AI servers possibly re-exported to China. The AI pullback and weak payrolls kept the 10-year Treasury yield at 5.039%.",
+    "why": "Chip stocks drive both equity indices and demand expectations for copper and power, and near-continuous trading changes how risk moves across time zones.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-07/"
+     },
+     {
+      "name": "Reuters Morning Bid",
+      "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-07/"
+     }
+    ]
+   },
+   {
+    "title": "Gold slips 0.5% ahead of an expected Fed hike",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Spot gold eased to about $3,767 to $3,771 an ounce and silver fell 1.1% to $45.85, while platinum gained 0.9% to $1,391.45.",
+    "body": "Investors are weighing a near-certain 25 basis point Fed hike on Wednesday against signs of a cooling labour market; the dollar index edged up 0.13% to 105.04. Lower bond yields gave gold only a brief lift.",
+    "why": "Gold rose almost 4% last week; Wednesday's dot plot will show whether that recovery can hold against further tightening.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-rises-for-fourth-day-as-traders-reassess-fed-rate-outlook-ahead-of-meeting-5069815"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-07/"
+     }
+    ]
+   },
+   {
+    "title": "Markets fully price a Fed hike in a week with five central bank meetings",
+    "markets": [
+     "macro"
+    ],
+    "lead": "Futures price a 25 basis point Fed hike on Wednesday at 100% and 89 basis points of tightening by July; the dollar gained 0.9% last week.",
+    "body": "Canada and New Zealand are also expected to raise rates on Wednesday, Australia to hold at 4.85% on Tuesday and the Swiss National Bank to stay at 0% on Thursday, with a 22% chance of a hike priced. Citi expects another Fed hike in January. November US inflation on Thursday could shift expectations.",
+    "why": "Higher US rates and a firmer dollar weigh on dollar-priced commodities and on the funding of AI-related investment.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-07/"
+     }
+    ]
+   },
+   {
+    "title": "Saudi Arabia cuts January crude prices for Asia to the lowest since 2003",
+    "markets": [
+     "energy"
+    ],
+    "lead": "Saudi Aramco set its January official selling prices for Asian buyers at their lowest level since 2003.",
+    "body": "The cut comes as Gulf exports recover toward pre-war levels and as banks and agencies forecast a return to surplus. It signals competition for Asian market share despite attacks on shipping around Hormuz.",
+    "why": "Official selling prices show how the largest exporter reads demand, and deep discounts point to a looser market than the headlines suggest.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Higher-as-Fresh-Tanker-Attacks-Rattle-Markets.html"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-slips-for-third-session-on-concerns-about-rising-supplies-us-economy-5069824"
+     }
+    ]
+   },
+   {
+    "title": "US farm bill text would allow year-round E15 sales",
+    "markets": [
+     "agriculture",
+     "energy"
+    ],
+    "lead": "House and Senate agriculture committees released the text of a five-year farm bill that renews food aid for about 40 million people and allows E15 gasoline, with 15% ethanol, to be sold all year.",
+    "body": "E15 sales are currently barred from June 1 to September 15 under the Clean Air Act. Committee leaders want the bill advanced by year-end, ending a series of one-year extensions.",
+    "why": "Year-round E15 would lift ethanol use and therefore US corn demand, ahead of Thursday's WASDE report.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-farm-bill-text-released-calls-for-foodaid-program-renewal-5069921"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-06",
   "date": "2026-12-06",
   "note": "Veille 2026-12-06, brief du matin",
