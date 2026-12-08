@@ -1,11 +1,11 @@
 [
  {
   "id": "036",
-  "bank": "RBA",
-  "date": "2026-11-03",
-  "note": "Veille 2026-11-03",
   "rate": 4.85,
-  "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+  "date": "2026-12-08",
+  "bank": "RBA",
+  "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+  "note": "Veille 2026-12-08"
  },
  {
   "id": "410",

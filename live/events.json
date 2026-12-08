@@ -1,5 +1,31 @@
 [
  {
+  "id": "2026-12-08-crude-brent-below-90",
+  "date": "2026-12-08",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Brent slips below $90 despite new mine and tanker attacks around Hormuz",
+  "move": "Brent $89.89 (-1.9%) Monday, $89.63 in Asia Tuesday",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-extends-decline-as-surplus-concern-outweighs-hormuz-shipping-risk-5072314",
+  "note": "Veille 2026-12-08",
+  "edition": "2026-12-08",
+  "story": 0
+ },
+ {
+  "id": "2026-12-08-crude-china-imports-november",
+  "date": "2026-12-08",
+  "commodity": "crude",
+  "place": "156",
+  "title": "China's November crude imports hit their fastest daily pace since February",
+  "move": "50.31 Mt (12.24 Mb/d); trade surplus $117.54bn",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/economy-news/chinas-november-exports-grow-302-yy-trade-surplus-hits-116-trillion-5072368",
+  "note": "Veille 2026-12-08",
+  "edition": "2026-12-08",
+  "story": 5
+ },
+ {
   "id": "2026-12-07-crude-tanker-attacks-rebound",
   "date": "2026-12-07",
   "commodity": "crude",
@@ -37,6 +63,58 @@
   "note": "Veille 2026-12-07",
   "edition": "2026-12-07",
   "story": 2
+ },
+ {
+  "id": "2026-12-07-semis-nvidia-close-ai-doubts",
+  "date": "2026-12-07",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Nvidia closes 5.7% lower as doubts over AI returns hit Wall Street",
+  "move": "Nvidia $130.87 (-5.7%), Nasdaq -1.5%",
+  "source": "AP via BNN Bloomberg",
+  "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/07/market-turmoil-hits-tech-again-as-nasdaq-slides-17-and-tesla-tumbles-10/",
+  "note": "Veille 2026-12-08",
+  "edition": "2026-12-08",
+  "story": 2
+ },
+ {
+  "id": "2026-12-07-gold-pboc-25th-month",
+  "date": "2026-12-07",
+  "commodity": "gold",
+  "place": "156",
+  "title": "China's central bank adds about 20 tonnes of gold, its 25th straight month of buying",
+  "move": "Reported reserves 2,455 t; 149 t added in 2026",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains",
+  "note": "Veille 2026-12-08",
+  "edition": "2026-12-08",
+  "story": 3
+ },
+ {
+  "id": "2026-12-07-gasoline-tatneft-caps",
+  "date": "2026-12-07",
+  "commodity": "gasoline",
+  "place": "643",
+  "title": "Tatneft caps gasoline sales at 50 litres as drone strikes cut Russian refining",
+  "move": "20-30% of refining capacity offline in a given month since spring",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Tatneft-Caps-Fuel-Sales-as-Ukrainian-Drones-Cripple-Russian-Supply.html",
+  "note": "Veille 2026-12-08",
+  "edition": "2026-12-08",
+  "story": 4
+ },
+ {
+  "id": "2026-12-07-wheat-pakistan-purchase",
+  "date": "2026-12-07",
+  "commodity": "wheat",
+  "place": "586",
+  "title": "Pakistan buys 805,000 t of wheat; Euronext falls to a one-week low",
+  "move": "Euronext March wheat EUR236.25/t (-1%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/euronext-wheat-drops-to-oneweek-low-after-pakistan-purchase-93CH-5071583",
+  "note": "Veille 2026-12-08",
+  "edition": "2026-12-08",
+  "story": 7
  },
  {
   "id": "2026-12-07-corn-farm-bill-e15",

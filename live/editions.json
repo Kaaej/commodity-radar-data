@@ -1,5 +1,151 @@
 [
  {
+  "id": "2026-12-08",
+  "date": "2026-12-08",
+  "note": "Veille 2026-12-08, brief du matin",
+  "stories": [
+   {
+    "title": "Brent slips below $90 as surplus fears outweigh Hormuz attacks",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent settled $1.74 lower at $89.89 a barrel on Monday (-1.9%) and WTI fell 1.88% to $81.59, then Brent eased again to $89.63 in Asia on Tuesday, its lowest since November 24 and a fourth straight losing session.",
+    "body": "Iran's Revolutionary Guards said three tankers caught fire after hitting naval mines in Hormuz on Monday, and UKMTO reported an LNG tanker struck by a projectile northeast of Khasab, Oman. The market looked past it: OPEC+ will keep its quotas into 2027, the IEA expects a surplus this quarter and Middle East loadings ran above 80% of pre-war levels in November. China imported 50.31 million tonnes of crude in November, its fastest daily pace since February, while the US Strategic Petroleum Reserve fell to 267.1 million barrels, the lowest since 1982.",
+    "why": "Prices falling while tankers burn show that the Hormuz risk premium is fading against a looming surplus; only a real loss of barrels would change that.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-extends-decline-as-surplus-concern-outweighs-hormuz-shipping-risk-5072314"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Crude-Slips-Below-90-as-Traders-Shrug-Off-Tanker-Attacks.html"
+     }
+    ]
+   },
+   {
+    "title": "Australia holds at 4.85%; the Aussie dollar hits a one-year low",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The Reserve Bank of Australia kept its cash rate at 4.85% by unanimous vote, as all 35 economists polled by Reuters expected; the Australian dollar fell to $0.6550, a one-year low.",
+    "body": "The board said inflation remains high and broad, with fuel and commodity costs passing into domestic prices, while unemployment has risen more than expected, to 4.9%. Markets brought forward bets on easing, now pricing a 65% chance of a cut by May 2027, up from 50%. The decision comes as the Fed opens a two-day meeting expected to end with another hike.",
+    "why": "A commodity exporter's central bank pausing on weaker jobs while the Fed keeps tightening widens the policy gap that drives the Australian dollar.",
+    "sources": [
+     {
+      "name": "RBA",
+      "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/australias-central-bank-holds-rates-policy-to-stay-restrictive-5072413"
+     }
+    ]
+   },
+   {
+    "title": "Nvidia drops 5.7% as AI doubts drag Wall Street lower",
+    "markets": [
+     "equities"
+    ],
+    "lead": "The S&P 500 closed 1% lower at 7,222.54 on Monday, the Nasdaq fell 1.5% to 23,826.04 and the Dow 0.7%; Nvidia lost 5.7% to $130.87, Tesla 10.4% and Micron 6.8%.",
+    "body": "Doubts over whether AI spending will pay off weighed on technology shares. Nvidia, which has delayed its quarterly report, fell back near its level before Jensen Huang's return as chief executive, and Tesla slid after merger talks with SpaceX ended. The 10-year Treasury yield closed at 5.00%, from 5.01% on Friday.",
+    "why": "Heavy losses in a handful of mega caps show how concentrated US indices have become, a risk for every fund that tracks them.",
+    "sources": [
+     {
+      "name": "AP via BNN Bloomberg",
+      "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/07/market-turmoil-hits-tech-again-as-nasdaq-slides-17-and-tesla-tumbles-10/"
+     }
+    ]
+   },
+   {
+    "title": "China extends its gold buying to a 25th month",
+    "markets": [
+     "metals"
+    ],
+    "lead": "The People's Bank of China added about 20 tonnes of gold in November, bringing 2026 purchases to 149 tonnes and reported reserves to 2,455 tonnes.",
+    "body": "The figures come from the World Gold Council's reading of official reserve data. BMO estimates China's real holdings near 5,200 tonnes and sees 2,500 to 3,000 more tonnes bought over two to five years. Spot gold ended Monday 0.85% lower near $3,761.70 an ounce on a firm dollar and caution before the Fed, after briefly topping $3,820 in Asia.",
+    "why": "Steady central bank buying gives gold a floor even as the Fed raises rates.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-07/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report"
+     }
+    ]
+   },
+   {
+    "title": "Russia's fuel squeeze spreads as Tatneft rations gasoline",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Tatneft capped gasoline sales at 50 litres per visit across its network on December 7, after similar limits at Rosneft and Gazprom Neft.",
+    "body": "Ukrainian drone strikes have knocked out 20% to 30% of Russia's refining capacity in any given month since spring, and attacks intensified in November. Russia now imports fuel, while its crude exports reached a four-month high in mid-November.",
+    "why": "Less Russian refining means more crude for export and fewer refined products, which keeps diesel and gasoline margins tight in Europe.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Tatneft-Caps-Fuel-Sales-as-Ukrainian-Drones-Cripple-Russian-Supply.html"
+     }
+    ]
+   },
+   {
+    "title": "China's trade surplus tops $1.16 trillion as AI demand lifts exports",
+    "markets": [
+     "macro",
+     "energy"
+    ],
+    "lead": "China's exports rose 30.2% year on year in November, just below the 30.5% expected, and imports jumped 41.8%, the fastest since May 2021; the monthly surplus reached $117.54bn.",
+    "body": "The surplus for the first eleven months hit a record $1.16 trillion. Demand linked to AI and early shipments ahead of possible US tariffs drove exports, and a memory chip shortage pushed chip export values up 112.1% for volumes up only 3.1% so far this year. Crude imports ran at their fastest daily pace since February, at 50.31 million tonnes.",
+    "why": "Strong Chinese imports, crude included, support commodity demand while the record surplus keeps trade tensions alive.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/chinas-november-exports-grow-302-yy-trade-surplus-hits-116-trillion-5072368"
+     }
+    ]
+   },
+   {
+    "title": "Japan's third-quarter contraction is revised deeper",
+    "markets": [
+     "macro"
+    ],
+    "lead": "Japan's GDP shrank 0.8% annualised in the third quarter, against a first estimate of -0.1% and a consensus of 0%.",
+    "body": "Weak exports and inventory drawdowns explain most of the revision, which is largely technical as provisional data were replaced. Business investment rose 1.8%. A Bank of Japan hike to 1.5% next week is still widely expected.",
+    "why": "A weaker economy complicates the Bank of Japan's tightening with the yen near 160 per dollar.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/japan-revises-q3-gdp-down-to-annualised-08-contraction-5072194"
+     }
+    ]
+   },
+   {
+    "title": "Pakistan's cheap wheat purchase sends Euronext to a one-week low",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Pakistan bought 805,000 tonnes of Romanian and Russian wheat at $333.33 a tonne, and Euronext March wheat fell 1% to EUR236.25 a tonne, a one-week low.",
+    "body": "Higher estimates of Russian exports in November and larger than expected crops in Australia and Argentina added to the pressure. In Chicago, December wheat settled 3.25 cents higher at $5.54 a bushel, while corn eased to $4.44 and January soybeans to $12.55.",
+    "why": "Ample Black Sea and Southern Hemisphere supply keeps a lid on wheat ahead of Thursday's USDA report.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/euronext-wheat-drops-to-oneweek-low-after-pakistan-purchase-93CH-5071583"
+     },
+     {
+      "name": "AP via WTOP",
+      "url": "https://wtop.com/national/2026/12/grains-mixed-livestock-higher-14"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-07",
   "date": "2026-12-07",
   "note": "Veille 2026-12-07, brief du matin",
