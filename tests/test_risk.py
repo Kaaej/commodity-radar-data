@@ -1555,3 +1555,42 @@ class AcceptTrend(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TlsFallback(unittest.TestCase):
+    """8 Dec 2026: data.gdeltproject.org only accepts TLS 1.3, which the LaunchAgent's /usr/bin/python3 (LibreSSL 2.8.3)
+    cannot speak: every GDELT day failed with TLSV1_ALERT_PROTOCOL_VERSION from 5 Dec. get() falls back to curl on an
+    SSL error only."""
+
+    def _patched(self, exc):
+        import urllib.error, urllib.request
+        real = urllib.request.urlopen
+
+        def boom(*a, **k):
+            raise exc
+        urllib.request.urlopen = boom
+        self.addCleanup(setattr, urllib.request, "urlopen", real)
+
+    def test_ssl_error_falls_back_to_curl(self):
+        import ssl, urllib.error
+        self._patched(urllib.error.URLError(ssl.SSLError("[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version")))
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "day.zip")
+            p.write_bytes(b"gdelt bytes")
+            self.assertEqual(risk_trend.get(p.as_uri()), b"gdelt bytes")
+
+    def test_other_errors_are_not_retried(self):
+        import urllib.error
+        self._patched(urllib.error.URLError(ConnectionRefusedError("refused")))
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "day.zip")
+            p.write_bytes(b"x")
+            with self.assertRaises(urllib.error.URLError):
+                risk_trend.get(p.as_uri())
+
+    def test_curl_failure_raises(self):
+        import ssl, urllib.error
+        self._patched(urllib.error.URLError(ssl.SSLError("tlsv1 alert protocol version")))
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(Exception):
+                risk_trend.get(Path(d, "missing.zip").as_uri())

@@ -19,7 +19,7 @@ GDELT counts news coverage, not facts on the ground: it only flags a change of a
 History of daily counts is kept in the work folder (risk_gdelt_history.json, 64 days), so each run downloads only the missing days.
 Usage: through risk.py (cache in RISK_CACHE or ~/.cache/commodity-radar-risk, writes OUT)
 """
-import csv, datetime, io, json, os, sys, urllib.request, zipfile
+import csv, datetime, io, json, os, ssl, subprocess, sys, urllib.error, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get("RISK_CACHE") or os.path.expanduser("~/.cache/commodity-radar-risk")  # download cache, outside git (5 Dec 2026)
@@ -33,8 +33,16 @@ UA = {"User-Agent": "commodity-radar-risk/1.0"}
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
-        return r.read()
+    # 8 Dec 2026: data.gdeltproject.org only accepts TLS 1.3, which the LaunchAgent's /usr/bin/python3 (LibreSSL 2.8.3)
+    # cannot speak. On an SSL error only, the same download goes through the system curl (TLS 1.3); other errors raise.
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
+            return r.read()
+    except urllib.error.URLError as e:
+        if not isinstance(e.reason, ssl.SSLError):
+            raise
+        return subprocess.run(["/usr/bin/curl", "-sfL", "--max-time", "180", "-A", UA["User-Agent"], url],
+                              check=True, stdout=subprocess.PIPE).stdout
 
 
 def cached(url, name):
