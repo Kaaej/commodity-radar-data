@@ -1,5 +1,123 @@
 [
  {
+  "id": "2026-12-10",
+  "date": "2026-12-10",
+  "note": "Veille 2026-12-10, brief du matin",
+  "stories": [
+   {
+    "title": "Fed hikes to 4.00-4.25% and signals more; silver jumps 4.2%",
+    "markets": [
+     "macro",
+     "metals"
+    ],
+    "lead": "The Federal Reserve raised its target range by 25 basis points to 4.00-4.25% in a 12-0 vote, as expected. Policymakers' median now sees the funds rate at 4.6% at end-2027, up from 4.1% in September.",
+    "body": "Gold first dropped to about $3,718 after the decision, then closed near $3,832 (+1.96%), while silver ended near $46.85 (+4.2%). Kitco attributes the rebound to lower Treasury yields after the announcement, with the 10-year near 4.95% and the 2-year near 4.79%, even as the dollar index rose 0.4% to 105.12. Chair Kevin Warsh called inflation too high and rejected the view that the Fed is behind the curve. Futures price a 74.6% chance of another hike in January, according to Reuters.",
+    "why": "A hawkish projection path that still pulled long yields lower is a flattening signal; the November CPI due today will test it, and precious metals are reacting to real yields more than to the hike itself.",
+    "sources": [
+     {
+      "name": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-09/gold-prices-hit-wave-selling-fed-raises-rates-signals-two-more-hikes-2027"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-10/"
+     }
+    ]
+   },
+   {
+    "title": "US crude stocks build again as Brent slides to a two-week low",
+    "markets": [
+     "energy"
+    ],
+    "lead": "US commercial crude inventories rose 2.4 million barrels to 424.6 million in the week to December 4, against 1.3 million expected, and gasoline stocks rose 4.4 million. Brent traded at $89.72 on Thursday in Asia after its lowest close in more than two weeks.",
+    "body": "It is the fifth weekly crude build in a row. Reuters links the weakness to supply growing faster than demand, a firmer dollar after the Fed hike and a fading risk premium, as recent Iranian attacks largely spared oil infrastructure. Brent is down more than 5% since the start of December. The EIA's December outlook puts Brent at $96 on average in 2026 and $85 in 2027, with global stocks building by more than 1 million b/d in the fourth quarter.",
+    "why": "Rising stocks and a lower official price path are eroding the Gulf war premium, ahead of the IEA monthly report on Friday.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-drifts-down-on-supply-outlook-stronger-dollar-5078025"
+     },
+     {
+      "name": "EIA",
+      "url": "https://www.eia.gov/outlooks/steo/"
+     }
+    ]
+   },
+   {
+    "title": "Bank of Canada raises its policy rate to 2.75%",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The Bank of Canada lifted its overnight rate target by 25 basis points to 2.75%, after an October hike; the Bank Rate is now 3% and the deposit rate 2.70%.",
+    "body": "Governor Tiff Macklem pointed to inflation still too high, at 3.1% in October, and growth stronger than expected, at 2.2% in the third quarter, according to Kitco. The Canadian dollar fell to its session low, with USD/CAD up 0.24% at 1.4283. The next decision is due on January 27, 2027.",
+    "why": "Canada and the Fed tightened on the same day while Australia paused on December 8: central bank cycles are diverging across commodity exporters.",
+    "sources": [
+     {
+      "name": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-09/gold-price-cad5418oz-after-bank-canada-raises-25-bps-sees-stronger-growth"
+     }
+    ]
+   },
+   {
+    "title": "Houthi projectile hits Riyadh's Kingdom Tower",
+    "markets": [
+     "geopolitics"
+    ],
+    "lead": "A Houthi projectile struck Riyadh's Kingdom Tower on Wednesday, wounding 13 people, according to Saudi Civil Defence.",
+    "body": "It is the third strike on the Olaya business district in less than a week, after a drone hit Faisaliah Tower on December 6. The Saudi-led coalition said air defences downed two ballistic missiles. In November the Houthis targeted Aramco and PIF offices and claimed strikes on Riyadh airport and the East-West pipeline.",
+    "why": "Strikes reaching the Saudi capital keep a risk on the kingdom's export routes, even as oil prices currently look past them.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Kingdom-Tower-Hit-as-Houthis-Take-Aim-at-Saudi-Arabias-Skyline.html"
+     }
+    ]
+   },
+   {
+    "title": "Nvidia's delayed filing lists a grand jury subpoena; CEO salary cut to $1",
+    "markets": [
+     "equities"
+    ],
+    "lead": "Nvidia's delayed quarterly report details federal and state investigations, a grand jury subpoena, shareholder lawsuits and possible export-control penalties; Jensen Huang's salary is cut to $1.",
+    "body": "Huang forfeits about $189 million in unvested stock awards and will forgo cash bonuses through fiscal 2028, according to Reuters. Shares fell 0.5% in extended trading after the filing. Broadcom rose 2.1% after hours on a first-quarter revenue forecast above estimates.",
+    "why": "Legal risk at the largest index weight feeds into AI hardware demand expectations, and through them into copper and power demand narratives.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-10/"
+     }
+    ]
+   },
+   {
+    "title": "Sinopec sees China's crude demand down 8% in 2026",
+    "markets": [
+     "energy"
+    ],
+    "lead": "Sinopec expects China's crude demand to fall 8% in 2026 to 716 million tonnes, the sharpest drop on record, before a slight rebound to 720 million tonnes in 2027.",
+    "body": "Gasoline use is seen down 9.5% and diesel by up to 12% in 2026, according to Oilprice, citing Bloomberg. The Hormuz closure and the spread of electric vehicles are the stated causes. November crude imports nonetheless reached a nine-month high as Beijing restocks.",
+    "why": "Falling consumption alongside rising imports shows how much of China's buying is stockpiling, a key swing factor for crude balances in 2027.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-08",
   "date": "2026-12-08",
   "note": "Veille 2026-12-08, brief du matin",

@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-10-crude-china-demand-slump",
+  "date": "2026-12-10",
+  "commodity": "crude",
+  "place": "156",
+  "title": "Sinopec sees China's crude demand falling 8% in 2026, a record drop",
+  "move": "716 Mt in 2026 (-8%)",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html",
+  "note": "Veille 2026-12-10",
+  "edition": "2026-12-10",
+  "story": 5
+ },
+ {
+  "id": "2026-12-09-silver-fed-hike",
+  "date": "2026-12-09",
+  "commodity": "silver",
+  "place": "840",
+  "title": "Silver and gold jump after the Fed raises rates to 4.00-4.25%",
+  "move": "Silver $46.85 (+4.2%), gold $3,832 (+1.96%)",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm",
+  "note": "Veille 2026-12-10",
+  "edition": "2026-12-10",
+  "story": 0
+ },
+ {
+  "id": "2026-12-09-crude-eia-build",
+  "date": "2026-12-09",
+  "commodity": "crude",
+  "place": "840",
+  "title": "US crude stocks rise for a fifth week, Brent at a two-week low",
+  "move": "Brent $89.72; US crude stocks +2.4M bbl (1.3M expected)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-drifts-down-on-supply-outlook-stronger-dollar-5078025",
+  "note": "Veille 2026-12-10",
+  "edition": "2026-12-10",
+  "story": 1
+ },
+ {
+  "id": "2026-12-09-semis-nvidia-10q",
+  "date": "2026-12-09",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Nvidia's delayed 10-Q details a grand jury subpoena; Huang's salary cut to $1",
+  "move": "Nvidia -0.5% after hours",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-10/",
+  "note": "Veille 2026-12-10",
+  "edition": "2026-12-10",
+  "story": 4
+ },
+ {
   "id": "2026-12-08-crude-brent-below-90",
   "date": "2026-12-08",
   "commodity": "crude",

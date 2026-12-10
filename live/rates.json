@@ -8,6 +8,14 @@
   "note": "Veille 2026-12-08"
  },
  {
+  "id": "124",
+  "rate": 2.75,
+  "date": "2026-12-09",
+  "bank": "BoC",
+  "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+  "note": "Veille 2026-12-10"
+ },
+ {
   "id": "410",
   "rate": 3.25,
   "date": "2026-11-26",
@@ -22,5 +30,13 @@
   "note": "Veille 2026-11-05",
   "rate": 4,
   "url": "https://leprivatebanker.com/2026/11/05/bank-of-england-raises-rates-to-4-in-8-1-vote-its-first-hike-since-2023-as-mann-pushes-for-50-basis-points/"
+ },
+ {
+  "id": "840",
+  "rate": 4.25,
+  "date": "2026-12-09",
+  "bank": "Fed",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+  "note": "Veille 2026-12-10 (target range 4.00-4.25%)"
  }
 ]
