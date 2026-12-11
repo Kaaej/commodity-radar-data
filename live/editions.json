@@ -1,5 +1,117 @@
 [
  {
+  "id": "2026-12-11",
+  "date": "2026-12-11",
+  "note": "Veille 2026-12-11, brief du matin",
+  "stories": [
+   {
+    "title": "Gold drops 3.9% and silver 8% in a broad risk-off day",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold fell $150 to about $3,681.70 an ounce (-3.91%) on Thursday, and silver lost 7.98% to about $43.14, according to Kitco.",
+    "body": "The move erased gold's post-Fed rebound of Wednesday, when it had closed near $3,832. Kitco links the slide to sticky inflation (November CPI at 3.7% year on year), the Fed's projection of further hikes in 2027, a heavy equity selloff and a firm dollar, with the dollar index near 105.",
+    "why": "Gold falling during a stock rout shows how margin selling and a strong dollar can outweigh safe-haven demand in the short run.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-10/gold-plunges-nearly-4-silver-drops-8-amid-fed-fears-and-equity-selloff"
+     }
+    ]
+   },
+   {
+    "title": "AI financing fears trigger a global stock rout; dollar and bonds gain",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "The S&P 500 fell 2.91% to 7,046.57 and the Nasdaq 3.03% on Thursday; on Friday South Korea's KOSPI dropped 4.9%, Taiwan 5.3% and the Nikkei 3%.",
+    "body": "Reuters ties the selloff to Nscale pausing work on a West Virginia data centre while it seeks financing, which revived doubts about debt-funded AI spending. Persistent inflation and Fed hike bets (a 76% chance of a January hike on CME FedWatch) added to the move. The euro fell 1.2% on Thursday to its lowest since March 2025 and traded at $1.0769, while the US 10-year yield slipped 3.5 basis points to 4.893%.",
+    "why": "A financing squeeze on data centres would cut demand expectations for chips, power and copper at the same time.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-11/"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-10/gold-plunges-nearly-4-silver-drops-8-amid-fed-fears-and-equity-selloff"
+     }
+    ]
+   },
+   {
+    "title": "Oil slides 3% as the Iran war premium fades",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent fell 3% to $87.48 a barrel and WTI 3.2% to $79.27 early on Friday, heading for weekly losses of about 5%.",
+    "body": "Reuters reports that a narrow US House vote to halt the Iran war without congressional approval and Gadi Eisenkot replacing Benjamin Netanyahu as Israeli prime minister eased the geopolitical premium built since March. Expectations of more Fed hikes also weigh on demand. Goldman Sachs expects Middle East oil exports at 98% of their 2025 average this month.",
+    "why": "Prices are pricing the possibility of peace before physical flows fully recover, which leaves room for sharp moves either way.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-falls-after-us-house-vote-to-curb-iran-war-netanyahu-ouster-5080882"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-heads-for-weekly-loss-as-supply-outlook-outweighs-middle-east-risks-5080834"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slide-as-Markets-Bet-on-a-Middle-East-Supply-Recovery.html"
+     }
+    ]
+   },
+   {
+    "title": "Rystad sees LNG supply jumping 66 Mt in 2027",
+    "markets": [
+     "lng"
+    ],
+    "lead": "Rystad Energy's base case has global LNG output rising by 66 million tonnes in 2027, with US output up 13 Mt to about 145 Mt.",
+    "body": "A large share of the increase comes from Qatar returning after the disruption linked to the Iran war and low LNG flows through Hormuz, though the pace of the Qatari and UAE recovery is uncertain. Rystad expects supply to outgrow demand, shifting bargaining power to buyers.",
+    "why": "A supply wave in 2027 would weigh on European and Asian gas prices just as Europe rebuilds depleted storage.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Rystad-Sees-Global-LNG-Output-Jumping-66-Million-Tonnes-in-2027.html"
+     }
+    ]
+   },
+   {
+    "title": "Chile's regulator charges Codelco over El Teniente accident",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Chile's mining regulator Sernageomin filed seven safety charges against Codelco, three of them rated very serious, over the July 2025 El Teniente accident that killed six workers.",
+    "body": "According to a Reuters exclusive, the regulator says Codelco knew about seismic risks and ignored rockburst warnings since 2023. Penalties range from fines to partial or total closure of a project. Codelco's output is already at a 25-year low.",
+    "why": "Any restriction at the world's largest copper producer would tighten mine supply in a market already short of new projects.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/exclusivechile-regulator-charges-codelco-over-mine-accident-document-shows-5080089"
+     }
+    ]
+   },
+   {
+    "title": "Russian metal still 97% of available LME aluminium stocks",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Russian-origin aluminium made up 97% of available LME stocks in November, down from close to 100% in October, as on-warrant stocks fell 5% to 205,850 tonnes, the lowest since March 2025.",
+    "body": "Many buyers avoid Russian metal, and metal produced after April 13, 2024 is barred from LME warehouses under Western sanctions. Available LME copper stocks rose 23% to 303,750 tonnes, while the Chinese-made share fell to 1.3% from 28% two months earlier.",
+    "why": "LME aluminium stocks are mostly metal that many consumers will not take, so the usable supply is tighter than the headline figure suggests.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/russian-aluminium-stays-at-97-of-lme-stocks-in-november-93CH-5079345"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-10",
   "date": "2026-12-10",
   "note": "Veille 2026-12-10, brief du matin",

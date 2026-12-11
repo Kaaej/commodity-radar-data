@@ -225,7 +225,8 @@
   "type": "data",
   "event": "US CPI (November)",
   "url": "https://www.bls.gov/schedule/2026/home.htm",
-  "expected": "-0.1% m/m"
+  "expected": "-0.1% m/m",
+  "actual": "-0.1% m/m"
  },
  {
   "id": "2026-12-10-us-wasde",

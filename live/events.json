@@ -1,5 +1,31 @@
 [
  {
+  "id": "2026-12-11-semis-ai-financing-rout",
+  "date": "2026-12-11",
+  "commodity": "semis",
+  "place": "158",
+  "title": "AI financing fears hit chip stocks across Asia after a Wall Street rout",
+  "move": "Taiwan stocks -5.3%, KOSPI -4.9%, Nasdaq -3.03%",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-11/",
+  "note": "Veille 2026-12-11",
+  "edition": "2026-12-11",
+  "story": 1
+ },
+ {
+  "id": "2026-12-11-crude-israel-house-vote",
+  "date": "2026-12-11",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Oil falls as the US House votes to curb the Iran war and Netanyahu is ousted",
+  "move": "Brent $87.48 (-3%), WTI $79.27 (-3.2%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-falls-after-us-house-vote-to-curb-iran-war-netanyahu-ouster-5080882",
+  "note": "Veille 2026-12-11",
+  "edition": "2026-12-11",
+  "story": 2
+ },
+ {
   "id": "2026-12-10-crude-china-demand-slump",
   "date": "2026-12-10",
   "commodity": "crude",
@@ -10,6 +36,58 @@
   "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html",
   "note": "Veille 2026-12-10",
   "edition": "2026-12-10",
+  "story": 5
+ },
+ {
+  "id": "2026-12-10-gold-selloff-fed-equities",
+  "date": "2026-12-10",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold and silver slump as stocks sell off and the Fed stays hawkish",
+  "move": "Gold $3,681.70 (-3.91%), silver $43.14 (-7.98%)",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-12-10/gold-plunges-nearly-4-silver-drops-8-amid-fed-fears-and-equity-selloff",
+  "note": "Veille 2026-12-11",
+  "edition": "2026-12-11",
+  "story": 0
+ },
+ {
+  "id": "2026-12-10-lng-rystad-2027-output",
+  "date": "2026-12-10",
+  "commodity": "lng",
+  "place": "634",
+  "title": "Rystad sees global LNG output rising by 66 Mt in 2027 as Qatar recovers",
+  "move": "+66 Mt in 2027; US output +13 Mt to about 145 Mt",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Rystad-Sees-Global-LNG-Output-Jumping-66-Million-Tonnes-in-2027.html",
+  "note": "Veille 2026-12-11",
+  "edition": "2026-12-11",
+  "story": 3
+ },
+ {
+  "id": "2026-12-10-copper-codelco-charges",
+  "date": "2026-12-10",
+  "commodity": "copper",
+  "place": "152",
+  "title": "Chile's mining regulator files seven safety charges against Codelco over El Teniente",
+  "move": "7 charges, 3 rated very serious",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/exclusivechile-regulator-charges-codelco-over-mine-accident-document-shows-5080089",
+  "note": "Veille 2026-12-11",
+  "edition": "2026-12-11",
+  "story": 4
+ },
+ {
+  "id": "2026-12-10-aluminium-lme-russian-stocks",
+  "date": "2026-12-10",
+  "commodity": "aluminium",
+  "place": "643",
+  "title": "Russian metal still makes up 97% of available LME aluminium stocks",
+  "move": "LME on-warrant aluminium 205,850 t (-5%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/russian-aluminium-stays-at-97-of-lme-stocks-in-november-93CH-5079345",
+  "note": "Veille 2026-12-11",
+  "edition": "2026-12-11",
   "story": 5
  },
  {
