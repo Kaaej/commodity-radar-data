@@ -215,7 +215,8 @@
   "region": "WORLD",
   "type": "energy",
   "event": "IEA Oil Market Report",
-  "url": "https://www.iea.org/data-and-statistics/data-product/oil-market-report-omr"
+  "url": "https://www.iea.org/data-and-statistics/data-product/oil-market-report-omr",
+  "actual": "2027 surplus 2.5 mb/d (from 3.8)"
  },
  {
   "id": "2026-12-10-us-cpi",

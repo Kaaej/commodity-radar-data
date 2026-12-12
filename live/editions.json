@@ -1,5 +1,149 @@
 [
  {
+  "id": "2026-12-12",
+  "date": "2026-12-12",
+  "note": "Veille 2026-12-12, brief du matin",
+  "stories": [
+   {
+    "title": "Oil ends the week at its lowest since August",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent settled at $84.77 and WTI at $77.20 on Friday, December 11, both down about 6% on the session and at their lowest since August.",
+    "body": "The drop came as a narrow US House vote to curb the Iran war without congressional approval and Benjamin Netanyahu's replacement as Israeli prime minister cut the war risk premium built up since March. Northwest European gasoline margins rose by more than $1 to $9.39 a barrel because crude fell faster than products. Lower oil also pulled Treasury yields down and helped gold recover.",
+    "why": "The move shows how much of the price was a geopolitical premium rather than lost barrels: the IEA cut its 2027 surplus estimate on the same day. Wider refining margins are the first sign of who gains from cheaper crude.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-11/gold-reclaims-3700-silver-recovers-falling-oil-prices-temper-inflation"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/northwest-european-gasoline-margins-rise-as-oil-prices-drop-5-93CH-5082505"
+     }
+    ]
+   },
+   {
+    "title": "Gold back above $3,700 but down on the week",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold rose 1.22% to $3,727.10 and silver 1.52% to $43.67 on Friday, December 11, yet gold lost nearly 2% over the week.",
+    "body": "The rebound followed the slide in crude, which eased inflation worries and nudged Treasury yields lower. Over the week, the Fed's quarter-point hike to 4.00-4.25% and a firm dollar weighed on bullion, from a high of $3,853.87 on Wednesday to a low of $3,640.90 on Friday. Texas separately bought $500 million of physical gold, under 2% of its $27.5 billion rainy-day fund.",
+    "why": "Gold now trades on the path of real rates: cheaper oil means fewer expected hikes, which supports bullion even after a hawkish Fed.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-11/gold-reclaims-3700-silver-recovers-falling-oil-prices-temper-inflation"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-11/texas-buys-500-million-gold-bullion-comptroller-says-us-fiat-currency-cant"
+     }
+    ]
+   },
+   {
+    "title": "Nasdaq rebounds, still in correction ahead of three central banks",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "On Friday, December 11, the Nasdaq Composite rose 1.09% to 23,587.96, the S&P 500 0.28% to 7,066.03 and the Dow fell 0.32% to 48,993.10.",
+    "body": "Falling oil prices eased inflation worries and pulled yields lower after Thursday's AI-led selloff. The Nasdaq remains in correction territory and the S&P 500 and Dow are close to it. Next week brings US producer prices on Tuesday, retail sales and flash PMIs on Wednesday, and ECB, Bank of England and Bank of Japan decisions on Thursday.",
+    "why": "Three major rate decisions in one day after a Fed hike will test whether lower energy prices change the inflation outlook outside the US.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/us-stock-futures-dip-as-ai-rate-jitters-persist-5080820"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/11/stock-market-next-week-outlook-for-dec-14-18-2026-.html"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+     }
+    ]
+   },
+   {
+    "title": "European gas set for a fourth weekly fall",
+    "markets": [
+     "lng",
+     "energy"
+    ],
+    "lead": "Front-month Dutch TTF fell 2.8% to EUR 75.96/MWh on Friday morning, on track for about a 6% weekly drop and a fourth straight weekly decline.",
+    "body": "Near-record LNG arrivals, with US cargoes favouring Europe over Asia, and milder forecasts pushed prices down from a four-year high of EUR 100/MWh in late October. Timera Energy estimates Western European storage could end March at about 13 bcm, or 16% full, a record low if withdrawals follow the eight-year average. In Iran, gas shortages linked to war damage forced a second closure of public offices and schools on Saturday.",
+    "why": "Prices are falling on LNG flows while storage is very low, so a cold spell or a shipping disruption could reverse the move quickly.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Slide-as-LNG-Imports-Near-Record-Highs.html"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iran-announces-second-shutdown-on-saturday-to-face-gas-shortages-flu-spread-5082567"
+     }
+    ]
+   },
+   {
+    "title": "Trump announces a holiday ceasefire in Ukraine",
+    "markets": [
+     "geopolitics"
+    ],
+    "lead": "Donald Trump said Vladimir Putin agreed to halt hostilities from December 31 to January 2 and from January 6 to 8, with a swap of 3,404 prisoners.",
+    "body": "Kyiv had not publicly responded; the Kremlin said the truce was Putin's proposal. On the same Friday, a car bomb killed a Ukrainian general in Kyiv and Russian strikes on two buses killed at least 25 people in Zaporizhzhia, after an overnight barrage of 36 cruise missiles and 158 drones. No market reaction was reported.",
+    "why": "A short truce does not change Russian supply, but it is the signal watched by diesel, wheat and European gas traders for any lasting de-escalation.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/1f659276-6b8d-47a9-8eab-72d02a3b3b73"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/kyiv-blast-kills-general-ukraine-calls-attack-terrorism-5082272"
+     }
+    ]
+   },
+   {
+    "title": "US House passes a five-year farm bill with year-round E15",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "The House passed a bipartisan five-year farm bill on Friday, December 11, the first new one since 2018.",
+    "body": "The bill allows E15 gasoline, a 15% ethanol blend, to be sold all year and delays for two years a rule making states pay part of food aid. It now goes to the Senate, which sits next week before the holidays, then to President Trump.",
+    "why": "Year-round E15 matters for corn because US ethanol is made mainly from corn.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-house-passes-fiveyear-farm-bill-including-food-aid-provision-backed-by-democrats-5082400"
+     }
+    ]
+   },
+   {
+    "title": "Nigeria still short of 2 million b/d",
+    "markets": [
+     "energy"
+    ],
+    "lead": "Nigeria pumped 1.44 million b/d of crude in October, down from 1.45 million in September, while oil and gas sales rose to 26.86 million boe.",
+    "body": "A crackdown on theft and sabotage in the Niger Delta has kept output at its OPEC+ quota for six months, according to the regulator. The national oil company targets 2 million b/d by 2027.",
+    "why": "Steadier West African barrels add to the supply that is weighing on Brent as the Middle East premium fades.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Is-Selling-More-Oil-but-Still-Pumping-Well-Short-of-2-Million-Bpd.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-11",
   "date": "2026-12-11",
   "note": "Veille 2026-12-11, brief du matin",
