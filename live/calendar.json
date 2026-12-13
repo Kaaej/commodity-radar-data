@@ -236,7 +236,8 @@
   "region": "US",
   "type": "agri",
   "event": "USDA WASDE, December",
-  "url": "https://www.usda.gov/oce/commodity/wasde"
+  "url": "https://www.usda.gov/oce/commodity/wasde",
+  "actual": "US corn end-stocks 1.86B bu (+100M)"
  },
  {
   "id": "2026-12-09-fomc",
@@ -275,7 +276,8 @@
   "region": "US",
   "type": "energy",
   "event": "EIA Short-Term Energy Outlook",
-  "url": "https://www.eia.gov/outlooks/steo/release_schedule.php"
+  "url": "https://www.eia.gov/outlooks/steo/release_schedule.php",
+  "actual": "Brent 2027 avg $85"
  },
  {
   "id": "2026-12-08-us-trade",
@@ -284,7 +286,8 @@
   "region": "US",
   "type": "data",
   "event": "Trade balance (October)",
-  "url": "https://www.bea.gov/news/schedule"
+  "url": "https://www.bea.gov/news/schedule",
+  "actual": "-$120.3B"
  },
  {
   "id": "2026-12-04-us-nfp",

@@ -1,5 +1,108 @@
 [
  {
+  "id": "2026-12-13",
+  "date": "2026-12-13",
+  "note": "Veille 2026-12-13, brief du matin",
+  "stories": [
+   {
+    "title": "Iran turns on the Fujairah anchorage, squeezing Gulf oil exports",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Oil flows out of the Strait of Hormuz, close to their pre-war average in early November, have fallen back to about 37% of that level, according to preliminary Kpler data cited by the Financial Times.",
+    "body": "Iran has extended its attacks beyond the strait to the anchorage off Fujairah in the Gulf of Oman, where older tankers that cross Hormuz hand their cargoes to more cautious ships. Four vessels were hit there in one weekend, attacks have nearly doubled over two months compared with August and September, and several Japan-bound ships turned back. At a US-hosted meeting in London, a US naval officer said air defence could be extended to the Fujairah anchorage, while shipowners discussed moving transfers to Sohar in Oman or off India.",
+    "why": "Ship-to-ship transfers at Fujairah are what kept Gulf crude moving during the war; if that hub becomes unusable, physical supply tightens even as futures have been falling on easing risk premiums.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/ed09fb88-32de-4cb7-b21b-5bcb855ac369"
+     }
+    ]
+   },
+   {
+    "title": "Trump to host Xi for dinner as the trade truce nears expiry",
+    "markets": [
+     "macro",
+     "metals"
+    ],
+    "lead": "Donald Trump and Xi Jinping will hold a small dinner on Tuesday, December 15, at the end of the G20 summit at Trump National Doral Miami on December 14 and 15.",
+    "body": "The White House said the leaders would discuss extending the US-China trade truce, which expires on January 10, and set the tone for economic ties including rare earths in supply chains. A senior official said no announcements were expected. It will be their fourth meeting this year.",
+    "why": "An extension or a lapse of the truce moves the dollar, Chinese demand expectations for metals and soybeans, and access to rare earths, two days before the ECB, Bank of England and Bank of Japan decisions.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/trump-to-host-xi-fordinner-at-end-of-g20-summit-5083591"
+     }
+    ]
+   },
+   {
+    "title": "Peru votes to end its informal mining registry",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Peru's Senate voted 40-13, with two abstentions, on December 12 to end the REINFO registry for small informal miners on December 31, with a 12-month transition for those who qualify.",
+    "body": "The registry covers about 31,500 miners, while some 500,000 people work in informal or illegal mining, which the Peruvian Institute of Economics expects to produce at least 110 tonnes of gold this year, twice the formal sector's output. The bill, already passed by the lower house, goes to President Keiko Fujimori despite road blockades by miners. Southern Copper and MMG have reported illegal miners on their copper concessions.",
+    "why": "Peru is a top copper and gold producer: ending the registry raises the risk of social unrest around mines and changes where informal gold can be sold.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/peruvian-senate-votes-to-end-informal-mining-scheme-despite-protests-5083690"
+     }
+    ]
+   },
+   {
+    "title": "Saudi strike in Yemen as the Houthi conflict escalates",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Saudi airstrikes on a detention facility in Saada on December 11 killed at least 55 people and injured 27, according to the Houthi-run Saba agency; Reuters could not verify the toll.",
+    "body": "Saudi Arabia said it was looking into the report. The war in Yemen resumed this summer as a spillover of the US-Iran conflict, and the Houthis have stepped up missile and drone attacks on Saudi infrastructure, energy facilities and Riyadh.",
+    "why": "Every round of Saudi-Houthi escalation puts Saudi energy sites back in range, adding a second front of supply risk next to Hormuz.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/houthirun-news-agency-reports-55-killed-in-saudi-strikes-on-yemen-5083620"
+     }
+    ]
+   },
+   {
+    "title": "Trump presses Zelenskyy for a deal by early January",
+    "markets": [
+     "geopolitics",
+     "energy",
+     "agriculture"
+    ],
+    "lead": "In a tense 50-minute call on Friday, December 11, Donald Trump accused Volodymyr Zelenskyy of obstructing peace efforts and urged him to go to Moscow to negotiate, Ukrainian and European officials told the Financial Times.",
+    "body": "Washington wants a deal by early January, before Democrats take control of Congress and possibly push for tougher sanctions on Russia. Vladimir Putin pledged this week to expand Russian territorial control in Ukraine.",
+    "why": "A fast deal and tougher sanctions after January are opposite scenarios for diesel, wheat and European gas prices.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722"
+     }
+    ]
+   },
+   {
+    "title": "BCA Research says silver must wait until summer",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "BCA Research does not expect a lasting silver rally before next summer, even with a sixth straight annual supply deficit estimated this year.",
+    "body": "In a note reported by Investing.com on December 12, the firm argues that the dollar and US real interest rates must peak first; silver has lagged gold over the past month and the year. BCA expects silver to beat gold once the dollar weakens next year, notes the silver-to-gold ratio is nearing oversold levels, and sees copper struggling in the meantime.",
+    "why": "It frames precious metals as a dollar and real-rate trade after a hawkish Fed, rather than a supply story.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/why-silver-must-wait-until-next-summer-to-outshine-gold-strategist-5083632"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-12",
   "date": "2026-12-12",
   "note": "Veille 2026-12-12, brief du matin",

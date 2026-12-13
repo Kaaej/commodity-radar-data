@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-13-crude-fujairah-sts-attacks",
+  "date": "2026-12-13",
+  "commodity": "crude",
+  "place": "784",
+  "title": "Iranian attacks on the Fujairah transfer anchorage cut Gulf oil flows",
+  "move": "Hormuz outflows back to about 37% of pre-war level (Kpler, preliminary)",
+  "source": "Financial Times",
+  "url": "https://www.ft.com/content/ed09fb88-32de-4cb7-b21b-5bcb855ac369",
+  "note": "Veille 2026-12-13",
+  "edition": "2026-12-13",
+  "story": 0
+ },
+ {
+  "id": "2026-12-12-gold-peru-reinfo-ends",
+  "date": "2026-12-12",
+  "commodity": "gold",
+  "place": "604",
+  "title": "Peru's Senate votes to end the informal mining registry on December 31",
+  "move": "Senate vote 40-13; informal gold output at least 110 t this year",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/peruvian-senate-votes-to-end-informal-mining-scheme-despite-protests-5083690",
+  "note": "Veille 2026-12-13",
+  "edition": "2026-12-13",
+  "story": 2
+ },
+ {
+  "id": "2026-12-12-crude-saudi-yemen-strike",
+  "date": "2026-12-12",
+  "commodity": "crude",
+  "place": "682",
+  "title": "Saudi strike in Yemen as Houthis keep targeting Saudi energy sites",
+  "move": "At least 55 killed in Saada (Houthi-run Saba, unverified)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/houthirun-news-agency-reports-55-killed-in-saudi-strikes-on-yemen-5083620",
+  "note": "Veille 2026-12-13",
+  "edition": "2026-12-13",
+  "story": 3
+ },
+ {
+  "id": "2026-12-12-silver-bca-wait-summer",
+  "date": "2026-12-12",
+  "commodity": "silver",
+  "place": "world",
+  "title": "BCA Research sees no lasting silver rally before next summer",
+  "move": "Sixth straight annual supply deficit estimated",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/why-silver-must-wait-until-next-summer-to-outshine-gold-strategist-5083632",
+  "note": "Veille 2026-12-13",
+  "edition": "2026-12-13",
+  "story": 5
+ },
+ {
   "id": "2026-12-11-semis-ai-financing-rout",
   "date": "2026-12-11",
   "commodity": "semis",
