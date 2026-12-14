@@ -1,5 +1,120 @@
 [
  {
+  "id": "2026-12-14",
+  "date": "2026-12-14",
+  "note": "Veille 2026-12-14, brief du matin",
+  "stories": [
+   {
+    "title": "Oil bounces off four-month lows as Houthis claim strikes on Saudi Arabia and Iran claims Hormuz mine hits",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Brent rose 1.07% to $85.68 a barrel and WTI 0.92% to $77.91 early on Monday, after both fell about 6% on Friday and more than 7% over the week to their lowest since August.",
+    "body": "Reuters attributes the rebound to fears of further Houthi attacks on Saudi Arabia: the group says it hit Jeddah port and a pumping station on the East-West crude pipeline on Saturday, claims Riyadh has not confirmed. Iran's Revolutionary Guards said five tankers struck mines in the Strait of Hormuz on Sunday, which US Central Command denied, and President Trump said the US could go on the offensive against Iran. Last week's slide had followed political shifts in Washington and Israel that raised hopes of easing tensions.",
+    "why": "The East-West pipeline is Saudi Arabia's main route around Hormuz; damage there would put a risk premium back into crude just after a week of heavy selling.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-rebounds-from-fourmonth-lows-on-fear-of-more-houthi-attacks-5084180"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz-5084013"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rebound-After-Reports-of-Houthi-Attacks-on-Saudi-Arabia.html"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold and silver slip as the dollar stays near a 21-month high",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold fell 0.5% to $3,712.14 an ounce on Monday, silver 1.2% to $43.34 and platinum 0.8% to $1,299.28, after gold lost 1.6% last week.",
+    "body": "A firmer dollar and expectations that the Fed keeps tightening weighed on bullion: the Fed raised rates by 25 basis points on December 9 and signalled more increases in 2027. A stronger dollar makes metals dearer for other currencies, and higher rates raise the cost of holding a non-yielding asset. US producer prices are due on Tuesday.",
+    "why": "Gold is falling despite the Iran war, a sign that the dollar and real rates are driving precious metals more than geopolitics.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-slips-as-stronger-dollar-hawkish-fed-outlook-weigh-5084267"
+     }
+    ]
+   },
+   {
+    "title": "Dollar holds near 21-month high ahead of ECB, Bank of England and Bank of Japan decisions",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The dollar index stood at 105.50 on Monday after a 0.5% gain last week, its seventh weekly rise in a row, and is up more than 7% this year.",
+    "body": "The euro traded near $1.0784, close to a 20-month low, and the yen at 161.41 per dollar, keeping traders alert to possible Japanese intervention. The ECB and the Bank of England (Thursday) and the Bank of Japan (Friday) are all expected to raise rates this week, the Bank of England being the closer call. UK inflation is 3.6% and household energy bills are set to rise 26% in January.",
+    "why": "A strong dollar tightens financing for commodity buyers outside the US and caps dollar-priced commodities; three hikes in two days will reset rate differentials.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions-5084174"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/bank-of-england-set-to-raise-rates-again-to-tackle-iran-war-inflation-risks-5084397"
+     }
+    ]
+   },
+   {
+    "title": "Goldman Sachs sees crude freight easing, no tanker shortage to cap output",
+    "markets": [
+     "energy"
+    ],
+    "lead": "The global average crude freight rate eased to about $15 a barrel in November, still roughly five times its 2025 average, according to Goldman Sachs.",
+    "body": "The bank links the decline to more efficient ship-to-ship transfer hubs outside the Gulf and a more flexible use of the fleet. Nearly 25% of loading capacity among active tankers is idle, and fleet capacity is forecast to grow 6% to 8% a year in 2027 and 2028. Attacks on vessels would have to become 12 times more frequent than in October and November to exhaust that spare capacity; rates should still stay above historical averages through 2027.",
+    "why": "Freight is a large part of the delivered cost of crude during the Hormuz crisis; easing rates narrow the gap between Gulf and Atlantic barrels.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/will-a-global-tanker-shortage-eventually-constrain-crude-oil-production-5084103"
+     }
+    ]
+   },
+   {
+    "title": "US House to vote on farm bill fixes as the Senate takes up the bill",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Speaker Mike Johnson said the House will vote early this week on bills to fix problems in the farm bill it passed on Friday, and the Senate plans to vote on Monday evening.",
+    "body": "Some conservatives opposed the bill because it lacks a ban on Chinese entities buying US farmland and delays a measure shifting part of food stamp costs to states. Foreign entities own about 5% of US farmland, according to USDA data. The previous five-year farm bill expired in 2023; both chambers plan to adjourn on Thursday.",
+    "why": "The farm bill sets the framework of US crop support for five years, which shapes planting and supply of corn, soybeans and wheat.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-house-to-consider-measures-to-fix-problems-with-farm-bill-speaker-johnson-says-5084068"
+     }
+    ]
+   },
+   {
+    "title": "Japan's Tankan hits its highest since 1991, cementing a Bank of Japan hike",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The Bank of Japan's Tankan index for large manufacturers rose to +27 in the December quarter from +24, above the +26 forecast and the highest since May 1991.",
+    "body": "It was the seventh quarterly rise in a row, driven by demand for AI-related goods and chips and by firms passing on costs. A Reuters poll expects the Bank of Japan to raise its rate to 1.5% on Friday, then to 1.75% by the end of March. Large firms plan to raise capital spending by 11.4% this fiscal year.",
+    "why": "Higher Japanese rates pull capital home and lift global bond yields, a channel that also moves the yen-funded commodity trade.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/japan-business-mood-improves-boj-tankan-shows-5084156"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-13",
   "date": "2026-12-13",
   "note": "Veille 2026-12-13, brief du matin",

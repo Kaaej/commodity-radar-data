@@ -1,5 +1,41 @@
 [
  {
+  "id": "2027-01-28-us-gdp-pce",
+  "date": "2027-01-28",
+  "time": "14:30",
+  "region": "US",
+  "type": "data",
+  "event": "GDP Q4 2026 (advance) and PCE (December)",
+  "url": "https://www.bea.gov/news/schedule/next-year"
+ },
+ {
+  "id": "2027-01-27-eia-wpsr",
+  "date": "2027-01-27",
+  "time": "16:30",
+  "region": "US",
+  "type": "energy",
+  "event": "EIA weekly petroleum stocks",
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2027-01-27-us-fomc",
+  "date": "2027-01-27",
+  "time": "",
+  "region": "US",
+  "type": "cb",
+  "event": "Fed decision (January 26-27 meeting)",
+  "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ },
+ {
+  "id": "2027-01-22-jp-boj",
+  "date": "2027-01-22",
+  "time": "",
+  "region": "JP",
+  "type": "cb",
+  "event": "Bank of Japan policy decision and Outlook Report (January 21-22 meeting)",
+  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+ },
+ {
   "id": "2027-01-21-eia-wpsr",
   "date": "2027-01-21",
   "time": "18:00",

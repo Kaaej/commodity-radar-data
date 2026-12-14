@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-12-14-crude-houthi-saudi-rebound",
+  "date": "2026-12-14",
+  "commodity": "crude",
+  "place": "682",
+  "title": "Oil rebounds from four-month lows as Houthis claim strikes on Saudi pipeline and port",
+  "move": "Brent $85.68 (+1.07%), WTI $77.91 (+0.92%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-rebounds-from-fourmonth-lows-on-fear-of-more-houthi-attacks-5084180",
+  "note": "Veille 2026-12-14",
+  "edition": "2026-12-14",
+  "story": 0
+ },
+ {
+  "id": "2026-12-14-gold-dollar-fed-dip",
+  "date": "2026-12-14",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold slips as the dollar holds near a 21-month high",
+  "move": "Gold $3,712.14 (-0.5%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-slips-as-stronger-dollar-hawkish-fed-outlook-weigh-5084267",
+  "note": "Veille 2026-12-14",
+  "edition": "2026-12-14",
+  "story": 1
+ },
+ {
+  "id": "2026-12-14-silver-dollar-fed-dip",
+  "date": "2026-12-14",
+  "commodity": "silver",
+  "place": "world",
+  "title": "Silver falls with gold as the dollar firms",
+  "move": "Silver $43.34 (-1.2%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-slips-as-stronger-dollar-hawkish-fed-outlook-weigh-5084267",
+  "note": "Veille 2026-12-14",
+  "edition": "2026-12-14",
+  "story": 1
+ },
+ {
   "id": "2026-12-13-crude-fujairah-sts-attacks",
   "date": "2026-12-13",
   "commodity": "crude",
@@ -11,6 +50,45 @@
   "note": "Veille 2026-12-13",
   "edition": "2026-12-13",
   "story": 0
+ },
+ {
+  "id": "2026-12-14-crude-hormuz-mine-claims",
+  "date": "2026-12-13",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Iran says five tankers hit mines in Hormuz; US Central Command denies any ship was hit",
+  "move": "5 tankers claimed hit (denied by CENTCOM)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz-5084013",
+  "note": "Veille 2026-12-14",
+  "edition": "2026-12-14",
+  "story": 0
+ },
+ {
+  "id": "2026-12-14-crude-freight-goldman",
+  "date": "2026-12-13",
+  "commodity": "crude",
+  "place": "world",
+  "title": "Goldman Sachs sees crude freight easing further, no tanker shortage capping output",
+  "move": "Crude freight ~$15/bbl in November, ~5x 2025 average",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/will-a-global-tanker-shortage-eventually-constrain-crude-oil-production-5084103",
+  "note": "Veille 2026-12-14",
+  "edition": "2026-12-14",
+  "story": 3
+ },
+ {
+  "id": "2026-12-14-corn-farm-bill-fixes",
+  "date": "2026-12-13",
+  "commodity": "corn",
+  "place": "840",
+  "title": "US House to vote on fixes to the farm bill as the Senate prepares its vote",
+  "move": "Foreign entities own ~5% of US farmland (USDA)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/us-house-to-consider-measures-to-fix-problems-with-farm-bill-speaker-johnson-says-5084068",
+  "note": "Veille 2026-12-14",
+  "edition": "2026-12-14",
+  "story": 4
  },
  {
   "id": "2026-12-12-gold-peru-reinfo-ends",
