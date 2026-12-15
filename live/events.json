@@ -1,5 +1,18 @@
 [
  {
+  "id": "2026-12-15-gold-oil-inflation-rebound",
+  "date": "2026-12-15",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold rebounds after a 2% drop as lower oil eases inflation fears",
+  "move": "Gold $3,695.44 (+0.8%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-rises-as-lower-oil-prices-ease-inflation-concerns-dollar-caps-gains-5086373",
+  "note": "Veille 2026-12-15",
+  "edition": "2026-12-15",
+  "story": 1
+ },
+ {
   "id": "2026-12-14-crude-houthi-saudi-rebound",
   "date": "2026-12-14",
   "commodity": "crude",
@@ -37,6 +50,45 @@
   "note": "Veille 2026-12-14",
   "edition": "2026-12-14",
   "story": 1
+ },
+ {
+  "id": "2026-12-14-crude-four-month-low-glut",
+  "date": "2026-12-14",
+  "commodity": "crude",
+  "place": "world",
+  "title": "Oil holds at four-month lows as 2027 surplus outlook outweighs Middle East attacks",
+  "move": "Brent $84.53 (+0.1%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-holds-near-4mth-lows-as-supply-glut-fears-outweigh-middle-east-risks-5086097",
+  "note": "Veille 2026-12-15",
+  "edition": "2026-12-15",
+  "story": 2
+ },
+ {
+  "id": "2026-12-14-semis-nvidia-ai-selloff",
+  "date": "2026-12-14",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Nvidia falls to its lowest close since May 2025 as AI funding doubts hit US stocks",
+  "move": "Nvidia $123.62 (-3.1%)",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html",
+  "note": "Veille 2026-12-15",
+  "edition": "2026-12-15",
+  "story": 3
+ },
+ {
+  "id": "2026-12-14-crude-trump-china-refining",
+  "date": "2026-12-14",
+  "commodity": "crude",
+  "place": "156",
+  "title": "Trump seeks a deal to send US crude to China for refining",
+  "move": "No volumes announced",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Trump-Wants-China-to-Refine-American-Oil.html",
+  "note": "Veille 2026-12-15",
+  "edition": "2026-12-15",
+  "story": 4
  },
  {
   "id": "2026-12-13-crude-fujairah-sts-attacks",

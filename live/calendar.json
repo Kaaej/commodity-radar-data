@@ -242,7 +242,10 @@
   "region": "CN",
   "type": "data",
   "event": "Industrial output, retail sales and fixed-asset investment (November)",
-  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html"
+  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+  "expected": "Output +5.0% y/y, retail +0.7% y/y",
+  "previous": "Output +4.8% y/y, retail +0.4% y/y",
+  "actual": "Output +4.6% y/y, retail +0.5% y/y"
  },
  {
   "id": "2026-12-11-iea-omr",
@@ -303,7 +306,8 @@
   "region": "CN",
   "type": "data",
   "event": "CPI and PPI (November)",
-  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html"
+  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+  "actual": "CPI +0.6% y/y, PPI +5.3% y/y"
  },
  {
   "id": "2026-12-08-eia-steo",
