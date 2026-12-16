@@ -1,5 +1,133 @@
 [
  {
+  "id": "2026-12-16",
+  "date": "2026-12-16",
+  "note": "Veille 2026-12-16, brief du matin",
+  "stories": [
+   {
+    "title": "Oil bounces 1% on a surprise US crude draw and a tanker attack near Basra",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent rose 1.0% to $84.01 a barrel and WTI 0.8% to $76.68 early on Wednesday, after both fell about 2% on Tuesday to four-month lows.",
+    "body": "Industry data from the American Petroleum Institute showed US crude stocks down 1.43 million barrels in the week to December 11, against a 0.5 million barrel build expected; gasoline rose 0.5 million barrels and distillates 0.26 million, while Cushing lost 0.7 million. According to Reuters, the draw and a drone attack on a tanker loading near the Iraqi port of Basra, confirmed by Iraq's oil ministry, drove the rebound. US output reached a record 14.215 million barrels a day; official EIA data are due later on Wednesday.",
+    "why": "The market is pricing a 2027 surplus, yet a single weekly draw and one attack are enough to lift prices: weekly inventories and Gulf security remain the swing factors.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Crude-Oil-Inventories-Drop-Despite-Expected-Build.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold slips as a firm dollar and Fed hike bets weigh; China's gold ETFs see outflows",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold fell 0.5% to $3,684.82 an ounce early on Wednesday and silver 0.2% to $42.71, with the dollar near a 21-month high.",
+    "body": "Investing.com ties the drop to the dollar and to an 82% probability of a January Fed hike on CME FedWatch; New York Fed President John Williams said higher rates will likely be needed in 2027. According to the World Gold Council, Chinese gold ETFs lost 8.5 tonnes in November, ending a four-month inflow streak, while Shanghai Gold Exchange withdrawals jumped 53% on the month to 144 tonnes and the central bank added 20 tonnes, its 25th straight monthly purchase.",
+    "why": "Rate expectations drive the dollar and the dollar drives gold, while Chinese physical buyers step in on dips: both sides of the gold market are visible in the same week.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-slip-as-dollar-strengthens-on-fed-hike-expectations-5088837"
+     },
+     {
+      "name": "World Gold Council via Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-15/chinas-gold-etfs-snap-four-month-inflow-streak-jewelry-sales-and-imports"
+     }
+    ]
+   },
+   {
+    "title": "S&P 500 hits lowest close since April as US bank stocks enter a bear market",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "The S&P 500 fell 1.30% to 6,893.46 on Tuesday, its lowest close since April, the Dow lost 1.62% to 47,713.51 and the Nasdaq 0.87%; the KBW bank index is down 22% from its August peak.",
+    "body": "CNBC links the sell-off to worries about the AI trade, with Nvidia at a new 2026 low, and to energy shares as US crude hit its lowest since early August; Kitco adds that a hotter core producer price reading kept Fed hike bets alive. The Financial Times reports that bank stocks are hit by higher rates, a slowdown in deal work since October and cyber risks.",
+    "why": "Falling bank stocks and higher rate expectations signal tighter financial conditions going into 2027, with knock-on effects on credit and commodity demand.",
+    "sources": [
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-15/gold-reclaims-3700-silver-gains-nearly-2-falling-oil-prices-offset"
+     },
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/9aa76620-9cfd-4af2-bebd-14f9ebaa8c3e"
+     }
+    ]
+   },
+   {
+    "title": "Trump-Xi dinner ends without concrete deals as the trade truce nears expiry",
+    "markets": [
+     "geopolitics",
+     "metals",
+     "macro"
+    ],
+    "lead": "The last Trump-Xi meeting of 2026 ended on Tuesday night at the G20 near Miami with no apparent concrete agreement and no further summit announced for 2027; the tariff truce expires on January 10.",
+    "body": "US Trade Representative Jamieson Greer told Reuters he expects another short extension of the truce, the second since the 2025 Busan ceasefire. Before the dinner he said rare earth and critical mineral flows from China had improved but not at the value and pace Washington wants. Analysts quoted by Reuters see the uncertainty weighing more on the US than on China.",
+    "why": "Tariffs and rare earth flows stay unresolved into January, keeping a risk premium on critical minerals and on US farm exports to China.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/china-enters-2027-with-upper-hand-us-trade-tensions-rumble-2026-12-16/"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-trade-chief-eyes-shortterm-china-truce-extension-ahead-of-trumpxi-dinner-5088340"
+     }
+    ]
+   },
+   {
+    "title": "Russian crude at sea hits a record 155 million barrels; Moscow bans LPG exports",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "About 155 million barrels of Russian crude are on the water, a record according to Kpler, while Russian refinery runs fell to about 3.2 million barrels a day in November, down about 1 million from October.",
+    "body": "Ukrainian drone strikes on refineries push more crude to export, and winter routes via Suez or the Cape lengthen voyages; Urals trades about $6 below Dated Brent. On Tuesday the government banned exports of LPG used as motor fuel until April 30, 2027, adding to gasoline and diesel export bans that run at least to January 31, 2027.",
+    "why": "Less Russian product and more Russian crude support diesel margins and widen Urals discounts to win Asian buyers.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Russian-Crude-at-Sea-Hits-Record-155-Million-Barrels.html"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Russia-Bans-LPG-Exports-as-Fuel-Crisis-Deepens.html"
+     }
+    ]
+   },
+   {
+    "title": "Qatar restarts all undamaged LNG units at Ras Laffan",
+    "markets": [
+     "lng",
+     "energy"
+    ],
+    "lead": "Satellite data analysed by Bloomberg show at least 11 of 12 operable LNG trains at Ras Laffan active on December 14, the most since the war began.",
+    "body": "The March strikes damaged part of the complex; trains 4 and 6, about 17% of QatarEnergy's output, need around three years of repairs, with full output expected by mid to end 2029. According to Reuters, QatarEnergy has told some Asian and European clients it could raise deliveries in 2027.",
+    "why": "More Qatari cargoes this winter would ease competition between Asia and Europe for spot LNG at a time when EU storage is well below normal.",
+    "sources": [
+     {
+      "name": "Bloomberg via Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Qatar-Restarts-All-Undamaged-LNG-Production-Units.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-15",
   "date": "2026-12-15",
   "note": "Veille 2026-12-15, brief du matin",

@@ -233,7 +233,8 @@
   "type": "data",
   "event": "PPI (November)",
   "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-  "previous": "+0.3% m/m"
+  "previous": "+0.3% m/m",
+  "actual": "-0.1% m/m"
  },
  {
   "id": "2026-12-15-cn-activity",

@@ -1,5 +1,31 @@
 [
  {
+  "id": "2026-12-16-crude-api-draw-basra",
+  "date": "2026-12-16",
+  "commodity": "crude",
+  "place": "840",
+  "title": "Oil rebounds from four-month lows on a surprise US crude draw and a tanker attack near Basra",
+  "move": "Brent $84.01 (+1.0%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737",
+  "note": "Veille 2026-12-16",
+  "edition": "2026-12-16",
+  "story": 0
+ },
+ {
+  "id": "2026-12-16-gold-dollar-fed-slip",
+  "date": "2026-12-16",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold slips as the dollar firms on bets of another Fed hike in January",
+  "move": "Spot gold $3,684.82 (-0.5%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-prices-slip-as-dollar-strengthens-on-fed-hike-expectations-5088837",
+  "note": "Veille 2026-12-16",
+  "edition": "2026-12-16",
+  "story": 1
+ },
+ {
   "id": "2026-12-15-gold-oil-inflation-rebound",
   "date": "2026-12-15",
   "commodity": "gold",
@@ -11,6 +37,32 @@
   "note": "Veille 2026-12-15",
   "edition": "2026-12-15",
   "story": 1
+ },
+ {
+  "id": "2026-12-15-crude-russia-record-at-sea",
+  "date": "2026-12-15",
+  "commodity": "crude",
+  "place": "643",
+  "title": "Russian crude on the water hits a record as drone strikes cut refinery runs; LPG exports banned",
+  "move": "About 155M bbl at sea (record)",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Russian-Crude-at-Sea-Hits-Record-155-Million-Barrels.html",
+  "note": "Veille 2026-12-16",
+  "edition": "2026-12-16",
+  "story": 4
+ },
+ {
+  "id": "2026-12-15-lng-qatar-undamaged-restart",
+  "date": "2026-12-15",
+  "commodity": "lng",
+  "place": "634",
+  "title": "Qatar restarts all undamaged LNG units at Ras Laffan",
+  "move": "At least 11 of 12 operable trains active on Dec 14",
+  "source": "Bloomberg via Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Qatar-Restarts-All-Undamaged-LNG-Production-Units.html",
+  "note": "Veille 2026-12-16",
+  "edition": "2026-12-16",
+  "story": 5
  },
  {
   "id": "2026-12-14-crude-houthi-saudi-rebound",
