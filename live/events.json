@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-17-crude-tanker-attacks-rally",
+  "date": "2026-12-17",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Oil extends its rally as tankers are hit near Hormuz, Fujairah and Basra",
+  "move": "Brent $88.11 (+2.2%), after +3.62% on Wednesday",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns-5091414",
+  "note": "Veille 2026-12-17",
+  "edition": "2026-12-17",
+  "story": 0
+ },
+ {
+  "id": "2026-12-17-gold-dollar-fed-rebound",
+  "date": "2026-12-17",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold edges up after its lowest close since December 2 as the dollar stays firm",
+  "move": "Gold $3,683.06 (+0.7%), after -1.8% on Wednesday",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-but-stronger-dollar-and-fed-hike-bets-limit-upside-5091443",
+  "note": "Veille 2026-12-17",
+  "edition": "2026-12-17",
+  "story": 1
+ },
+ {
+  "id": "2026-12-17-coal-iea-record-demand",
+  "date": "2026-12-17",
+  "commodity": "coal",
+  "place": "world",
+  "title": "IEA sees record global coal demand in 2026 as the Middle East war lifts gas prices",
+  "move": "8.9 billion tonnes (+0.3%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/iea-sees-record-coal-demand-in-2026-at-89-billion-tonnes-93CH-5091703",
+  "note": "Veille 2026-12-17",
+  "edition": "2026-12-17",
+  "story": 3
+ },
+ {
+  "id": "2026-12-17-copper-lme-rebound",
+  "date": "2026-12-17",
+  "commodity": "copper",
+  "place": "world",
+  "title": "LME copper jumps in Asian trade",
+  "move": "LME copper $11,991.33/t (+3.2%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-but-stronger-dollar-and-fed-hike-bets-limit-upside-5091443",
+  "note": "Veille 2026-12-17",
+  "edition": "2026-12-17",
+  "story": 4
+ },
+ {
   "id": "2026-12-16-crude-api-draw-basra",
   "date": "2026-12-16",
   "commodity": "crude",
@@ -24,6 +76,32 @@
   "note": "Veille 2026-12-16",
   "edition": "2026-12-16",
   "story": 1
+ },
+ {
+  "id": "2026-12-16-semis-micron-apple-rally",
+  "date": "2026-12-16",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Chip stocks lead a Wall Street rebound after Micron's memory deal with Apple",
+  "move": "S&P 500 +1.17%, Nasdaq +1.48%, Micron about +8%",
+  "source": "AP via Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html",
+  "note": "Veille 2026-12-17",
+  "edition": "2026-12-17",
+  "story": 2
+ },
+ {
+  "id": "2026-12-16-wheat-cbot-drop",
+  "date": "2026-12-16",
+  "commodity": "wheat",
+  "place": "840",
+  "title": "Chicago wheat falls 16.5 cents, corn also lower",
+  "move": "CBOT March wheat $5.4625/bu (-16.5 cents)",
+  "source": "Brownfield",
+  "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-16-2026/",
+  "note": "Veille 2026-12-17",
+  "edition": "2026-12-17",
+  "story": 6
  },
  {
   "id": "2026-12-15-gold-oil-inflation-rebound",

@@ -196,7 +196,9 @@
   "region": "EA",
   "time": "",
   "type": "cb",
-  "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+  "expected": "+25 bp to 2.75% (deposit rate)",
+  "previous": "2.50%"
  },
  {
   "id": "2026-12-17-gb-boe",
@@ -205,7 +207,9 @@
   "region": "GB",
   "type": "cb",
   "event": "Bank of England MPC decision (December)",
-  "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+  "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+  "expected": "Hold at 4.00% (poll) or +25 bp (market)",
+  "previous": "4.00%"
  },
  {
   "id": "2026-12-17-ea-hicp-final",
@@ -223,7 +227,8 @@
   "region": "US",
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
-  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+  "actual": "Crude -2.1M bbl"
  },
  {
   "id": "2026-12-15-us-ppi",

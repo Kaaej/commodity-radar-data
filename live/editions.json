@@ -1,5 +1,136 @@
 [
  {
+  "id": "2026-12-17",
+  "date": "2026-12-17",
+  "note": "Veille 2026-12-17, brief du matin",
+  "stories": [
+   {
+    "title": "Oil posts its biggest gain since early November as tanker attacks spread across the Gulf",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent settled up 3.62% at $86.18 a barrel on Wednesday and WTI up 2.97% at $78.34; Brent added another 2.2% to $88.11 early on Thursday, with WTI at $80.00.",
+    "body": "According to Reuters, two drivers lifted prices: US crude stocks fell 2.1 million barrels to 422.5 million in the week to December 11, when analysts expected a build of about 0.86 million, and a new wave of attacks on tankers. Iran's Revolutionary Guards said four tankers were burning in the Strait of Hormuz, a claim Reuters could not verify, drones hit two tankers loading near Basra, and on Wednesday three tankers were struck near Fujairah in the UAE, a port Oilprice notes had been thought to be out of Iranian weapons range. The Guards also announced a new phase in how they manage the strait. The IEA still expects a 2027 surplus of 2.5 million barrels a day.",
+    "why": "Fujairah and the bypass routes are how Gulf crude avoids Hormuz: attacks there test the idea that flows have returned to pre-war levels, while the surplus forecast caps how far prices can run.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns-5091414"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Tanker-Attacks-Overshadow-Glut-Fears.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold edges up after its lowest close since December 2, silver rebounds",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold rose 0.7% to $3,683.06 an ounce early on Thursday after a 1.8% fall on Wednesday; silver gained 1.9% to $43.20 and platinum 2% to $1,319.22.",
+    "body": "According to Investing.com, Wednesday's drop and Thursday's limited gain both reflect a dollar near a 21-month high and New York Fed President John Williams saying further rate rises are likely next year. CME FedWatch puts the odds of another quarter-point Fed hike in January at 80%, after last week's move to 4.00%-4.25%.",
+    "why": "Gold is trading on the Fed and the dollar more than on Gulf risk: each hawkish signal from US officials outweighs the safe-haven bid.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-but-stronger-dollar-and-fed-hike-bets-limit-upside-5091443"
+     }
+    ]
+   },
+   {
+    "title": "Chip stocks lead Wall Street's best day since late November",
+    "markets": [
+     "equities"
+    ],
+    "lead": "The S&P 500 rose 1.17% to 6,974.08 on Wednesday, the Nasdaq 1.48% and the Dow 0.43%; Japan's Nikkei added 2.7% on Thursday.",
+    "body": "AP and CNBC tie the rebound to AI-related stocks: Micron rose nearly 8% after Apple announced an $8.5 billion deal on US memory-chip production, and AMD gained 9%. CNBC also cites President Trump saying the US is open to more chip exports to China. Bank ETFs KBE and KRE still fell for a record 12th straight session. Micron reports quarterly results after the close on Thursday.",
+    "why": "Memory chips sit at the heart of the AI build-out: Micron's results will show whether demand still justifies the spending that markets have started to doubt.",
+    "sources": [
+     {
+      "name": "AP via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html"
+     },
+     {
+      "name": "AP via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-led-tech-050624415.html"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+     }
+    ]
+   },
+   {
+    "title": "IEA sees record coal demand in 2026 as gas prices push power plants back to coal",
+    "markets": [
+     "energy"
+    ],
+    "lead": "Global coal demand is on track for a record 8.9 billion tonnes in 2026, up 0.3% from 2025, according to the IEA's annual coal outlook.",
+    "body": "The Middle East conflict raised oil and gas prices and led Germany, Japan and South Korea to burn more coal instead of LNG, reversing the small decline the IEA had expected before the war. India posts the largest increase, at 7%, while US demand falls 8% on cheaper domestic gas. If LNG prices return to pre-war levels by early 2028, demand could fall to 8.64 billion tonnes by 2031.",
+    "why": "Coal is the release valve for expensive LNG in Asia and Europe: its demand path depends directly on how fast Gulf gas supply recovers.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iea-sees-record-coal-demand-in-2026-at-89-billion-tonnes-93CH-5091703"
+     }
+    ]
+   },
+   {
+    "title": "LME copper jumps 3.2% in Asian trade",
+    "markets": [
+     "metals"
+    ],
+    "lead": "Three-month copper on the London Metal Exchange rose 3.2% to $11,991.33 a tonne early on Thursday, and US copper futures gained 2.3% to $5.46 a pound.",
+    "body": "Silver rose 1.9% and platinum 2% over the same session, while spot gold gained 0.7%.",
+    "why": "Copper is the most direct metals read on AI and grid spending, so its swings track the mood on tech investment as much as physical supply.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-but-stronger-dollar-and-fed-hike-bets-limit-upside-5091443"
+     }
+    ]
+   },
+   {
+    "title": "Fed supervision chief warns the AI build-out threatens financial stability",
+    "markets": [
+     "macro",
+     "equities"
+    ],
+    "lead": "Michelle Bowman, the Fed's vice chair for supervision, said on Wednesday that data-centre financing poses risks to the economic outlook and to financial stability.",
+    "body": "Speaking at the Yale CEO Summit in New York, she said a shortfall in AI returns could bring a large correction in equity valuations, sharply higher private financing costs and less access to credit, according to the Financial Times. The Fed estimates that public debt tied to advanced computing topped $1.1 trillion in October, with private credit deals making the full total hard to measure.",
+    "why": "A supervisor naming AI debt as a systemic risk adds a credit channel to the tech sell-off: if financing tightens, data-centre demand for power, copper and chips could slow.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/23ab4256-96d2-4321-b0ef-de661412e14e"
+     }
+    ]
+   },
+   {
+    "title": "Chicago wheat drops 16.5 cents, corn lower, soybeans steady",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "March wheat on the Chicago Board of Trade fell 16.5 cents to $5.4625 a bushel on Wednesday, March corn lost 6 cents to $4.3775 and January soybeans gained 1.5 cents to $12.42.",
+    "body": "Soybean meal fell $8.20 to $333.50 a short ton while soybean oil rose 161 points to 55.98 cents a pound. The wheat drop is close to 3% on the day.",
+    "why": "Wheat and corn are giving back ground into year-end while soybean oil firms, a split worth watching between food grains and the biofuel-linked part of the complex.",
+    "sources": [
+     {
+      "name": "Brownfield",
+      "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-16-2026/"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-16",
   "date": "2026-12-16",
   "note": "Veille 2026-12-16, brief du matin",
