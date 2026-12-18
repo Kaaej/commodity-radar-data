@@ -183,11 +183,12 @@
  {
   "id": "2026-12-18-jp-boj",
   "date": "2026-12-18",
-  "time": "",
+  "time": "03:53",
   "region": "JP",
   "type": "cb",
   "event": "Bank of Japan policy decision (17-18 December meeting)",
-  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+  "actual": "+25 bp to 1.5% (7-2 vote)"
  },
  {
   "id": "2026-12-17-ecb",
@@ -198,7 +199,8 @@
   "type": "cb",
   "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
   "expected": "+25 bp to 2.75% (deposit rate)",
-  "previous": "2.50%"
+  "previous": "2.50%",
+  "actual": "+25 bp, deposit 2.75%"
  },
  {
   "id": "2026-12-17-gb-boe",
@@ -209,7 +211,8 @@
   "event": "Bank of England MPC decision (December)",
   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
   "expected": "Hold at 4.00% (poll) or +25 bp (market)",
-  "previous": "4.00%"
+  "previous": "4.00%",
+  "actual": "Hold at 4.00% (5-4 vote)"
  },
  {
   "id": "2026-12-17-ea-hicp-final",
@@ -218,7 +221,8 @@
   "region": "EA",
   "type": "data",
   "event": "HICP inflation, November (final)",
-  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html"
+  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html",
+  "actual": "3.7% y/y"
  },
  {
   "id": "2026-12-16-eia-wpsr",

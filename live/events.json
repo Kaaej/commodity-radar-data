@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-12-18-crude-eight-tankers-weekly-gain",
+  "date": "2026-12-18",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Iran hits at least eight tankers in a day and oil heads for a weekly gain of more than 5%",
+  "move": "Brent $89.49 (-0.19%), after about +4% on Thursday",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-slips-but-middle-east-tanker-attacks-reboot-risk-premium-5094046",
+  "note": "Veille 2026-12-18",
+  "edition": "2026-12-18",
+  "story": 0
+ },
+ {
+  "id": "2026-12-18-semis-micron-after-hours-drop",
+  "date": "2026-12-18",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Micron beats forecasts but its shares fall after hours",
+  "move": "Micron about -6% after hours; revenue $63.61bn vs $62.16bn expected",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/stocks/article/micron-stock-falls-despite-handily-topping-estimates-amid-high-expectations-212103405.html",
+  "note": "Veille 2026-12-18",
+  "edition": "2026-12-18",
+  "story": 1
+ },
+ {
+  "id": "2026-12-18-gold-second-weekly-loss",
+  "date": "2026-12-18",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold heads for a second weekly loss as bets on a January Fed hike build",
+  "move": "Spot gold $3,671.90 (-0.6%), silver $42.68 (-1.7%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-gains-as-dollar-rally-stalls-tech-stocks-revive-risk-appetite-5094025",
+  "note": "Veille 2026-12-18",
+  "edition": "2026-12-18",
+  "story": 2
+ },
+ {
   "id": "2026-12-17-crude-tanker-attacks-rally",
   "date": "2026-12-17",
   "commodity": "crude",
@@ -50,6 +89,32 @@
   "note": "Veille 2026-12-17",
   "edition": "2026-12-17",
   "story": 4
+ },
+ {
+  "id": "2026-12-18-diesel-eu-22nd-package-refineries",
+  "date": "2026-12-17",
+  "commodity": "diesel",
+  "place": "643",
+  "title": "EU adopts its 22nd Russia package as Russian refineries run at half capacity",
+  "move": "735 shadow fleet vessels listed (+74); Russian runs 3.3 mb/d",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/EU-Targets-735-Shadow-Fleet-Vessels-in-New-Russia-Sanctions-Package.html",
+  "note": "Veille 2026-12-18",
+  "edition": "2026-12-18",
+  "story": 4
+ },
+ {
+  "id": "2026-12-18-soy-cbot-gain",
+  "date": "2026-12-17",
+  "commodity": "soy",
+  "place": "840",
+  "title": "Soybeans lead a broad gain in Chicago grain futures",
+  "move": "January soybeans $12.595 (+17.5 cents, about +1.4%)",
+  "source": "Brownfield",
+  "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-17-2026/",
+  "note": "Veille 2026-12-18",
+  "edition": "2026-12-18",
+  "story": 5
  },
  {
   "id": "2026-12-16-crude-api-draw-basra",

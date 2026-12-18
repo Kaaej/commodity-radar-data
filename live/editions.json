@@ -1,5 +1,133 @@
 [
  {
+  "id": "2026-12-18",
+  "date": "2026-12-18",
+  "note": "Veille 2026-12-18, brief du matin",
+  "stories": [
+   {
+    "title": "Iran strikes at least eight tankers in one day and oil heads for a weekly gain of more than 5%",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent traded at $89.49 a barrel early on Friday (-0.19% at 04:20 GMT) and WTI at $81.30, after gains of about 4% on Thursday and 3% on Wednesday from four-month lows; both are on track for a weekly rise of more than 5%.",
+    "body": "According to Reuters, Iran hit at least eight tankers across the Middle East on Thursday, the most in a single day since the war began in February; six of them carried crude, and drones struck two tankers loading near Basra. Oilprice links the attacks to the US naval blockade of Iran. One analyst quoted by Reuters sees a larger risk premium but no material disruption to flows through Hormuz. Goldman Sachs expects freight costs to stay high until the conflict ends and estimates Gulf oil exports at above 80% of pre-war levels in November.",
+    "why": "The market is pricing risk rather than lost barrels: Gulf exports still run at more than four fifths of pre-war levels, so the premium can fade quickly if attacks slow, while freight costs stay sticky.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-slips-but-middle-east-tanker-attacks-reboot-risk-premium-5094046"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Set-for-5-Weekly-Gain-as-Iran-Escalates-Tanker-Attacks.html"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/shipping-costs-to-stay-elevated-until-mideast-conflict-ends-goldman-sachs-says-5094139"
+     }
+    ]
+   },
+   {
+    "title": "Micron beats forecasts but falls after hours, cooling a record chip rally",
+    "markets": [
+     "equities"
+    ],
+    "lead": "Micron reported fiscal first-quarter revenue of $63.61 billion against $62.16 billion expected and adjusted earnings of $39.93 a share against $38.44; its shares fell about 6% after the close and Nasdaq futures lost 0.9%.",
+    "body": "Guidance of $66.5 to $69.5 billion for the next quarter came in only slightly above consensus, after the stock had gained about 200% this year, according to Yahoo Finance. Earlier on Thursday the S&P 500 rose 3.2%, its second-best day of 2026, the Nasdaq 4.1% and the Dow 2.2%, led by chipmakers after Anthropic said it was in talks to borrow about $17 billion to buy Nvidia chips, according to Barchart. The US 10-year yield rose 7.4 basis points to 4.977%.",
+    "why": "Memory prices and AI chip demand drive part of the demand story for copper and power, and a stock that falls on a beat shows how much is already priced in.",
+    "sources": [
+     {
+      "name": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/article/micron-stock-falls-despite-handily-topping-estimates-amid-high-expectations-212103405.html"
+     },
+     {
+      "name": "Barchart via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stocks-settle-sharply-higher-chipmakers-213322968.html"
+     },
+     {
+      "name": "Reuters via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rise-us-tech-015018982.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold heads for a second weekly loss as markets bet on a January Fed hike",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold fell 0.6% to $3,671.90 an ounce early on Friday and silver 1.7% to $42.68, with the dollar index at 105.97.",
+    "body": "Investing.com attributes the drop to bets on further Fed tightening: the CME FedWatch tool shows an 84% probability of a rate increase in January, after weekly jobless claims fell to their lowest in more than 57 years and Cleveland Fed President Beth Hammack said she expects more hikes. On Thursday gold had risen about 1% as the dollar eased from a 21-month high, according to Kitco.",
+    "why": "Rising real rates are the main headwind for bullion, so next week's PCE inflation data is the key test for gold.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-gains-as-dollar-rally-stalls-tech-stocks-revive-risk-appetite-5094025"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated"
+     }
+    ]
+   },
+   {
+    "title": "Bank of Japan raises its rate to 1.5%, the highest in 31 years",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The Bank of Japan raised its overnight rate by 25 basis points to 1.5% by a 7-2 vote, effective December 21, and said it will continue to raise rates.",
+    "body": "Two board members, Toichiro Asada and Ayano Sato, wanted to wait. The bank cites the Middle East, AI and exchange rates as the main risks; core inflation reached 2.6% in November, the highest in a year. After the decision the yen stood at 161.06 per dollar, the 10-year JGB yield rose 4.7 basis points to 2.707% and the Nikkei gained 1.17%, according to CNBC. The move follows the ECB hike to a 2.75% deposit rate and the Bank of England hold at 4% on Thursday.",
+    "why": "Higher oil prices are pushing major central banks to tighten together, and a weak yen near 160 raises the cost of imported energy for one of the world's largest LNG buyers.",
+    "sources": [
+     {
+      "name": "Bank of Japan",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"
+     }
+    ]
+   },
+   {
+    "title": "EU adopts a 22nd Russia sanctions package as Russian refineries run at half capacity",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "The EU added 74 vessels to its shadow fleet list, bringing it to 735, and banned maritime services for tankers insured in Russia; Russian refinery runs averaged 3.3 million barrels a day in the first half of December.",
+    "body": "The package also targets the Moscow and Omsk refineries, bans imports of products refined abroad from Russian fuel oil or vacuum gas oil, and extends sanctions to December 2029, according to Oilprice, citing the European Council. Reuters sources quoted by Oilprice say about 10 of Russia's 35 major refineries have stopped after Ukrainian drone strikes, causing gasoline and diesel shortages at home.",
+    "why": "Fewer Russian refined products and tighter shipping rules support diesel cracks in Europe, while more Russian crude goes to sea instead of local refineries.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/EU-Targets-735-Shadow-Fleet-Vessels-in-New-Russia-Sanctions-Package.html"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Refineries-Run-at-Half-Capacity-as-Fuel-Shortages-Deepen.html"
+     }
+    ]
+   },
+   {
+    "title": "Soybeans lead gains in Chicago grain futures",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "January soybeans rose 17.5 cents to $12.595 a bushel on Thursday (about +1.4%), March corn 3.75 cents to $4.415 and March wheat 6.25 cents to $5.525.",
+    "body": "Soybean oil gained 194 points to 57.92 cents while soybean meal slipped 70 cents to $332.80, according to Brownfield's closing report. January crude settled up $3.17 at $81.51 on the same day.",
+    "why": "Soybean oil tracks crude through biofuel demand, so the oil rally feeds into the oilseed complex.",
+    "sources": [
+     {
+      "name": "Brownfield",
+      "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-17-2026/"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-17",
   "date": "2026-12-17",
   "note": "Veille 2026-12-17, brief du matin",
