@@ -1,5 +1,131 @@
 [
  {
+  "id": "2026-12-19",
+  "date": "2026-12-19",
+  "note": "Veille 2026-12-19, brief du matin",
+  "stories": [
+   {
+    "title": "Brent ends its best week since September; Houthis claim strikes on Saudi refineries",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent settled at $90.02 a barrel on Friday (+0.4%) and WTI at $81.25 (-0.3%), leaving Brent more than 6% higher on the week, its strongest weekly gain since September.",
+    "body": "The weekly rally followed Iranian strikes on at least eight tankers in 24 hours, the most in a single day since the war began, according to Reuters. On Friday evening the Houthis claimed attacks on refineries in Riyadh and Jazan, two power stations and the Hawiyah gas plant; Saudi Arabia confirmed only a strike on a Jazan power distribution station and reported no damage to the refineries or the gas plant. JPMorgan noted that Middle East crude keeps flowing despite the attacks.",
+    "why": "The risk premium came back fast, from a four-month low of $82.61 to $90 in a week, and the attacks now reach the Saudi bypass route via the East-West pipeline and Yanbu, whose tankers still have to cross Bab el-Mandeb.",
+    "sources": [
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-slips-but-middle-east-tanker-attacks-reboot-risk-premium-5094046"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-steady-after-twoday-rally-as-iran-tanker-attacks-threaten-supply-5094053"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold slips as the dollar posts an eighth straight weekly gain",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold fell 0.99% to $3,656.90 an ounce on Friday, about 2% lower on the week, and silver lost 1.18% to $42.77, while the dollar index ended at 106.28, a 21-month high.",
+    "body": "Kitco attributes the drop to the dollar rebound and expectations of more Fed rate increases: fed funds futures price about 58 basis points of tightening in 2027. New York Fed President John Williams said further hikes would likely be needed. Bank of America's December fund manager survey named long dollar the most crowded trade since January 2023.",
+    "why": "A strong dollar and a hiking Fed raise the cost of holding non-yielding gold; next week's November PCE inflation data is the next test for both.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-gains-as-dollar-rally-stalls-tech-stocks-revive-risk-appetite-5094025"
+     }
+    ]
+   },
+   {
+    "title": "Wall Street ends a strong week despite Micron",
+    "markets": [
+     "equities"
+    ],
+    "lead": "The S&P 500 closed Friday at 7,301.33 (+1.46%) and the Nasdaq at 24,888.18 (+1.92%), for weekly gains of 3.33% and 5.51%.",
+    "body": "Over three sessions the S&P 500 rose 5.9% and the Nasdaq 7.7%, their biggest three-day gains since April 2025, according to Reuters. Wedbush said beaten-down stocks outside AI were bouncing. Micron fell 6.2% after warning about export controls and weak China demand, and Nike lost 6.7%. Friday also saw a record options expiry, about $8.3 trillion according to Asym Research, and the VIX closed at 17.39.",
+    "why": "Equities rallied while the dollar and long-term yields stayed near their highs, a mix that leaves risk assets sensitive to next week's inflation data.",
+    "sources": [
+     {
+      "name": "Reuters via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/equities-climb-broad-rally-micron-200040019.html"
+     }
+    ]
+   },
+   {
+    "title": "Asian refiners seek escape clauses in 2027 Gulf crude contracts",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Chinese and Indian refiners are still negotiating 2027 term contracts with Middle East producers two weeks before the new year and want the right to cancel without penalty if the conflict escalates.",
+    "body": "According to Reuters, China's crude imports from the Middle East are expected to fall below 4 million barrels a day in 2026, the lowest since 2018, and Indian purchases from the region fell 13.6% between January and November. Saudi Arabia and Asian buyers also disagree on whether this year's spot purchases count toward 2026 term volumes, and some producers want compensation for undelivered barrels.",
+    "why": "Term contracts are the backbone of Gulf crude sales to Asia; looser commitments would push more volume to the spot market and make Gulf flows less predictable in 2027.",
+    "sources": [
+     {
+      "name": "Oilprice (Reuters)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/China-and-India-Want-Escape-Clauses-in-2027-Gulf-Oil-Contracts.html"
+     }
+    ]
+   },
+   {
+    "title": "US Senate passes farm bill with year-round E15",
+    "markets": [
+     "agriculture",
+     "energy"
+    ],
+    "lead": "The Senate approved the five-year farm bill by 88 votes to 9, allowing year-round sales of E15 gasoline (15% ethanol); the bill now goes to President Trump.",
+    "body": "The National Corn Growers Association estimates that moving US gasoline from 10% to 15% ethanol could add up to 1.4 billion bushels of corn demand, against a 2026 harvest of 15.9 billion bushels. Uptake will be slow: E15 is sold at about 5,500 of roughly 150,000 US stations and pumps need upgrades. March corn closed at $4.4125, down 0.25 cent, and January soybeans at $12.7125, up 11.75 cents.",
+    "why": "Year-round E15 is a structural support for US corn demand, but its effect on prices depends on how fast retailers invest in new equipment.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-biofuels-industry-scores-major-win-as-senate-passes-farm-bill-with-yearround-e15-5095414"
+     },
+     {
+      "name": "Brownfield",
+      "url": "https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-18-2026/"
+     }
+    ]
+   },
+   {
+    "title": "Iran's gas shortage cuts power to industry",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Iranian households, businesses and small industry used 574 million cubic metres of gas in 24 hours, out of national production of 787 million, the National Iranian Gas Company said.",
+    "body": "Some industrial parks lose power for up to three days a week because power plants lack gas, according to Reuters. March attacks on South Pars processing plants removed about 230 million cubic metres a day of capacity; FGE NexantECA says about half has been restored and expects the rest only by late 2028. Iran is burning more diesel and fuel oil to compensate.",
+    "why": "A gas-starved Iran burns more liquid fuels at home and may cut gas reinjection into oil fields, which could weigh on its future crude output.",
+    "sources": [
+     {
+      "name": "Oilprice (Reuters)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Factories-Lose-Power-as-Gas-Shortages-Worsen.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-18",
   "date": "2026-12-18",
   "note": "Veille 2026-12-18, brief du matin",
