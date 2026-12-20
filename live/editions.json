@@ -1,5 +1,68 @@
 [
  {
+  "id": "2026-12-20",
+  "date": "2026-12-20",
+  "note": "Veille 2026-12-20, brief du matin",
+  "stories": [
+   {
+    "title": "Iran says more tankers burned in Hormuz as traffic stays 80% below pre-war levels",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Iran's Revolutionary Guards said on Saturday that more oil tankers exploded and caught fire while transferring crude between ships in the Strait of Hormuz. UKMTO counted 174 transits and 12 incidents in the seven days to December 16, with traffic about 80% below pre-war levels.",
+    "body": "Iranian state media put the number of burning tankers at four, a claim Reuters could not verify; a Gulf News live report cited two, both abandoned. According to an AFP review quoted by Gulf News, attacks have averaged about one a day since October, against one every three days before. Washington announced new sanctions on Iran's petroleum and petrochemical trade on Friday, and eight foreign ministers meeting in Berlin called for free navigation through Hormuz and Bab el-Mandeb.",
+    "why": "Targeting ship-to-ship transfers hits the main way sanctioned and rerouted crude moves at sea, keeping the risk premium in place as markets reopen after Brent's best week since September.",
+    "sources": [
+     {
+      "name": "Gulf News",
+      "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
+     },
+     {
+      "name": "Reuters via The Irish Times",
+      "url": "https://irishtimes.com/world/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says"
+     }
+    ]
+   },
+   {
+    "title": "Houthis threaten Saudi Red Sea ports after coalition strikes on Ras Isa",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Yemen's Houthis told workers and shipping companies to leave Saudi Red Sea ports on Saturday, after the Saudi-led coalition struck the Houthi-held port of Ras Isa and acted against three vessels it accused of smuggling.",
+    "body": "The coalition said the three ships entered Yemeni waters without permits and bypassed the UN inspection mechanism; Gulf News reported it also hit storage tanks and floating facilities at Ras Isa. Traffic through Bab el-Mandeb is 23% below its level before the Houthi blockade announced on July 22, and Saudi air defences said they downed a drone and a cruise missile aimed at the Riyadh region.",
+    "why": "Saudi Red Sea terminals such as Yanbu are the outlet of the East-West pipeline, the kingdom's only route around Hormuz; a threat to them touches the backup route for Saudi crude.",
+    "sources": [
+     {
+      "name": "Reuters via The Irish Times",
+      "url": "https://irishtimes.com/world/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says"
+     },
+     {
+      "name": "Gulf News",
+      "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
+     }
+    ]
+   },
+   {
+    "title": "Ukraine says it struck Russia's Ilsky refinery for the second time in a month",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Ukraine's military said it hit the Ilsky refinery in Russia's Krasnodar region on Saturday, a plant with a design capacity of more than 6 million tonnes of crude a year that makes gasoline and diesel.",
+    "body": "Krasnodar authorities only confirmed a fire at an unnamed enterprise in the Seversky district, where Ilsky is located. The refinery was already hit on November 18. Russia's defence ministry said it destroyed 180 Ukrainian drones overnight over southern Russia, Crimea and the Black and Azov seas.",
+    "why": "Repeated strikes on southern Russian refineries weigh on Russia's diesel exports through the Black Sea, a factor for European gasoil prices.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/three-injured-fire-breaks-out-at-enterprise-in-drone-attacks-on-southern-russia-authorities-say-5096341"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-19",
   "date": "2026-12-19",
   "note": "Veille 2026-12-19, brief du matin",

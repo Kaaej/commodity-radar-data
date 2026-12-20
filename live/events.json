@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-12-19-crude-hormuz-sts-tanker-fires",
+  "date": "2026-12-19",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Iran says more tankers caught fire during ship-to-ship transfers in Hormuz",
+  "move": "Hormuz traffic about 80% below pre-war levels (UKMTO)",
+  "source": "Gulf News",
+  "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300",
+  "note": "Veille 2026-12-20",
+  "edition": "2026-12-20",
+  "story": 0
+ },
+ {
+  "id": "2026-12-19-crude-houthis-threaten-saudi-red-sea-ports",
+  "date": "2026-12-19",
+  "commodity": "crude",
+  "place": "682",
+  "title": "Houthis threaten Saudi Red Sea ports after coalition strikes on Ras Isa",
+  "move": "Bab el-Mandeb traffic 23% below pre-blockade levels",
+  "source": "Reuters via The Irish Times",
+  "url": "https://irishtimes.com/world/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says",
+  "note": "Veille 2026-12-20",
+  "edition": "2026-12-20",
+  "story": 1
+ },
+ {
+  "id": "2026-12-19-diesel-ilsky-refinery-strike",
+  "date": "2026-12-19",
+  "commodity": "diesel",
+  "place": "643",
+  "title": "Ukraine says it hit Russia's Ilsky refinery in Krasnodar again",
+  "move": "Capacity over 6 million tonnes a year",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/three-injured-fire-breaks-out-at-enterprise-in-drone-attacks-on-southern-russia-authorities-say-5096341",
+  "note": "Veille 2026-12-20",
+  "edition": "2026-12-20",
+  "story": 2
+ },
+ {
   "id": "2026-12-18-crude-eight-tankers-weekly-gain",
   "date": "2026-12-18",
   "commodity": "crude",
