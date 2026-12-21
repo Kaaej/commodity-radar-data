@@ -1,5 +1,52 @@
 [
  {
+  "id": "2027-02-04-ecb",
+  "date": "2027-02-04",
+  "time": "",
+  "region": "EA",
+  "type": "cb",
+  "event": "ECB monetary policy decision (February)",
+  "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+  "previous": "2.75% (deposit rate)"
+ },
+ {
+  "id": "2027-02-04-gb-boe",
+  "date": "2027-02-04",
+  "time": "",
+  "region": "GB",
+  "type": "cb",
+  "event": "Bank of England MPC decision (February)",
+  "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+  "previous": "4.00%"
+ },
+ {
+  "id": "2027-02-03-eia-wpsr",
+  "date": "2027-02-03",
+  "time": "16:30",
+  "region": "US",
+  "type": "energy",
+  "event": "EIA weekly petroleum stocks",
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2027-02-01-jp-boj-opinions",
+  "date": "2027-02-01",
+  "time": "00:50",
+  "region": "JP",
+  "type": "cb",
+  "event": "Bank of Japan summary of opinions (January 21-22 meeting)",
+  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+ },
+ {
+  "id": "2027-01-29-ea-gdp-flash",
+  "date": "2027-01-29",
+  "time": "",
+  "region": "EA",
+  "type": "data",
+  "event": "GDP Q4 2026 (preliminary flash)",
+  "url": "https://ec.europa.eu/eurostat/documents/24987/6642470/QNA_release_calendar.pdf"
+ },
+ {
   "id": "2027-01-28-us-gdp-pce",
   "date": "2027-01-28",
   "time": "14:30",
@@ -25,6 +72,15 @@
   "type": "cb",
   "event": "Fed decision (January 26-27 meeting)",
   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ },
+ {
+  "id": "2027-01-27-jp-boj-minutes",
+  "date": "2027-01-27",
+  "time": "00:50",
+  "region": "JP",
+  "type": "cb",
+  "event": "Bank of Japan minutes (December 17-18 meeting)",
+  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
  },
  {
   "id": "2027-01-22-jp-boj",
@@ -88,6 +144,15 @@
   "type": "energy",
   "event": "EIA Short-Term Energy Outlook (January)",
   "url": "https://www.eia.gov/outlooks/steo/release_schedule.php"
+ },
+ {
+  "id": "2027-01-12-us-wasde",
+  "date": "2027-01-12",
+  "time": "18:00",
+  "region": "US",
+  "type": "agri",
+  "event": "USDA WASDE report (January)",
+  "url": "https://www.usda.gov/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report"
  },
  {
   "id": "2027-01-08-us-nfp",
@@ -163,6 +228,24 @@
   "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
  },
  {
+  "id": "2026-12-28-jp-boj-opinions",
+  "date": "2026-12-28",
+  "time": "00:50",
+  "region": "JP",
+  "type": "cb",
+  "event": "Bank of Japan summary of opinions (December 17-18 meeting)",
+  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+ },
+ {
+  "id": "2026-12-27-cn-industrial-profits",
+  "date": "2026-12-27",
+  "time": "02:30",
+  "region": "CN",
+  "type": "data",
+  "event": "Industrial profits (November)",
+  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html"
+ },
+ {
   "id": "2026-12-23-us-gdp-pce",
   "date": "2026-12-23",
   "time": "14:30",
@@ -179,6 +262,15 @@
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
   "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+ },
+ {
+  "id": "2026-12-23-jp-boj-minutes",
+  "date": "2026-12-23",
+  "time": "00:50",
+  "region": "JP",
+  "type": "cb",
+  "event": "Bank of Japan minutes (October 29-30 meeting)",
+  "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
  },
  {
   "id": "2026-12-18-jp-boj",

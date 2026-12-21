@@ -1,5 +1,114 @@
 [
  {
+  "id": "2026-12-21",
+  "date": "2026-12-21",
+  "note": "Veille 2026-12-21, brief du matin",
+  "stories": [
+   {
+    "title": "Two more ships struck in Hormuz as Brent holds above $90",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "A bulk carrier and a tanker were hit by projectiles in the Strait of Hormuz, the UK maritime agency UKMTO said on Monday. Brent rose 0.6% to $90.53 a barrel in early Asian trading and February WTI gained 0.6% to $81.19.",
+    "body": "Both ships caught fire; the tanker's blaze has been put out. Reuters links the price rise to Houthi attacks on Saudi energy facilities and the recent run of tanker attacks. UKMTO counted more than 100 US-facilitated transits over 72 hours, and US Secretary of State Marco Rubio said Washington is no closer to ending the war. Saudi-led forces also reported a Houthi drone attack on a gas company in Jeddah.",
+    "why": "The price reaction is small because crude is still moving. The market is paying for uncertainty over deliveries, not for barrels already lost, so a confirmed supply outage would be a different kind of shock.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-rise-on-supply-worries-stoked-by-middle-east-attacks-5097399"
+     },
+     {
+      "name": "Reuters via SRN News",
+      "url": "https://srnnews.com/bulk-carrier-struck-by-projectile-in-strait-of-hormuz-ukmto-says/"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+     }
+    ]
+   },
+   {
+    "title": "European gas drops as LNG cargoes keep arriving",
+    "markets": [
+     "lng",
+     "energy"
+    ],
+    "lead": "The Dutch TTF benchmark fell about 4.6% on Monday to around €68.4 per MWh, near its lowest in three and a half months, according to Trading Economics.",
+    "body": "Record LNG arrivals, mainly from the United States, and weak Asian demand are pushing prices down, Trading Economics says. EU storage was only 56% full on December 20. Attacks on ships in the Strait of Hormuz still threaten Gulf exports.",
+    "why": "Cheap spot gas hides a thin cushion: if winter ends with depleted storage, Europe will have to buy heavily in spring and summer.",
+    "sources": [
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/eu-natural-gas"
+     }
+    ]
+   },
+   {
+    "title": "China ships gallium to the US for the first time since 2023",
+    "markets": [
+     "metals",
+     "geopolitics"
+    ],
+    "lead": "China exported 505 kg of gallium to the United States in November, the first shipment since June 2023, customs data released on Sunday show.",
+    "body": "Total gallium exports reached 7.509 tonnes, up 783% from October and the highest month since December 2025. Beijing introduced export controls in August 2023 and announced an effective ban on US shipments in December 2024. Reuters had reported that Chinese authorities cleared the first US cargo around the Trump-Xi meeting in Shenzhen in November.",
+    "why": "The volume is tiny, but gallium is used in chips and defence electronics, so the shipment is a concrete sign that the export truce is being applied.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/china-records-first-shipment-of-gallium-to-the-us-since-2023-5096944"
+     }
+    ]
+   },
+   {
+    "title": "Lenders toughen terms on OpenAI's chip-backed debt",
+    "markets": [
+     "macro",
+     "equities"
+    ],
+    "lead": "Lenders have asked OpenAI for financing contracts as short as three years, against a usual five, the Financial Times reports, citing people familiar with the talks.",
+    "body": "The concern is whether OpenAI can meet its commitments: it is on course to lose around $45bn this year, held about $130bn in cash at the end of September and plans to spend $600bn through 2030. Some lenders also want the debt fully repaid by the time the chip lease ends. OpenAI declined to comment. Chip-backed deals across the industry now exceed $230bn.",
+    "why": "Debt is paying for a growing share of data centres. Tighter credit for a leading buyer could slow the build-out, and with it demand for chips, power and copper.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f"
+     }
+    ]
+   },
+   {
+    "title": "Soybeans reach a ten-week high on Brazilian weather",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Soybeans rose about 1.4% on Monday to around $12.89 a bushel, a fourth straight gain and the highest in ten weeks, according to Trading Economics.",
+    "body": "Trading Economics cites dry forecasts for northeast Brazil, storms in the south and a USDA-confirmed sale of 232,000 tonnes of soybean meal to the Philippines. Expectations of a large South American harvest are limiting the rise.",
+    "why": "Brazil's crop is in its key weather window, so forecasts can move prices quickly even when global supply looks ample.",
+    "sources": [
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/soybeans"
+     }
+    ]
+   },
+   {
+    "title": "China keeps lending rates unchanged for a 19th month",
+    "markets": [
+     "macro"
+    ],
+    "lead": "China left its one-year loan prime rate at 3.00% and the five-year rate at 3.50% on Monday, as all 26 participants in a Reuters poll expected.",
+    "body": "Tightening by other major central banks limits Beijing's room to ease, Reuters reports. Citi sees a possible cut as early as around the Lunar New Year, while Barclays expects 10 basis points of policy rate cuts and a 50 basis point cut in bank reserve requirements in 2027.",
+    "why": "China is the largest buyer of most industrial commodities. With no new easing, support for metals demand depends more on the fiscal plans for 2027.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/economy-news/china-holds-lending-benchmarks-in-december-for-19th-successive-month-5097391"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-20",
   "date": "2026-12-20",
   "note": "Veille 2026-12-20, brief du matin",

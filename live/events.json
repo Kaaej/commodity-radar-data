@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-12-21-crude-hormuz-two-ships-struck",
+  "date": "2026-12-21",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Bulk carrier and tanker struck by projectiles in the Strait of Hormuz",
+  "move": "Brent $90.53 (+0.6%)",
+  "source": "Reuters via SRN News",
+  "url": "https://srnnews.com/bulk-carrier-struck-by-projectile-in-strait-of-hormuz-ukmto-says/",
+  "note": "Veille 2026-12-21",
+  "edition": "2026-12-21",
+  "story": 0
+ },
+ {
+  "id": "2026-12-21-gas-ttf-record-lng-arrivals",
+  "date": "2026-12-21",
+  "commodity": "gas",
+  "place": "world",
+  "title": "European gas falls on record LNG arrivals and weak Asian demand",
+  "move": "TTF about €68.4/MWh (-4.6%)",
+  "source": "Trading Economics",
+  "url": "https://tradingeconomics.com/commodity/eu-natural-gas",
+  "note": "Veille 2026-12-21",
+  "edition": "2026-12-21",
+  "story": 1
+ },
+ {
+  "id": "2026-12-21-soy-brazil-dry-ten-week-high",
+  "date": "2026-12-21",
+  "commodity": "soy",
+  "place": "076",
+  "title": "Soybeans hit a ten-week high on dry forecasts for northeast Brazil",
+  "move": "Soybeans about $12.89/bu (+1.4%)",
+  "source": "Trading Economics",
+  "url": "https://tradingeconomics.com/commodity/soybeans",
+  "note": "Veille 2026-12-21",
+  "edition": "2026-12-21",
+  "story": 4
+ },
+ {
   "id": "2026-12-19-crude-hormuz-sts-tanker-fires",
   "date": "2026-12-19",
   "commodity": "crude",
