@@ -1,5 +1,149 @@
 [
  {
+  "id": "2026-12-22",
+  "date": "2026-12-22",
+  "note": "Veille 2026-12-22, brief du matin",
+  "stories": [
+   {
+    "title": "Saudi exports hit an eight-month high as Brent eases near $90",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Brent slipped to about $90.39 a barrel and WTI to about $81.43 early on Tuesday, after Brent settled 0.7% higher on Monday. Saudi Arabia exported 6.27 million barrels per day of crude in October, up 16.5% from September and the highest in eight months.",
+    "body": "Oilprice links the dip to the JODI data, which also show Saudi output back at 10.56 million bpd from 8.37 million in September. StoneX points to the restart of the East-West pipeline, which bypasses Hormuz to the Red Sea, and to Chinese buying. Monday's gain came from attacks on shipping and a Houthi strike near the Saudi port of Jazan, capped by expectations of a 2027 surplus, according to Investing.com.",
+    "why": "The market is weighing two opposite forces: attacks on Gulf shipping routes and Saudi barrels returning through the bypass pipeline. Higher Saudi flows help explain why Brent holds near $90 rather than spiking.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-holds-gains-as-middle-east-shipping-attacks-fuel-supply-concerns-5099297"
+     }
+    ]
+   },
+   {
+    "title": "Los Bronces crisis deepens for Anglo American in Chile",
+    "markets": [
+     "metals",
+     "equities"
+    ],
+    "lead": "Anglo American confirmed a 10-day court-ordered halt at its Los Bronces copper mine after spills from its cathode plant contaminated rivers that supply Santiago. Its shares fell almost 3% on Monday morning.",
+    "body": "Six drinking water plants serving Santiago have been shut as a precaution. Chile's environmental regulator, which had asked for a 30-day halt, has filed three charges that could lead to fines or the loss of the mine's environmental permit, and prosecutors have opened a criminal case. Los Bronces produced about 164,600 tonnes of copper in 2025, more than a fifth of Anglo's output.",
+    "why": "Ten days of lost output is small, but a permit loss would remove a large mine from a copper market already short of supply after strikes, weather and accidents.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/621d9e30-1398-4878-bb28-896f7359279a"
+     }
+    ]
+   },
+   {
+    "title": "US House passes chip export controls; Asian chip stocks fall",
+    "markets": [
+     "equities",
+     "geopolitics"
+    ],
+    "lead": "The US House voted 331-0 on Monday for the chip export-control package the Senate passed on Sunday, sending it to President Trump. In Asia on Tuesday, SK Hynix fell 5.17%, Samsung 3.34%, Tokyo Electron 2.83% and TSMC 2.28%.",
+    "body": "The legislation gives Congress power over advanced chip exports, requires tracking of chips sold abroad and pushes US allies to restrict sales and servicing of advanced chipmaking tools in China, including ASML's immersion lithography machines. CNBC, citing Mirae Asset, links the Asian sell-off to those restrictions on allied equipment makers. The White House did not say whether Trump will sign.",
+    "why": "The bill reaches beyond US firms to Dutch and Japanese equipment makers, which weigh heavily in European and Asian equity benchmarks.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold slips on a firmer dollar and Fed hike worries",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold fell 0.36% to $3,605.93 an ounce early on Tuesday, while the dollar index rose 0.06% to 106.24. Gold is down about 16% this year.",
+    "body": "Investing.com attributes the drop to a firmer dollar and worries about further Fed hikes, fed by higher oil prices. Natixis' US chief economist Christopher Hodge told Kitco the Fed would prefer to wait into the first quarter, but markets and data could force a January hike; he sees no more than two. US PCE inflation data is due on Wednesday.",
+    "why": "With 10-year Treasury yields above 5%, non-yielding gold is losing out to bonds. The PCE print will shape expectations for a January move.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-losses-as-rising-oil-prices-fuel-inflation-fed-rate-hike-concern-5099265"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-21/federal-reserve-wants-wait-markets-and-data-could-force-january-hike"
+     }
+    ]
+   },
+   {
+    "title": "ExxonMobil wins Brazil's first Bacalhau cargo since the shutdown",
+    "markets": [
+     "energy"
+    ],
+    "lead": "Brazil's state oil seller PPSA awarded a 1-million-barrel Bacalhau cargo to ExxonMobil, loading on January 28-29. Prio won two of four Buzios lots, PetroChina and TotalEnergies one each, loading in early February.",
+    "body": "Bids are priced against Dated Brent. The 220,000 bpd Bacalhau field has been offline since November 18 after an incident on its production vessel, and operator Equinor has not announced a restart.",
+    "why": "The award signals when state barrels from Bacalhau are expected back on the market, a useful marker for Atlantic Basin crude supply.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Wins-Brazils-First-Bacalhau-Cargo-Since-Shutdown.html"
+     }
+    ]
+   },
+   {
+    "title": "US sets a 100% tariff on anthracite coal imports",
+    "markets": [
+     "energy",
+     "metals"
+    ],
+    "lead": "President Trump imposed a 100% tariff on anthracite coal imports from January 11, 2027, on national security grounds. The US imported 215,000 tonnes worth $43 million in 2025, mostly from Peru.",
+    "body": "The tariff follows a Commerce Department Section 232 investigation tied to steelmaking supply. It is capped at 15% for Japan, South Korea, Taiwan, Switzerland and the EU, and at 10% for the UK. Reuters says the immediate impact is likely small.",
+    "why": "Volumes are tiny, but it adds coal to the list of materials targeted under Section 232 trade measures.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/trump-imposes-100-tariff-on-us-anthracite-coal-imports-5098985"
+     }
+    ]
+   },
+   {
+    "title": "Australia sees LNG export earnings topping gold",
+    "markets": [
+     "lng"
+    ],
+    "lead": "Australia forecasts LNG export earnings rising by a third to A$76 billion in 2026-27, ahead of gold at A$67 billion and second only to iron ore.",
+    "body": "The government's Resources and Energy Quarterly ties the jump to high LNG prices during the Iran war. It expects earnings to slide to about A$42 billion by 2030-31 in real terms, assuming Middle East supply normalises in 2027.",
+    "why": "It shows how much the Gulf disruption has lifted revenue for the main alternative LNG suppliers to Asia.",
+    "sources": [
+     {
+      "name": "Australian government via Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Australias-Gas-Earnings-to-Top-Gold-Exports-as-LNG-Prices-Soar.html"
+     }
+    ]
+   },
+   {
+    "title": "Corn eases in early trading",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Corn futures fell 0.59% to 446.12 cents a bushel on Tuesday morning.",
+    "body": "Recent support came from record US ethanol output in the week to December 11 and a 500,000-tonne sale to Mexico reported by the USDA.",
+    "why": "Corn sits near recent ranges ahead of the January WASDE, which will give final figures for the US harvest.",
+    "sources": [
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/corn"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-21",
   "date": "2026-12-21",
   "note": "Veille 2026-12-21, brief du matin",
