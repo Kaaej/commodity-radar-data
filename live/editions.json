@@ -1,5 +1,139 @@
 [
  {
+  "id": "2026-12-23",
+  "date": "2026-12-23",
+  "note": "Veille 2026-12-23, brief du matin",
+  "stories": [
+   {
+    "title": "Brent jumps 3.6% to $93.90 as tanker attacks spread off Iraq and the UAE",
+    "markets": [
+     "energy",
+     "geopolitics",
+     "macro"
+    ],
+    "lead": "Brent settled Tuesday at $93.90 (+3.6%) and WTI at $84.34 (+3.3%). At least four ships were hit this week off Iraq and the UAE, including a tanker at Basra port and an LNG carrier near Khor Fakkan.",
+    "body": "The attacks, now reaching Iraq's main crude outlet at Basra, kept a risk premium in prices. The rally pushed the US 10-year yield back above 5% and weighed on gold. Early Wednesday Brent gave back about 1% to $92.94 after President Trump said he had no immediate plan to strike Iran, a day after meeting Israel's new prime minister Gadi Eisenkot with Iran on the agenda.",
+    "why": "Attacks inside the Gulf now threaten the export routes of a second large OPEC producer, while the inflation effect of higher crude feeds straight into Fed hike bets.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-22/gold-and-silver-prices-decline-third-straight-session-investors-brace-key"
+     },
+     {
+      "name": "The National",
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/middle-east/trump-israels-eisenkot-meet-first-time-with-iran-gaza-agenda-2026-12-22/"
+     }
+    ]
+   },
+   {
+    "title": "Gold and silver fall for a third straight session before US PCE data",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold ended Tuesday at $3,595.50 (-0.61%) and silver at $41.35 (-1.48%). Gold held near $3,597 early Wednesday, with the dollar index up 0.2% at 106.34.",
+    "body": "Expectations of further Fed hikes and the oil rally's inflation risk weighed on bullion, with the US 10-year yield above 5%. Selling linked to the slide in AI stocks added pressure, even though gold ETFs took in about 9 tonnes in December.",
+    "why": "Gold is trading on real yields rather than as a haven: higher oil prices lift rate expectations and push bullion lower.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-22/gold-and-silver-prices-decline-third-straight-session-investors-brace-key"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-near-recent-lows-as-oil-surge-fuels-inflation-fed-rate-concerns-5101887"
+     }
+    ]
+   },
+   {
+    "title": "API reports large US builds in crude, gasoline and distillate stocks",
+    "markets": [
+     "energy"
+    ],
+    "lead": "US crude stocks rose 2.48 million barrels in the week to December 18 according to the API, with gasoline up 4.06 million and distillates up 3.80 million barrels.",
+    "body": "Cushing stocks rose 1.7 million barrels and the Strategic Petroleum Reserve fell 3.7 million to 259.4 million barrels. The unexpected crude build, a firm dollar and Trump's comments on Iran pulled Brent down about 1% to $92.94 early Wednesday. Official EIA data are due at 16:30 Paris time.",
+    "why": "Large product builds before the holidays point to soft US fuel demand and offset part of the Gulf risk premium.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Petroleum-Inventories-See-Big-Gains.html"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-5101838"
+     }
+    ]
+   },
+   {
+    "title": "US consumer confidence drops to 92.2, far below forecasts",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The Conference Board index fell 10.2 points to 92.2 in December, against a consensus of 101.6, with expectations down to 73.8.",
+    "body": "November was revised to 102.4 and the present situation index fell to 119.9. Gold climbed back above $3,600 after the release. Markets still price a high chance of a 25 bp Fed hike in January ahead of the November PCE data due on Wednesday.",
+    "why": "Weakening households and sticky inflation pull the Fed in opposite directions just before a key inflation print.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922"
+     },
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+     }
+    ]
+   },
+   {
+    "title": "Wheat slips as IKAR raises its Russian export forecast to 40.5 Mt",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Euronext March milling wheat fell 0.95% to EUR234.50 a tonne on Tuesday and Chicago wheat lost 1.9%.",
+    "body": "Consultancy IKAR raised its forecast for Russian wheat exports in 2026/27 to 40.5 million tonnes from 36.5 million. EU soft wheat exports reached 13.28 million tonnes by December 20, up 7% on a year earlier.",
+    "why": "Black Sea supply sets the world wheat price, so a higher Russian export outlook weighs on both Paris and Chicago.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/european-wheat-slips-as-black-sea-export-outlook-improves-93CH-5100835"
+     }
+    ]
+   },
+   {
+    "title": "LNG tanker hit near Khor Fakkan; European gas edges up from lows",
+    "markets": [
+     "lng",
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Dutch TTF gas rose 1.27% to EUR70.99/MWh on Wednesday after attacks on LNG carriers near Hormuz, still close to a four-month low.",
+    "body": "An LNG tanker was hit 7 nautical miles from Khor Fakkan and the fire was put out. Record LNG arrivals, mostly from the US, and mild weather have slowed storage withdrawals; EU storage stood at 55.2% on December 22. Gazprom also started output at the Kharasavey field, planned at 17 bcm in 2027, ahead of the EU ban on Russian LNG from January 1, 2027.",
+    "why": "Ample US LNG is cushioning Europe against Gulf shipping risk, keeping the price reaction small.",
+    "sources": [
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/eu-natural-gas"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Russia-Launches-Production-at-Giant-Arctic-Gas-Field.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-22",
   "date": "2026-12-22",
   "note": "Veille 2026-12-22, brief du matin",

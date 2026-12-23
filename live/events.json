@@ -1,5 +1,18 @@
 [
  {
+  "id": "2026-12-23-lng-tanker-hit-khor-fakkan",
+  "date": "2026-12-23",
+  "commodity": "lng",
+  "place": "784",
+  "title": "LNG tanker hit off Khor Fakkan; European gas edges up from four-month lows",
+  "move": "TTF EUR70.99/MWh (+1.27%)",
+  "source": "Trading Economics",
+  "url": "https://tradingeconomics.com/commodity/eu-natural-gas",
+  "note": "Veille 2026-12-23",
+  "edition": "2026-12-23",
+  "story": 5
+ },
+ {
   "id": "2026-12-22-crude-saudi-exports-eight-month-high",
   "date": "2026-12-22",
   "commodity": "crude",
@@ -37,6 +50,58 @@
   "note": "Veille 2026-12-22",
   "edition": "2026-12-22",
   "story": 7
+ },
+ {
+  "id": "2026-12-23-crude-gulf-tanker-attacks-brent-93",
+  "date": "2026-12-22",
+  "commodity": "crude",
+  "place": "368",
+  "title": "Brent jumps above $93 as tanker attacks spread off Iraq and the UAE",
+  "move": "Brent $93.90 (+3.6%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526",
+  "note": "Veille 2026-12-23",
+  "edition": "2026-12-23",
+  "story": 0
+ },
+ {
+  "id": "2026-12-23-gold-third-losing-session",
+  "date": "2026-12-22",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold and silver fall for a third session ahead of US PCE data",
+  "move": "Spot gold $3,595.50 (-0.61%)",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-12-22/gold-and-silver-prices-decline-third-straight-session-investors-brace-key",
+  "note": "Veille 2026-12-23",
+  "edition": "2026-12-23",
+  "story": 1
+ },
+ {
+  "id": "2026-12-23-crude-api-stock-builds",
+  "date": "2026-12-22",
+  "commodity": "crude",
+  "place": "840",
+  "title": "API reports large US builds in crude, gasoline and distillate stocks",
+  "move": "Crude +2.48M bbl (API)",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Petroleum-Inventories-See-Big-Gains.html",
+  "note": "Veille 2026-12-23",
+  "edition": "2026-12-23",
+  "story": 2
+ },
+ {
+  "id": "2026-12-23-wheat-russia-export-forecast-raised",
+  "date": "2026-12-22",
+  "commodity": "wheat",
+  "place": "643",
+  "title": "Wheat slips as IKAR raises its Russian export forecast",
+  "move": "Euronext March EUR234.50/t (-0.95%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/european-wheat-slips-as-black-sea-export-outlook-improves-93CH-5100835",
+  "note": "Veille 2026-12-23",
+  "edition": "2026-12-23",
+  "story": 4
  },
  {
   "id": "2026-12-21-crude-hormuz-two-ships-struck",
