@@ -1,5 +1,31 @@
 [
  {
+  "id": "2026-12-24-crude-brent-below-90-hormuz-flows",
+  "date": "2026-12-24",
+  "commodity": "crude",
+  "place": "368",
+  "title": "Brent slips below $90 as Gulf flows hold up despite tanker attacks near Basra",
+  "move": "Brent $89.57 (-1.2%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-holds-losses-as-traders-weigh-middle-east-risks-against-resilient-supply-5103605",
+  "note": "Veille 2026-12-24",
+  "edition": "2026-12-24",
+  "story": 0
+ },
+ {
+  "id": "2026-12-24-gold-rebound-hike-bets",
+  "date": "2026-12-24",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold edges up while markets price a January Fed hike",
+  "move": "Gold $3,632.06/oz (+0.2%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-prices-mixed-as-us-spending-data-fed-rate-outlook-keep-investors-cautious-5103650",
+  "note": "Veille 2026-12-24",
+  "edition": "2026-12-24",
+  "story": 2
+ },
+ {
   "id": "2026-12-23-lng-tanker-hit-khor-fakkan",
   "date": "2026-12-23",
   "commodity": "lng",
@@ -10,6 +36,32 @@
   "url": "https://tradingeconomics.com/commodity/eu-natural-gas",
   "note": "Veille 2026-12-23",
   "edition": "2026-12-23",
+  "story": 5
+ },
+ {
+  "id": "2026-12-24-crude-russia-revenue-six-year-low",
+  "date": "2026-12-23",
+  "commodity": "crude",
+  "place": "643",
+  "title": "Russia's oil and gas revenue heads for its lowest level since 2020",
+  "move": "7.94 trillion roubles in 2026 (-6%)",
+  "source": "Oilprice (Reuters calculations)",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Oil-Revenue-Heads-for-Six-Year-Low-Despite-Price-Surge.html",
+  "note": "Veille 2026-12-24",
+  "edition": "2026-12-24",
+  "story": 4
+ },
+ {
+  "id": "2026-12-24-corn-farm-bill-e15-exports",
+  "date": "2026-12-23",
+  "commodity": "corn",
+  "place": "840",
+  "title": "US farm bill signed with year-round E15 as corn export inspections slow",
+  "move": "Corn export inspections 984,184 t (-9.6% w/w)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/trump-to-sign-first-farm-bill-since-2018-at-maralago-5102098",
+  "note": "Veille 2026-12-24",
+  "edition": "2026-12-24",
   "story": 5
  },
  {

@@ -252,7 +252,8 @@
   "region": "US",
   "type": "data",
   "event": "GDP Q3 (third estimate) and PCE (November)",
-  "url": "https://www.bea.gov/news/schedule"
+  "url": "https://www.bea.gov/news/schedule",
+  "actual": "GDP +4.3% ann.; core PCE +0.2% m/m, 3.4% y/y"
  },
  {
   "id": "2026-12-23-eia-wpsr",
@@ -261,7 +262,8 @@
   "region": "US",
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
-  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+  "actual": "Crude +0.8M bbl"
  },
  {
   "id": "2026-12-23-jp-boj-minutes",

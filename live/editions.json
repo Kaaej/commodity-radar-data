@@ -1,5 +1,132 @@
 [
  {
+  "id": "2026-12-24",
+  "date": "2026-12-24",
+  "note": "Veille 2026-12-24, brief du matin",
+  "stories": [
+   {
+    "title": "Brent drops below $90 as Gulf exports hold up despite tanker attacks",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent settled Wednesday at $90.65 (-3.5%) and WTI at $81.29 (-3.6%), then Brent slipped another 1.2% to $89.57 early Thursday, with WTI at $80.63 (-0.8%).",
+    "body": "Reuters links the slide to a US assessment that Hormuz shipments remain robust and to Donald Trump saying he has no immediate plan to strike Iran, even after three tankers were hit by drones near Basra on Wednesday. US crude stocks rose by 828,000 barrels in the week to December 18 against an expected draw of about 900,000, according to the EIA. Goldman Sachs estimates Gulf exports near 22 million barrels a day in mid-December thanks to dark transits and Saudi Red Sea loadings, despite at least 13 vessels hit in the week of December 14 to 20. DBS gives a 50% probability to a frozen conflict with Brent at $85 to $95, and 25% to an escalation above $110.",
+    "why": "The market is pricing barrels that actually arrive rather than ships that are hit, so the risk premium fades as long as flows keep moving.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-holds-losses-as-traders-weigh-middle-east-risks-against-resilient-supply-5103605"
+     },
+     {
+      "name": "Oilprice (Goldman Sachs)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Middle-East-Oil-Exports-Hold-Up-Despite-Hormuz-Slowdown.html"
+     },
+     {
+      "name": "Oilprice (DBS)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Oil-Blockade-Could-Reignite-the-War-DBS-Warns.html"
+     }
+    ]
+   },
+   {
+    "title": "US jobless claims stay at 181,000, keeping a January Fed hike near 85%",
+    "markets": [
+     "macro"
+    ],
+    "lead": "Initial claims held at 181,000 in the week to December 19, below the 190,000 expected, and continuing claims fell to 1.652 million (1.695 million expected).",
+    "body": "Kitco reports spot gold slipped 0.47% to $3,582.03 right after the release on better than expected labour data. The US 10-year yield holds near 5.02% and markets price an 85% chance of a 25 bp hike in January, up from 82.7%, after November core PCE rose to 3.4% year on year, according to Trading Economics. The BEA confirmed third quarter GDP growth at a 4.3% annual rate.",
+    "why": "A labour market this tight removes the Fed's main reason to pause, which keeps long yields above 5% and weighs on non-yielding assets.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-23/spot-gold-3582oz-after-us-weekly-jobless-claims-hold-181k"
+     },
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+     },
+     {
+      "name": "BEA",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+     }
+    ]
+   },
+   {
+    "title": "Gold edges up to $3,632 but stays on course for its weakest year since 2013",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold rose 0.2% to $3,632.06 an ounce early Thursday after dipping below $3,610, while the dollar index eased 0.1% to 106.23.",
+    "body": "Silver gained 0.2% to $42.17 and platinum 1% to $1,367.95. Reuters describes investors as cautious after solid November consumer spending and with further Fed hikes expected, as war-related inflation keeps central banks tight.",
+    "why": "Real rates, not inflation itself, are driving gold this year, so each data point that supports a Fed hike caps any rebound.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-mixed-as-us-spending-data-fed-rate-outlook-keep-investors-cautious-5103650"
+     }
+    ]
+   },
+   {
+    "title": "US and China extend their trade truce by six months to July 10",
+    "markets": [
+     "geopolitics",
+     "macro",
+     "metals",
+     "agriculture"
+    ],
+    "lead": "The Busan agreement, which caps tariffs and keeps Chinese critical minerals flowing to the US, was due to expire on January 10 and now runs to July 10, 2027.",
+    "body": "Scott Bessent and Jamieson Greer announced the extension on Wednesday and China's commerce ministry confirmed it on Thursday. Washington says the new chip export bill played no role, but Beijing is weighing wider rare earth export curbs if Donald Trump signs it, and he has not said whether he will. Trading Economics notes the extension limited downward pressure on US Treasury yields.",
+    "why": "The truce underpins Chinese purchases of US farm goods and the flow of critical minerals, so its extension removes a January cliff while the chip dispute remains the main risk.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/"
+     },
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+     }
+    ]
+   },
+   {
+    "title": "Russia's oil and gas revenue falls to a six-year low despite a 50% Brent rally",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Oil and gas revenue is set at 7.94 trillion roubles (about $96 billion) for 2026, down 6% from 2025 and nearly 1 trillion roubles below budget, according to Reuters calculations.",
+    "body": "Crude output is forecast to fall 3% to 494 million tonnes, a 17-year low, while subsidies paid to refiners to cap pump prices reach a record 2.24 trillion roubles, up from 882 billion in 2025, after Ukrainian drone strikes on refineries. The crude price used for Russian taxes rose 29% to $71.94 a barrel.",
+    "why": "Lower volumes and record fuel subsidies show how sanctions and refinery strikes cut into a producer's take even when benchmark prices soar.",
+    "sources": [
+     {
+      "name": "Oilprice (Reuters calculations)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Oil-Revenue-Heads-for-Six-Year-Low-Despite-Price-Surge.html"
+     }
+    ]
+   },
+   {
+    "title": "Trump signs the first US farm bill since 2018 as corn exports slow",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "The roughly $1.4 trillion package sets farm policy through fiscal 2031 and allows year-round sales of E15 gasoline, while US corn export inspections fell 9.6% week on week to 984,184 tonnes.",
+    "body": "The bill passed the House 376-43 and the Senate 88-9, and the USDA expects farm income to fall nearly 15% after inflation, with diesel and fertiliser costs squeezing margins. Corn inspections in the week to December 17 were 43.7% lower than a year earlier and 2026/27 shipments trail last year by 27.6%, according to Trading Economics.",
+    "why": "Year-round E15 adds a durable source of ethanol demand for corn just as export demand is lagging.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/trump-to-sign-first-farm-bill-since-2018-at-maralago-5102098"
+     },
+     {
+      "name": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/corn"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-23",
   "date": "2026-12-23",
   "note": "Veille 2026-12-23, brief du matin",
