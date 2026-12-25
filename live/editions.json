@@ -1,5 +1,111 @@
 [
  {
+  "id": "2026-12-25",
+  "date": "2026-12-25",
+  "note": "Veille 2026-12-25, brief du matin",
+  "stories": [
+   {
+    "title": "Japan approves a record 151.7 trillion yen budget while capping new bond issuance",
+    "markets": [
+     "macro"
+    ],
+    "lead": "Prime Minister Sanae Takaichi's cabinet approved a record 151.7 trillion yen budget (about $937 billion) for fiscal 2027, nearly 30 trillion yen above this year's initial plan, with new bond issuance capped at 39.5 trillion yen.",
+    "body": "The cap relies on tax revenue projected at a record 99.8 trillion yen, up from an estimated 94.1 trillion this year, driven by inflation, corporate profits and stock market gains, even with a two-year cut in the consumption tax on food from April. Daiwa Securities economist Koji Hamada calls the revenue projection optimistic, and rising prices and interest rates are set to lift debt service and social security costs over time.",
+    "why": "Keeping borrowing near 40 trillion yen keeps the supply of Japanese government bonds predictable for now, but a budget that leans on inflation leaves long-end yields exposed if growth or tax receipts disappoint.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/japans-cabinet-approves-record-budget-raising-sustainability-questions-2026-12-25/"
+     }
+    ]
+   },
+   {
+    "title": "Gold and silver rise as the dollar eases on Christmas Eve",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold ended Thursday at $3,635.80 (+0.30%) and silver at $42.50 (+1.23%), with the dollar index near 106.1.",
+    "body": "Kitco and Reuters both tie the gains to a softer dollar. Reuters also reports platinum up 2.1% and palladium up 1.2%. Gold is still heading for its weakest year since 2013, as markets price about an 85% chance of a quarter-point Fed hike in January after core PCE inflation reached 3.4% year on year in November.",
+    "why": "Precious metals are trading the dollar day to day, while expected Fed hikes cap the rebound in gold.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-prices-mixed-as-us-spending-data-fed-rate-outlook-keep-investors-cautious-5103650"
+     }
+    ]
+   },
+   {
+    "title": "Wall Street rises into Christmas on the US-China truce extension",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "The Dow gained 0.86% to 50,539.15, the S&P 500 0.71% to 7,430.93 and the Nasdaq 0.63% to 25,187.15 in Thursday's shortened session, with the 10-year Treasury yield near 5.03%.",
+    "body": "Kitco links the gains to the six-month extension of the US-China trade truce. Markets still price about an 85% chance of a Fed rate hike in January after November core PCE inflation came in at 3.4% year on year. US markets are closed on Friday and reopen on Monday, December 28.",
+    "why": "Stocks are climbing with 10-year yields above 5% and a hike largely priced in, a bet that growth holds up despite tighter policy.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+     }
+    ]
+   },
+   {
+    "title": "Trump says he will sign the AI chip export bill; China threatens countermeasures",
+    "markets": [
+     "geopolitics",
+     "equities",
+     "metals"
+    ],
+    "lead": "Donald Trump said on Thursday he would sign the bill tightening exports of advanced AI chips and chipmaking equipment to China, which passed both chambers of Congress unanimously; he faces a January 1, 2027 deadline.",
+    "body": "The bill requires chip tracking to fight smuggling, gives Congress more say over advanced chip exports and presses US allies such as Japan and the Netherlands to restrict equipment sales to China. The Chinese embassy warned of resolute countermeasures, and Reuters reported on Wednesday that Beijing was weighing broad rare earth export curbs, including a possible ban. AMD, Broadcom and ASML are cited among the companies most exposed.",
+    "why": "It is the first test of the trade truce extended a day earlier, and a Chinese response on rare earths would hit critical minerals supply chains.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+     }
+    ]
+   },
+   {
+    "title": "Brent steadies near $91 as Iran fears ease, on course for a large annual gain",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent settled Thursday at $90.80 (+0.17%) and WTI at $80.93 (-0.44%), after falling more than 3% on Wednesday; Brent is up about 48% this year and WTI about 40%.",
+    "body": "Reuters says the geopolitical risk premium is unwinding after Donald Trump ruled out immediate military action against Iran, with Gulf exports nearly back to pre-war levels. Energy Aspects still sees supply risks from Houthi attacks on Saudi energy sites and strikes on ships near Hormuz.",
+    "why": "Prices are tracking barrels that keep flowing rather than individual attacks, so the premium stays low as long as exports hold.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-drop-as-supply-fears-recede-after-trump-rules-out-immediate-iran-action-5103601"
+     }
+    ]
+   },
+   {
+    "title": "Russia extends duty-free grain exports into early 2027",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "Euronext March milling wheat edged up 0.1% to EUR 236.75 per tonne as Russia extended duty-free exports of wheat, corn and barley into the first quarter of 2027.",
+    "body": "The waiver aims to support Russian farmers while Black Sea trade is disrupted by drone and missile attacks. Trading was quiet before Christmas. Pakistan closed a tender for 500,000 tonnes of wheat, with a lowest offer of $325.77 per tonne CFR.",
+    "why": "Duty-free Russian grain keeps more supply on the export market, which tends to cap prices for European wheat.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/euronext-wheat-edges-up-as-russia-extends-grain-export-duty-waiver-93CH-5103865"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-24",
   "date": "2026-12-24",
   "note": "Veille 2026-12-24, brief du matin",
