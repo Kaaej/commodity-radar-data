@@ -1,5 +1,63 @@
 [
  {
+  "id": "2026-12-26",
+  "date": "2026-12-26",
+  "note": "Veille 2026-12-26, brief du matin",
+  "stories": [
+   {
+    "title": "Iraqi militia claims attack on US base in Kuwait",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Kataib Hezbollah, an Iran-backed Iraqi militia, said it attacked a US base in Kuwait on December 24. Kuwait said the drones aimed at it were launched from Iraqi territory.",
+    "body": "The group called the attack a response to US action in Iraq. Axios, cited by Reuters, reported a US strike in southern Iraq on December 21 that killed four Iranians; Reuters could not confirm it and the Pentagon declined to comment. The militia is defying an Iraqi government deadline to leave Jurf al-Sakhar and disarm. No damage was reported, and markets stay shut until Monday.",
+    "why": "An Iraqi front adds to the Hormuz risk: a wider role for Iraq in the conflict would put its southern oil exports through Basra in the line of fire.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iranbacked-iraq-militia-says-it-attacked-us-base-in-kuwait-5104115"
+     }
+    ]
+   },
+   {
+    "title": "Missiles hit Kyiv as the 48-hour Christmas truce ends",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "The first of three holiday truces in the Russia-Ukraine war ended at 21:01 GMT on December 25, and Kyiv's mayor reported a missile attack just over an hour later.",
+    "body": "The US military said both sides had halted major long-range strikes during the pause. Moscow accused Ukraine of 3,210 violations in 24 hours, while Kyiv reported 101 combat clashes. Two more truces are planned, from December 31 to January 2 and from January 6 to 8; the Kremlin rejected a proposal to extend the first one to January 8.",
+    "why": "Long-range strikes are the ones that hit Russian refineries; each pause and restart shifts the outlook for Russian fuel output and diesel supply.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-2026-12-25/"
+     }
+    ]
+   },
+   {
+    "title": "Finland: downed object was likely a Russian cruise missile",
+    "markets": [
+     "geopolitics"
+    ],
+    "lead": "Finland said the object its fighter jets shot down over the centre of the country on December 23 was highly likely a Russian cruise missile.",
+    "body": "The object entered from Russia, and Finland opened an investigation into a suspected airspace violation. It is the first aerial target shot down over Finnish territory since 1944, according to several reports.",
+    "why": "A Russian missile over a NATO member is a new step in the security risks on Europe's north-eastern flank.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/business/aerospace-defense/finlands-president-says-object-shot-down-finland-was-russian-cruise-missile-2026-12-25/"
+     },
+     {
+      "name": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-25",
   "date": "2026-12-25",
   "note": "Veille 2026-12-25, brief du matin",
