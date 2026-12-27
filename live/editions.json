@@ -1,5 +1,110 @@
 [
  {
+  "id": "2026-12-27",
+  "date": "2026-12-27",
+  "note": "Veille 2026-12-27, brief du matin",
+  "stories": [
+   {
+    "title": "Iraq puts its forces on highest alert after militia threat near US embassy",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Iraq placed its security and military forces on highest alert on Saturday, December 26, after Kataib Hezbollah told residents near the US embassy in Baghdad to move at least 250 metres away.",
+    "body": "The Iran-backed militia also threatened business partners of Prime Minister Ali al-Zaidi, giving depositors three days to withdraw money from a bank it links to him. The interior minister deployed forces across Baghdad. Two Iraqi security officials put the militias at about 50,000 fighters. The group had claimed an attack on a US base in Kuwait on December 24; Iran's foreign minister urged calm. Markets stay shut until Monday.",
+    "why": "A confrontation between the Iraqi state and Iran-backed militias, next to the Hormuz risk, would threaten southern Iraqi oil exports through Basra and lift the risk premium in crude.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-5104146"
+     }
+    ]
+   },
+   {
+    "title": "Russian LNG tankers race to reach EU ports before the January 1 ban",
+    "markets": [
+     "lng",
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Two tankers that recently left Russia's Yamal LNG plant may be the last cargoes to reach the EU before its ban on seaborne Russian LNG starts on January 1. Yamal shipped 18 cargoes in December so far, against 19 a year earlier.",
+    "body": "Russia is Europe's second-largest LNG supplier, and EU gas stocks are low. One vessel shows a January 3 arrival with no named destination, which points to a non-EU port such as Turkey. The UK also tightens its ban on insuring and servicing Russian LNG on January 1. A shortage of ice-class tankers and longer voyages to Asia could keep some volumes off the market for weeks.",
+    "why": "The ban removes a large supplier from a tight European gas market just as winter draws on stocks, a direct risk for TTF prices in January.",
+    "sources": [
+     {
+      "name": "Bloomberg via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/russian-lng-tankers-race-to-reach-eu-ports-ahead-of-jan-1-ban-bloomberg-reports-5104159"
+     }
+    ]
+   },
+   {
+    "title": "Global real house prices fall for a record 16th quarter",
+    "markets": [
+     "macro"
+    ],
+    "lead": "Inflation-adjusted house prices worldwide fell 1.5% year on year in the second quarter, the steepest drop since 2023, according to Bank for International Settlements data. It is the 16th quarter of annual decline in a row, the longest since BIS records began in 2008.",
+    "body": "China and the US drive the fall, along with Canada and Indonesia; those four, the UK and Australia all saw further real declines in the third quarter. Higher borrowing costs and inflation are weighing on affordability, and one economist quoted expects another 12 months of pressure.",
+    "why": "Housing is the main channel through which high long-term rates slow growth, so a longer slump feeds expectations for central banks and bond markets.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/0ab543a7-7afb-4aa5-b743-95408def1759"
+     }
+    ]
+   },
+   {
+    "title": "China's industrial profit growth slows to 4.9% in November",
+    "markets": [
+     "macro",
+     "metals"
+    ],
+    "lead": "Profits at China's larger industrial firms rose 4.9% year on year in November, down from 20.1% in October. Over January to November they were up 14.8%, against 16% through October.",
+    "body": "Mining profits rose 38.3% and manufacturing 16.4%, while utilities fell 17.6%, according to National Bureau of Statistics figures reported by Xinhua. Electronics doubled its profits and added 10 points to overall growth; carmakers fell 28.5% and cement and glass makers 44.5%.",
+    "why": "Outside electronics, the slowdown points to softer Chinese demand for construction materials and industrial metals going into 2027.",
+    "sources": [
+     {
+      "name": "Xinhua via China Daily",
+      "url": "https://www.chinadaily.com.cn/a/202612/27/WS6b307088e4b03ebf851a494b.html"
+     },
+     {
+      "name": "Startup Fortune",
+      "url": "https://startupfortune.com/chinas-profit-growth-slows-sharply-as-ai-hardware-makers-double-earnings/"
+     }
+    ]
+   },
+   {
+    "title": "China heads for a record $298bn in income tax after crackdown on the wealthy",
+    "markets": [
+     "macro"
+    ],
+    "lead": "China is set to collect about 2 trillion yuan ($298bn) in individual income tax in 2026, a record. Collections reached nearly 1.8 trillion yuan in the first 11 months, up 22%, and jumped 90% in October.",
+    "body": "The October surge came as taxpayers met a government deadline to pay overdue tax on offshore trusts. Beijing has widened enforcement to capital gains, property, crypto and other assets to support central revenues hit by the property slump and lower land sales.",
+    "why": "Stronger tax collection shows the fiscal strain behind Beijing's support for local governments, a constraint on how far China can stimulate demand.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/9e6def1b-13f7-42bb-899a-a4dd7c20beda"
+     }
+    ]
+   },
+   {
+    "title": "Seven killed in strike on a school in Yemen's Taiz",
+    "markets": [
+     "geopolitics"
+    ],
+    "lead": "Seven displaced civilians sheltering in a school in the Yemeni city of Taiz were killed in a strike on Saturday, December 26, according to two medical sources.",
+    "body": "The strike came amid escalating fighting between the Iran-aligned Houthis and the Saudi-backed government. The sources did not say who carried it out.",
+    "why": "Renewed fighting in Yemen keeps the Red Sea and Bab el-Mandeb shipping route under watch, alongside the Hormuz risk.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say-5104148"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-26",
   "date": "2026-12-26",
   "note": "Veille 2026-12-26, brief du matin",
