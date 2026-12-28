@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-28-crude-hormuz-mines-iran-talks",
+  "date": "2026-12-28",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "US offers Iran direct talks as Iran reports four tankers ablaze after hitting mines near Hormuz",
+  "move": "Brent $90.67 (-0.14%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions-5104234",
+  "note": "Veille 2026-12-28",
+  "edition": "2026-12-28",
+  "story": 0
+ },
+ {
+  "id": "2026-12-28-gold-fed-hike-bets",
+  "date": "2026-12-28",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold slips for a third week as markets price a January Fed hike",
+  "move": "Spot gold $3,602.04 (-1%)",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/2026/12/28/gold-price-today-metals-federal-reserve.html",
+  "note": "Veille 2026-12-28",
+  "edition": "2026-12-28",
+  "story": 1
+ },
+ {
+  "id": "2026-12-28-soy-grains-slide",
+  "date": "2026-12-28",
+  "commodity": "soy",
+  "place": "840",
+  "title": "US grain futures slide in early Monday trade",
+  "move": "Soybeans 1,248.25 c/bu (-2.2%), KC wheat -2.0%, corn -1.3%",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/commodities/",
+  "note": "Veille 2026-12-28",
+  "edition": "2026-12-28",
+  "story": 4
+ },
+ {
+  "id": "2026-12-28-semis-us-export-bill-law",
+  "date": "2026-12-27",
+  "commodity": "semis",
+  "place": "840",
+  "title": "Trump lets the chip export-control bill become law without his signature",
+  "move": "Kospi -2%, Nasdaq futures -0.6%",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+  "note": "Veille 2026-12-28",
+  "edition": "2026-12-28",
+  "story": 2
+ },
+ {
   "id": "2026-12-27-lng-russia-eu-ban-race",
   "date": "2026-12-26",
   "commodity": "lng",
