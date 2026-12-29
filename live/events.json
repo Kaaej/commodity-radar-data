@@ -1,5 +1,57 @@
 [
  {
+  "id": "2026-12-29-crude-oman-tanker-attacks",
+  "date": "2026-12-29",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Two more tankers hit off Oman as Iran rules out talks",
+  "move": "Brent $91.21 (+1.2%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-edges-up-as-hormuz-attacks-stoke-supply-concern-5105689",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 0
+ },
+ {
+  "id": "2026-12-29-gold-rebound-stanchart-4500",
+  "date": "2026-12-29",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold rebounds as Standard Chartered sees $4,500 average in Q1 2027",
+  "move": "Spot gold $3,614.90 (+0.6%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-amid-geopolitical-risks-but-fed-hike-bets-cap-upside-5105690",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 1
+ },
+ {
+  "id": "2026-12-29-soy-china-state-buying",
+  "date": "2026-12-29",
+  "commodity": "soy",
+  "place": "156",
+  "title": "Chinese state buyers book over 700,000 t of US soybeans",
+  "move": "Up to 11 cargoes; CBOT soy -1.78% Monday",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/exclusivechinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill-5105760",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 2
+ },
+ {
+  "id": "2026-12-29-semis-asia-chip-rebound",
+  "date": "2026-12-29",
+  "commodity": "semis",
+  "place": "410",
+  "title": "Asian chip stocks rebound after Monday's US tech losses",
+  "move": "Kospi +1.89%, SK Hynix +2.65%",
+  "source": "CNBC",
+  "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 4
+ },
+ {
   "id": "2026-12-28-crude-hormuz-mines-iran-talks",
   "date": "2026-12-28",
   "commodity": "crude",
@@ -37,6 +89,45 @@
   "note": "Veille 2026-12-28",
   "edition": "2026-12-28",
   "story": 4
+ },
+ {
+  "id": "2026-12-29-gas-ttf-four-month-low",
+  "date": "2026-12-28",
+  "commodity": "gas",
+  "place": "276",
+  "title": "European gas near a four-month low while EU storage sits far below normal",
+  "move": "TTF EUR 64.85/MWh; EU storage 54.8%",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Near-Four-Month-Low-as-Stock-Draws-Slow.html",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 3
+ },
+ {
+  "id": "2026-12-29-crude-us-gulf-exports-slump",
+  "date": "2026-12-28",
+  "commodity": "crude",
+  "place": "840",
+  "title": "US Gulf Coast crude exports slump as freight costs drive away Asian buyers",
+  "move": "Exports just over 3M b/d (-1M+ b/d); goods deficit $162.7bn",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Goods-Trade-Deficit-Hits-Record-as-Gulf-Coast-Crude-Exports-Slump.html",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 5
+ },
+ {
+  "id": "2026-12-29-gas-trans-saharan-pipeline",
+  "date": "2026-12-28",
+  "commodity": "gas",
+  "place": "566",
+  "title": "Nigeria and Algeria push ahead with the Trans-Saharan gas pipeline",
+  "move": "$13bn, up to 30 bcm/yr",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-and-Algeria-Advance-13-Billion-Trans-Saharan-Gas-Pipeline.html",
+  "note": "Veille 2026-12-29",
+  "edition": "2026-12-29",
+  "story": 6
  },
  {
   "id": "2026-12-28-semis-us-export-bill-law",

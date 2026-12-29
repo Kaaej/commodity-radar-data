@@ -1,5 +1,134 @@
 [
  {
+  "id": "2026-12-29",
+  "date": "2026-12-29",
+  "note": "Veille 2026-12-29, brief du matin",
+  "stories": [
+   {
+    "title": "Tanker attacks off Oman lift Brent back above $91",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Brent rose $1.06 (1.2%) to $91.21 a barrel by 04:59 GMT on Tuesday and WTI gained $1 (1.25%) to $80.90, after Brent settled 0.7% lower at $90.15 on Monday.",
+    "body": "The rebound followed fresh attacks on shipping: UKMTO reported two tankers struck off Oman on Monday, and US forces destroyed an Iranian sea drone suspected of laying mines. At least nine vessels have been attacked in the Gulf, the Strait of Hormuz and the Gulf of Oman since December 24. Tehran said it will not negotiate unless sanctions and the US naval blockade are lifted, and the US strike on Cuba gave crude only a brief lift. Brent is up nearly 50% this year.",
+    "why": "With diplomacy stalled, the geopolitical risk premium is being set by attacks on the world's main oil chokepoint rather than by talks, which keeps prices sensitive to every shipping incident.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-edges-up-as-hormuz-attacks-stoke-supply-concern-5105689"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Fresh-Tanker-Attacks-Rock-the-Strait-of-Hormuz.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold edges up as Standard Chartered calls for $4,500 in early 2027",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold rose 0.6% to $3,614.90 an ounce by 06:04 GMT after a 1.3% drop on Monday, while silver gained 1.4% to $42.49 and platinum 2.7% to $1,421.76.",
+    "body": "Geopolitical risks supported bullion, but CME FedWatch pricing of an 83% chance of a January Fed hike capped gains. Gold is heading for an annual fall of more than 16%, its steepest since 2013. Standard Chartered expects an average of $4,500 in the first quarter of 2027, and attributes this year's slide to a strong dollar, two Fed hikes and forced selling. The Fed's December minutes are due on Wednesday.",
+    "why": "Gold is trading against real rates in the short run, while large banks still bet on central bank buying, so the Fed minutes are the next test for the metal.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-edges-higher-amid-geopolitical-risks-but-fed-hike-bets-cap-upside-5105690"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027"
+     }
+    ]
+   },
+   {
+    "title": "China buys US soybeans despite the chip export bill",
+    "markets": [
+     "agriculture",
+     "geopolitics"
+    ],
+    "lead": "Chinese state buyers booked up to 11 cargoes, more than 700,000 tonnes, of US soybeans for January to April shipment, according to three traders cited by Reuters.",
+    "body": "The purchases came after Chicago soybean futures fell 1.78% on Monday on fears that Beijing could retaliate against the new US curbs on AI chip exports by cutting farm imports; futures edged higher on Tuesday. China is close to meeting its 25 million tonne commitment for the 2026/27 season, with 2.5 to 3 million tonnes left before these deals.",
+    "why": "Soybean flows are the clearest gauge of the US-China trade truce, and this buying suggests Beijing is keeping farm trade apart from the chip dispute for now.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/exclusivechinese-state-buyers-snap-up-us-soybeans-despite-concerns-about-ai-chip-bill-5105760"
+     }
+    ]
+   },
+   {
+    "title": "European gas near four-month low as storage lags",
+    "markets": [
+     "energy",
+     "lng"
+    ],
+    "lead": "The TTF front-month traded at EUR 64.85 per MWh early Monday, up 1.5% on the day but near its lowest level since mid-August, while EU gas storage stood at 54.8% on December 27.",
+    "body": "Record spot cargoes of US LNG and milder weather in northwest Europe have slowed storage withdrawals and weighed on prices. EU storage is about 20 points below its five-year average, and Germany is at 45.4%. Timera Energy expects stocks to fall below 15 bcm by the end of March, leaving little cover for a late cold spell. The EU ban on Russian LNG takes full effect on January 1.",
+    "why": "Low prices with low inventories leave European gas exposed to a sharp rebound if the second half of winter turns cold.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Near-Four-Month-Low-as-Stock-Draws-Slow.html"
+     }
+    ]
+   },
+   {
+    "title": "Asian chip stocks rebound after Wall Street dip",
+    "markets": [
+     "equities"
+    ],
+    "lead": "In early Tuesday trade the Nikkei 225 rose 0.95%, the Kospi 1.89% and the Hang Seng 0.91%, with SK Hynix up 2.65% and Advantest 2.37%.",
+    "body": "On Monday the S&P 500 fell 0.2% to 7,418.97 and the Nasdaq Composite 0.4% to 25,090.63, as several big tech stocks fell and travel shares dropped after the US strikes on Cuba. President Trump said he would let the chip export control bill become law without his signature. S&P 500 futures were little changed early Tuesday.",
+    "why": "Chip stocks remain the market's main channel for the US-China dispute over export controls, which is now also testing farm trade and rare earths.",
+    "sources": [
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+     },
+     {
+      "name": "AP via WTOP",
+      "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-28-2026/"
+     }
+    ]
+   },
+   {
+    "title": "Record US goods deficit as Gulf Coast crude exports slump",
+    "markets": [
+     "macro",
+     "energy"
+    ],
+    "lead": "The US goods trade deficit widened by $13 billion to a record $162.7 billion in November, and Gulf Coast crude exports fell by more than 1 million barrels per day to just over 3 million.",
+    "body": "Exports fell $6.6 billion and imports rose $6.5 billion, according to the Census advance estimate released on Monday. High tanker rates drove Asian buyers away from US crude: RBN Energy counted 20 tankers bound for Asia-Pacific between November 1 and 27, against 56 in October. US LNG exports, by contrast, reached a record 12 million tonnes in November, 77% of it to Europe. The full trade report is due on January 7.",
+    "why": "Freight costs from the Hormuz crisis are reshaping physical crude flows, and a record deficit will weigh on fourth-quarter US growth estimates.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Goods-Trade-Deficit-Hits-Record-as-Gulf-Coast-Crude-Exports-Slump.html"
+     }
+    ]
+   },
+   {
+    "title": "Nigeria and Algeria advance the $13bn Trans-Saharan gas pipeline",
+    "markets": [
+     "energy"
+    ],
+    "lead": "NNPC and Sonatrach are pushing early construction of the 4,128 km pipeline, which could carry up to 30 bcm a year, with a final investment decision expected in 2027.",
+    "body": "The line would run from Nigeria through Niger to Algeria; work in Niger could start in early 2027, and Sonatrach has begun the Algerian section. Sonatrach and NNPC hold 90% of the project and Niger's Sonidep 10%. The project is presented as a possible new supply route to Europe as the EU phases out Russian LNG.",
+    "why": "A new pipeline route from West Africa would add another source of non-Russian gas for Europe, but it remains years away from first flows.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-and-Algeria-Advance-13-Billion-Trans-Saharan-Gas-Pipeline.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-28",
   "date": "2026-12-28",
   "note": "Veille 2026-12-28, brief du matin",
