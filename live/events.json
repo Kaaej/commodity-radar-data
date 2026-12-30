@@ -1,5 +1,18 @@
 [
  {
+  "id": "2026-12-30-crude-houthi-saudi-api-build",
+  "date": "2026-12-30",
+  "commodity": "crude",
+  "place": "682",
+  "title": "Oil slips on big US stock build despite Houthi strikes on Saudi energy sites",
+  "move": "Brent $88.35 (-1.1%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-prices-dip-despite-fresh-houthi-strikes-on-saudi-energy-facilities-5107009",
+  "note": "Veille 2026-12-30",
+  "edition": "2026-12-30",
+  "story": 0
+ },
+ {
   "id": "2026-12-29-crude-oman-tanker-attacks",
   "date": "2026-12-29",
   "commodity": "crude",
@@ -49,6 +62,45 @@
   "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html",
   "note": "Veille 2026-12-29",
   "edition": "2026-12-29",
+  "story": 4
+ },
+ {
+  "id": "2026-12-30-gold-five-week-low",
+  "date": "2026-12-29",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold falls to a five-week low as the dollar hits its 2026 high",
+  "move": "Gold $3,542.20 (-1.41%)",
+  "source": "Kitco",
+  "url": "https://www.kitco.com/news/article/2026-12-29/gold-falls-toward-3540-silver-surrenders-gains-us-dollar-strengthens",
+  "note": "Veille 2026-12-30",
+  "edition": "2026-12-30",
+  "story": 1
+ },
+ {
+  "id": "2026-12-30-wheat-euronext-weak-euro",
+  "date": "2026-12-29",
+  "commodity": "wheat",
+  "place": "250",
+  "title": "Euronext wheat climbs as the euro hits a 21-month low",
+  "move": "Euronext March wheat EUR 237.75/t (+1.5%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/euronext-wheat-rises-as-euro-hits-21month-low-vs-dollar-93CH-5106395",
+  "note": "Veille 2026-12-30",
+  "edition": "2026-12-30",
+  "story": 3
+ },
+ {
+  "id": "2026-12-30-crude-urals-record-discount",
+  "date": "2026-12-29",
+  "commodity": "crude",
+  "place": "643",
+  "title": "Urals discount to Brent widest since April 2023",
+  "move": "Urals at $12.85 below Brent",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html",
+  "note": "Veille 2026-12-30",
+  "edition": "2026-12-30",
   "story": 4
  },
  {

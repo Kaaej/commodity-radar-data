@@ -1,5 +1,126 @@
 [
  {
+  "id": "2026-12-30",
+  "date": "2026-12-30",
+  "note": "Veille 2026-12-30, brief du matin",
+  "stories": [
+   {
+    "title": "Oil slips on a big US stock build as Houthis target Saudi energy sites",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "Brent fell $1.02 (1.1%) to $88.35 a barrel by 04:20 GMT on Wednesday and WTI lost 85 cents (1.1%) to $78.08, after the American Petroleum Institute reported an 8.5 million barrel rise in US crude stocks for the week to December 25, against a poll forecast of a draw of about 525,000 barrels.",
+    "body": "The build, which comes ahead of official EIA data on Wednesday, outweighed fresh security incidents around Saudi Arabia. The Houthis said they hit energy sites in Najran and Jazan and an Aramco pumping station east of Yanbu on Tuesday, without Saudi confirmation, and told ships to leave seven Saudi Red Sea ports. On Wednesday UKMTO reported an unidentified projectile struck a tanker at Aramco's 400,000 barrel a day Jazan refinery, with the crew safe. Brent had settled 0.87% lower at $89.37 on Tuesday, and the February contract expires today.",
+    "why": "Red Sea threats now add to the Hormuz attacks, yet crude is trading the US inventory data first: physical fundamentals still point to a 2027 surplus, which caps the geopolitical premium.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-dip-despite-fresh-houthi-strikes-on-saudi-energy-facilities-5107009"
+     },
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086"
+     },
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html"
+     }
+    ]
+   },
+   {
+    "title": "Gold sinks to a five-week low, then steadies before the Fed minutes",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold closed Tuesday at $3,542.20 an ounce, down 1.41%, and silver at $41.07, down 1.70%; gold recovered 0.6% to $3,565.41 early on Wednesday.",
+    "body": "The drop came as the dollar index reached its highest level of the year and the US 10-year yield stayed above 5%, with markets pricing about an 85% chance of a Fed hike in January. Gold had fallen more than 1% in each of the two previous sessions, is heading for a fourth monthly decline and is down more than 17% in 2026. The minutes of the Fed's December meeting are due on Wednesday at 14:00 New York time.",
+    "why": "Gold keeps trading as a rates and dollar asset rather than a geopolitical hedge, so the tone of the Fed minutes matters more for bullion than the latest Gulf headlines.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-29/gold-falls-toward-3540-silver-surrenders-gains-us-dollar-strengthens"
+     },
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-holds-losses-as-investors-await-fed-minutes-amid-ratehike-concerns-5106998"
+     }
+    ]
+   },
+   {
+    "title": "Dollar at a 22-month high as Treasury auctions draw weak demand",
+    "markets": [
+     "macro"
+    ],
+    "lead": "The dollar index rose 0.36% to 106.76 on Tuesday, a 22-month high, with the euro down 0.36% at $1.063; the US 10-year yield ended at 5.064%.",
+    "body": "A more hawkish Fed, capital inflows linked to AI investment and safe-haven demand have lifted the dollar this year, and the index is on track for an 8.6% annual gain while the euro heads for a 9.5% loss. Treasury yields rose ahead of the Fed minutes, and the $44 billion seven-year note auction showed weak demand, after the two-year and five-year sales on Monday also cleared at higher yields than expected.",
+    "why": "A strong dollar and soft demand for Treasury supply tighten financial conditions going into 2027 and weigh on dollar-priced commodities such as gold and grains.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html"
+     }
+    ]
+   },
+   {
+    "title": "Euronext wheat rises as a weak euro helps EU exports",
+    "markets": [
+     "agriculture",
+     "macro"
+    ],
+    "lead": "Euronext March wheat settled 1.5% higher at EUR 237.75 a tonne on Tuesday, its highest in more than three weeks, while Chicago wheat gained more than 1.5% after a 10-month low on Monday.",
+    "body": "The euro fell to another 21-month low against the dollar, making EU grain cheaper for foreign buyers. Monday's losses had reflected concern over the US chip export law, which eased after reports that Chinese state buyers booked more than 700,000 tonnes of US soybeans. Thin year-end volumes amplified the swings.",
+    "why": "Currency moves are part of the delivered price of exported grain, so a weaker euro can lift EU wheat even when global supply is ample.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/euronext-wheat-rises-as-euro-hits-21month-low-vs-dollar-93CH-5106395"
+     }
+    ]
+   },
+   {
+    "title": "Russian Urals discount to Brent widest since April 2023",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Urals crude delivered to Indian ports traded $12.85 a barrel below Brent, the widest discount since April 2023, while a record 155 million barrels of Russian crude were at sea in mid-December according to Kpler.",
+    "body": "Gulf barrels returning to the market have let Middle Eastern suppliers win back customers, and India has cut its Russian purchases since the summer, just as Russia ships more crude abroad. Urals prices now sit below the $59 a barrel assumption in Russia's 2026 budget and near the $50 assumption for 2027.",
+    "why": "A deeper discount on Russian crude squeezes Moscow's oil revenue and shows how the return of Gulf supply is reshaping who buys which barrels.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html"
+     }
+    ]
+   },
+   {
+    "title": "Wall Street slips as Google AI code theft weighs on Alphabet",
+    "markets": [
+     "equities"
+    ],
+    "lead": "The S&P 500 fell 0.34% to 7,393.46 on Tuesday and the Nasdaq Composite 0.62% to 24,936.33, while Alphabet closed almost 1.6% lower.",
+    "body": "Alphabet fell after reports that hackers stole copies of code for two of Google's AI models, a theft the FBI is now investigating. Investors also weighed geopolitical tensions and Treasury yields above 5% in thin holiday trading, and chip stocks were pressured by the US export legislation.",
+    "why": "Model security has become a priced corporate risk for AI leaders, at a time when rates above 5% already pressure growth valuations.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/us-stock-futures-subdued-as-cuba-strikes-ai-chip-curbs-weigh-5105580"
+     },
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-29",
   "date": "2026-12-29",
   "note": "Veille 2026-12-29, brief du matin",

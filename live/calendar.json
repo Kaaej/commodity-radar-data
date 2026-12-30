@@ -155,6 +155,15 @@
   "url": "https://www.iea.org/data-and-statistics/data-product/oil-market-report-omr"
  },
  {
+  "id": "2027-01-19-ea-hicp-final",
+  "date": "2027-01-19",
+  "time": "",
+  "region": "EA",
+  "type": "data",
+  "event": "HICP inflation, December (final)",
+  "url": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html"
+ },
+ {
   "id": "2027-01-14-us-ppi",
   "date": "2027-01-14",
   "time": "14:30",
@@ -261,7 +270,9 @@
   "region": "US",
   "type": "energy",
   "event": "EIA weekly petroleum stocks",
-  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+  "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+  "expected": "Crude -0.5M bbl",
+  "previous": "Crude +0.8M bbl"
  },
  {
   "id": "2026-12-30-us-fomc-minutes",
