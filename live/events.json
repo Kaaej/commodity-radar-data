@@ -1,5 +1,44 @@
 [
  {
+  "id": "2026-12-31-copper-us-tariff-15pct",
+  "date": "2026-12-31",
+  "commodity": "copper",
+  "place": "840",
+  "title": "US imposes a 15% tariff on refined copper imports from January 1, 2027",
+  "move": "LME copper up to +9.02%, Shanghai limit up 9%",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/",
+  "note": "Veille 2026-12-31",
+  "edition": "2026-12-31",
+  "story": 0
+ },
+ {
+  "id": "2026-12-31-crude-iran-strike-report",
+  "date": "2026-12-31",
+  "commodity": "crude",
+  "place": "364",
+  "title": "Oil jumps on a report that Washington weighs new strikes on Iran",
+  "move": "Brent $87.43 (+3.7%), WTI $79.28 (+3.8%)",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh-5108417",
+  "note": "Veille 2026-12-31",
+  "edition": "2026-12-31",
+  "story": 1
+ },
+ {
+  "id": "2026-12-31-gold-silver-rebound",
+  "date": "2026-12-31",
+  "commodity": "gold",
+  "place": "world",
+  "title": "Gold and silver rebound, but gold heads for an annual drop of more than 18%",
+  "move": "Gold $3,567.14 (+1.2%), silver $42.01 (+3.7%)",
+  "source": "Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/gold-heads-for-4th-monthly-loss-on-hawkish-fed-outlook-set-for-annual-drops-5108418",
+  "note": "Veille 2026-12-31",
+  "edition": "2026-12-31",
+  "story": 2
+ },
+ {
   "id": "2026-12-30-crude-houthi-saudi-api-build",
   "date": "2026-12-30",
   "commodity": "crude",
@@ -11,6 +50,32 @@
   "note": "Veille 2026-12-30",
   "edition": "2026-12-30",
   "story": 0
+ },
+ {
+  "id": "2026-12-30-gas-ttf-lowest-since-august",
+  "date": "2026-12-30",
+  "commodity": "gas",
+  "place": "world",
+  "title": "European gas falls to its lowest level since August",
+  "move": "TTF below EUR 64/MWh, EU storage 54.68%",
+  "source": "Oilprice",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Sink-to-Their-Lowest-Level-Since-August.html",
+  "note": "Veille 2026-12-31",
+  "edition": "2026-12-31",
+  "story": 4
+ },
+ {
+  "id": "2026-12-30-corn-cbot-march-dip",
+  "date": "2026-12-30",
+  "commodity": "corn",
+  "place": "840",
+  "title": "Chicago corn edges lower in thin year-end trade",
+  "move": "March corn $4.44/bu (-1.75 cents)",
+  "source": "AP via Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/commodities/articles/bc-corn-futures-150022852.html",
+  "note": "Veille 2026-12-31",
+  "edition": "2026-12-31",
+  "story": 5
  },
  {
   "id": "2026-12-29-crude-oman-tanker-attacks",

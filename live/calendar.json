@@ -261,7 +261,8 @@
   "region": "CN",
   "type": "data",
   "event": "NBS manufacturing PMI (December)",
-  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html"
+  "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+  "actual": "49.5"
  },
  {
   "id": "2026-12-30-eia-wpsr",
@@ -272,7 +273,8 @@
   "event": "EIA weekly petroleum stocks",
   "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
   "expected": "Crude -0.5M bbl",
-  "previous": "Crude +0.8M bbl"
+  "previous": "Crude +0.8M bbl",
+  "actual": "Crude +5.0M bbl"
  },
  {
   "id": "2026-12-30-us-fomc-minutes",

@@ -1,5 +1,124 @@
 [
  {
+  "id": "2026-12-31",
+  "date": "2026-12-31",
+  "note": "Veille 2026-12-31, brief du matin",
+  "stories": [
+   {
+    "title": "US slaps a 15% tariff on refined copper, and copper jumps up to 9%",
+    "markets": [
+     "metals",
+     "equities",
+     "geopolitics"
+    ],
+    "lead": "A White House proclamation sets a 15% duty on refined copper imports from January 1, 2027, rising to 30% on January 1, 2028. London copper rose as much as 9.02% and Shanghai copper hit its 9% daily limit.",
+    "body": "The decision closes a national security probe opened in February 2025, and it caught a market that had stopped expecting it as New York and London prices had converged. Chile supplies 46% of US refined imports, and US stocks of about 1.7 million tonnes cover roughly a year of demand, according to CRU. In Asia, Jiangxi Copper gained 9.5% and CMOC 10%.",
+    "why": "The step up to 30% in 2028 gives traders a reason to keep shipping metal to the US through 2027, which could keep the rest of the world, and China first, short of copper.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/"
+     },
+     {
+      "name": "Investing.com via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/chinese-copper-stocks-surge-u-060250308.html"
+     }
+    ]
+   },
+   {
+    "title": "Oil rebounds nearly 4% on Iran strike report and Houthi attacks",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent rose 3.7% to $87.43 and WTI 3.8% to $79.28 in Asian trading, a day after a 2.5% drop on a surprise build in US crude stocks.",
+    "body": "Reuters points to a New York Times report that the US president is weighing a return to major strikes on Iran, with options ready but no decision taken, and to new Houthi claims of attacks on Saudi energy sites near Najran, Jazan and Yanbu. Both benchmarks are heading for their biggest annual gain since 2021.",
+    "why": "Within two sessions the market swung from pricing a US supply glut to pricing a geopolitical premium, a sign of how headline-driven crude remains.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh-5108417"
+     }
+    ]
+   },
+   {
+    "title": "Gold and silver bounce, but gold is on course for an annual loss",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold rose 1.2% to $3,567.14 an ounce and silver 3.7% to $42.01; gold is still down more than 18% this year and heading for a fourth monthly decline.",
+    "body": "The yearly slide reflects a Federal Reserve that is still raising rates, with an 85% chance of another hike in January priced by CME FedWatch, and a dollar near a 22-month high. For 2027, Deutsche Bank targets $4,500 for gold and $14,500 a tonne for copper.",
+    "why": "Gold in 2026 shows how much real rates and the dollar can outweigh central bank buying.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-heads-for-4th-monthly-loss-on-hawkish-fed-outlook-set-for-annual-drops-5108418"
+     },
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-30/gold-price-will-reach-4500oz-copper-will-hit-14500t-structural-demand"
+     }
+    ]
+   },
+   {
+    "title": "Fed minutes point to more hikes in 2027; Wall Street slips",
+    "markets": [
+     "macro",
+     "equities"
+    ],
+    "lead": "Minutes of the December 8-9 meeting show almost all officials expect further rate rises in 2027, and two saw merit in a 50 basis point move instead of 25. The S&P 500 fell 0.84% to 7,331.44 and the Dow 0.98%.",
+    "body": "The Fed lifted its target range to 4.00-4.25% in December and sees inflation risks tilted upward, citing tariffs, energy and the data-centre build-out. Yahoo Finance tied the stock decline to the minutes, AI security worries after the theft of Gemini model code, and tension over the US strikes on Cuba; the 10-year yield opened at 5.08%.",
+    "why": "The debate inside the Fed is now about the pace of tightening, not its direction, which keeps pressure on the dollar, yields and dollar-priced commodities.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-30/fomc-minutes-show-fed-sees-more-hikes-needed-2027-two-voters-favored-50-bps"
+     },
+     {
+      "name": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+     }
+    ]
+   },
+   {
+    "title": "European gas drops to its lowest since August",
+    "markets": [
+     "energy",
+     "lng"
+    ],
+    "lead": "The Dutch TTF front month slipped below EUR 64 per MWh on Wednesday morning for the first time since August 20, while EU storage stood at 54.68% on December 29.",
+    "body": "Mild weather forecasts and record US LNG imports slowed storage draws, even as Qatari cargoes are still missing because of the Hormuz disruption. EU storage sits close to 20 points below its five-year average of 73%.",
+    "why": "Low prices with thin storage leave Europe exposed to any cold snap in the second half of winter.",
+    "sources": [
+     {
+      "name": "Oilprice",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Sink-to-Their-Lowest-Level-Since-August.html"
+     }
+    ]
+   },
+   {
+    "title": "Chicago corn edges lower, soybeans flat in year-end trade",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "March corn settled at $4.44 a bushel, down 1.75 cents, and January soybeans at $12.66, up half a cent.",
+    "body": "Volumes were light ahead of the New Year holiday, with about 144,000 corn contracts traded against 236,000 on Tuesday.",
+    "why": "Grains are ending the year quiet, leaving the January 12 USDA report as the next real test for prices.",
+    "sources": [
+     {
+      "name": "AP via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/bc-corn-futures-150022852.html"
+     },
+     {
+      "name": "AP via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/bc-soybean-futures-150020734.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-30",
   "date": "2026-12-30",
   "note": "Veille 2026-12-30, brief du matin",
