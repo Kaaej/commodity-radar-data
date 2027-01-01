@@ -1,5 +1,144 @@
 [
  {
+  "id": "2027-01-01",
+  "date": "2027-01-01",
+  "note": "Veille 2027-01-01, brief du matin",
+  "stories": [
+   {
+    "title": "Brent settles at $90.33, up 7%, as Washington weighs new strikes on Iran; Houthi mines found in the Red Sea",
+    "markets": [
+     "energy",
+     "geopolitics"
+    ],
+    "lead": "Brent closed 2026's last session at $90.33 a barrel (+7%) and WTI at $80.87 (+5.9%). Over the year Brent gained 48% and WTI 41%, their biggest annual rise since 2021.",
+    "body": "The jump followed a New York Times report that President Trump is seriously considering a return to large-scale strikes on Iran, with no decision taken. Separately, the Saudi-led coalition said it had found and removed 26 naval mines laid by the Houthis in the southern Red Sea, the route Saudi Arabia uses to bypass Hormuz through its East-West pipeline. Maritime security firm Ambrey doubts the main Red Sea lanes or Bab el-Mandeb are mined.",
+    "why": "With Hormuz already disrupted, any threat to the Red Sea bypass puts a second Saudi export route at risk and keeps a war premium in crude going into 2027.",
+    "sources": [
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html"
+     }
+    ]
+   },
+   {
+    "title": "European gas jumps 3% and ends 2026 up about 132% as the EU's Russian LNG ban widens",
+    "markets": [
+     "energy",
+     "lng",
+     "geopolitics"
+    ],
+    "lead": "Dutch TTF front-month gas rose 3% to EUR 65.83 per MWh on December 31 and is up about 132% for the year; UK NBP gained 2.34%.",
+    "body": "Prices rose on reports of possible new US strikes on Iran and Iranian claims of mine hits on tankers near Hormuz. From January 1 the EU ban on Russian LNG extends to the last long-term contracts. EU storage stood at 54.68% of capacity on December 29, against a five-year average of 73%, and an IEA simulation shows it could fall below 10% by the end of March.",
+    "why": "Low storage in mid-winter and the end of Russian LNG leave Europe highly exposed to any supply incident in the Gulf.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/europe-gas-jumps-on-fresh-iran-strike-reports-capping-130-annual-surge-5108537"
+     }
+    ]
+   },
+   {
+    "title": "Gold posts its worst year since 2013, silver loses 41%",
+    "markets": [
+     "metals",
+     "macro"
+    ],
+    "lead": "Spot gold rose 1.5% to $3,578.62 an ounce on December 31 but fell 17.7% over 2026, ending 36% below its record of $5,595.46 set on January 29. Silver lost 41.1% over the year and platinum 29.1%.",
+    "body": "The annual decline came from a Federal Reserve that kept raising rates and a dollar index that had its best year since 2014. December's Fed minutes showed almost all officials expected further hikes.",
+    "why": "Rising real rates and a strong dollar outweighed central bank buying, a reminder that non-yielding assets suffer in a tightening cycle.",
+    "sources": [
+     {
+      "name": "Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/gold-heads-for-4th-monthly-loss-on-hawkish-fed-outlook-set-for-annual-drops-5108418"
+     }
+    ]
+   },
+   {
+    "title": "US stocks end 2026 with slim gains, their worst year since 2022",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "The S&P 500 rose 6.1% in 2026 and the Nasdaq 100 8%, after three straight years of double-digit gains.",
+    "body": "Both indices hit records in early October before falling as interest rates rose and doubts grew over AI spending; the Fed raised rates for the second time in December. Nvidia lost more than a quarter of its value over the year. The final session was weighed down by reports of possible new strikes on Iran, which lifted oil and Treasury yields.",
+    "why": "2026 ended with energy and central banks, not AI, driving cross-asset returns.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/7c30454e-41ca-47d1-a855-e5093e6a6459"
+     }
+    ]
+   },
+   {
+    "title": "US raises tariffs on Canadian cars and parts to 35%",
+    "markets": [
+     "macro",
+     "equities"
+    ],
+    "lead": "Washington raised tariffs on Canadian passenger vehicles and core auto parts to 35% from 25%, below the 50% previously threatened.",
+    "body": "The White House said Canadian measures undermined the US auto industry. For vehicles qualifying under USMCA, the duty applies only to non-US content. Prime Minister Mark Carney called the move a breach of the trade pact and said Ottawa would consider a response. The increase takes effect within a week of publication in the Federal Register.",
+    "why": "A renewed US-Canada trade fight adds to inflation and growth risks for North American industry at the start of 2027.",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/"
+     }
+    ]
+   },
+   {
+    "title": "Reuters poll sees Brent averaging $82.33 in 2027",
+    "markets": [
+     "energy"
+    ],
+    "lead": "A December poll of 29 economists and analysts puts Brent's 2027 average at $82.33 a barrel, down from $84.05 in November, and WTI at $76.90.",
+    "body": "Analysts expect a surplus of about 2.5 million barrels per day in 2027, as Gulf exports recover toward pre-war levels, non-OPEC+ output rises and the UAE has left OPEC. Demand growth forecasts range from 1 to 2.1 million barrels per day.",
+    "why": "The consensus sits well below the $90 year-end price, so the market is pricing a war premium that forecasters expect to fade.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/oil-prices-seen-easing-in-2027-as-supply-set-to-grow--reuters-poll-5108631"
+     }
+    ]
+   },
+   {
+    "title": "J.P. Morgan forecasts gold at $4,500 and a 1.6 million bpd oil surplus in 2027",
+    "markets": [
+     "metals",
+     "energy",
+     "macro"
+    ],
+    "lead": "J.P. Morgan sees gold reaching $4,500 an ounce in the fourth quarter of 2027 (2027 average $4,100) and silver $56 by year-end.",
+    "body": "The bank expects a global oil surplus of 1.6 million barrels per day, Brent in the high $70s in the first half and the high $60s in the second, and the US 10-year yield peaking near 5.10% in the first quarter before ending 2027 around 4.95%. It still expects two more Fed hikes in the first quarter before a pause.",
+    "why": "A major bank's house view ties a gold recovery to cheaper oil and an end to Fed tightening.",
+    "sources": [
+     {
+      "name": "Kitco",
+      "url": "https://www.kitco.com/news/article/2026-12-31/gold-price-will-rise-4500oz-2027-silver-will-reach-56oz-inflation-cools-and"
+     }
+    ]
+   },
+   {
+    "title": "Proposed US tariff on raw sugar could lift import costs by about 33%",
+    "markets": [
+     "agriculture"
+    ],
+    "lead": "A proposed US tariff on out-of-quota raw sugar imports could raise costs by about 33%, according to broker StoneX.",
+    "body": "The public comment period closed on December 30 and the US Trade Representative will issue a final decision. The industry sees the move as pressure on Brazil, the largest producer, amid stalled trade talks. US domestic output covers only 70% to 75% of demand.",
+    "why": "A sugar tariff would widen the gap between US and world sugar prices and redirect Brazilian exports.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-sugar-consumers-worry-about-higher-prices-from-proposed-tariff-increase-5109001"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-31",
   "date": "2026-12-31",
   "note": "Veille 2026-12-31, brief du matin",
