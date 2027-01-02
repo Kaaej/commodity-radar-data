@@ -1,5 +1,103 @@
 [
  {
+  "id": "2027-01-02",
+  "date": "2027-01-02",
+  "note": "Veille 2027-01-02, brief du matin",
+  "stories": [
+   {
+    "title": "US and Israel relaunch major strikes on Iran; oil jumps in weekend trading",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "US and Israeli strikes hit about a dozen Iranian cities overnight, ending a pause of roughly eight months. WTI rose nearly 8% on broker IG's weekend platform, from a $80.87 close on 31 December (Brent $90.33).",
+    "body": "The operation, which Israel says may be prolonged, targeted senior figures including Supreme Leader Mojtaba Khamenei, whose fate is unknown, according to Reuters. Iran's atomic agency said Fordow was attacked, Al Jazeera reported. Eurasia Group expects oil to spike to $100 or higher, and Phillip Nova does not rule out $100 Brent when futures reopen on Monday 4 January.",
+    "why": "Weekend broker quotes are only an indication, but the end of the de facto truce puts the war premium back into oil, gas and long-term rates at Monday's open.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices-5109730"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/"
+     },
+     {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far"
+     }
+    ]
+   },
+   {
+    "title": "Iran's Revolutionary Guards bar tankers from Gulf oil terminals",
+    "markets": [
+     "geopolitics",
+     "energy"
+    ],
+    "lead": "From 13:30 GMT on 2 January, tankers are barred from docking at oil terminals in the Gulf and the Gulf of Oman, and any terminal that ignores the order becomes a target, the Guards said.",
+    "body": "Iran fired missiles at Israel and at Gulf states; Saudi Arabia said it intercepted ballistic missiles aimed at al-Kharj. No attack on a Gulf oil facility had been confirmed at the time of writing. Donald Trump warned that Iranian energy infrastructure would be destroyed if Iran hits regional energy.",
+    "why": "The threat now covers the export terminals of Iran's neighbours, not only the Strait of Hormuz, the widest supply risk since the war began.",
+    "sources": [
+     {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/"
+     }
+    ]
+   },
+   {
+    "title": "US chip export law takes effect; China weighs rare earth curbs",
+    "markets": [
+     "metals",
+     "equities"
+    ],
+    "lead": "The US law tightening exports of advanced chips to China took effect on 1 January without the president's signature. Beijing promised countermeasures.",
+    "body": "The law requires tracking of advanced chips and pushes allies to limit chipmaking equipment sales to China. Reuters reported that China was weighing broad rare earth export curbs, possibly a full ban. China's suspension of its October 2025 rare earth controls runs until 10 January.",
+    "why": "Rare earths are China's strongest lever: a new curb would hit magnet and chip equipment supply chains well beyond semiconductors.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions-5109685"
+     }
+    ]
+   },
+   {
+    "title": "China also vows to retaliate against US ban on Chinese cars",
+    "markets": [
+     "equities",
+     "macro"
+    ],
+    "lead": "Beijing threatened countermeasures against a separate US law that bars Chinese cars from the US market until at least 2042.",
+    "body": "The threat comes alongside China's response to the chip export law, adding a second front to US-China trade tensions at the start of 2027.",
+    "why": "Two laws in force at once raise the odds of a broader Chinese response, from rare earths to targeted sanctions.",
+    "sources": [
+     {
+      "name": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/commodities-news/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions-5109685"
+     }
+    ]
+   },
+   {
+    "title": "Swiss finance unemployment hits a record 3.8%",
+    "markets": [
+     "macro"
+    ],
+    "lead": "Registered unemployed financial services workers in Switzerland reached 4,762 in November, a 3.8% rate, the highest since records began in 1993.",
+    "body": "The Financial Times links the rise to the disappearance of Credit Suisse and to automation and AI. Advertised banking vacancies in Zurich are down 58% since 2019, according to research for the Swiss banking employers' association.",
+    "why": "Record bank profits are not translating into hiring, a sign of how AI and consolidation are reshaping a major financial centre.",
+    "sources": [
+     {
+      "name": "Financial Times",
+      "url": "https://www.ft.com/content/51a1277d-bdf7-4604-a83d-5680abcfea41"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "2027-01-01",
   "date": "2027-01-01",
   "note": "Veille 2027-01-01, brief du matin",

@@ -1,5 +1,44 @@
 [
  {
+  "id": "2027-01-02-crude-iran-strikes-resume",
+  "date": "2027-01-02",
+  "commodity": "crude",
+  "place": "364",
+  "title": "US and Israel resume large-scale strikes on Iran; oil jumps in weekend trading",
+  "move": "WTI up nearly 8% on IG weekend trading",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices-5109730",
+  "note": "Veille 2027-01-02",
+  "edition": "2027-01-02",
+  "story": 0
+ },
+ {
+  "id": "2027-01-02-crude-irgc-gulf-terminal-ban",
+  "date": "2027-01-02",
+  "commodity": "crude",
+  "place": "cp:hormuz",
+  "title": "Revolutionary Guards bar tankers from Gulf and Gulf of Oman oil terminals",
+  "move": "Ban from 13:30 GMT on 2 January",
+  "source": "Al Jazeera",
+  "url": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far",
+  "note": "Veille 2027-01-02",
+  "edition": "2027-01-02",
+  "story": 1
+ },
+ {
+  "id": "2027-01-02-semis-chip-law-rare-earths",
+  "date": "2027-01-02",
+  "commodity": "semis",
+  "place": "156",
+  "title": "US chip export law takes effect; China vows countermeasures and weighs rare earth curbs",
+  "move": "China's rare earth control pause ends 10 January",
+  "source": "Reuters via Investing.com",
+  "url": "https://www.investing.com/news/commodities-news/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions-5109685",
+  "note": "Veille 2027-01-02",
+  "edition": "2027-01-02",
+  "story": 2
+ },
+ {
   "id": "2026-12-31-copper-us-tariff-15pct",
   "date": "2026-12-31",
   "commodity": "copper",
